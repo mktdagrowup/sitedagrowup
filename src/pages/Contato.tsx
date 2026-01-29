@@ -10,31 +10,31 @@ const contactInfo = [
   {
     icon: MapPin,
     label: 'Endereço',
-    value: '[Endereço completo]\n[Bairro] - [Cidade]/[Estado]',
-    href: '[Link Google Maps]',
+    value: 'R. Japão, 1058 – Jd. Santo Antônio\nSanto André – SP',
+    href: 'https://maps.google.com/?q=R.+Japão,+1058+Jd.+Santo+Antônio+Santo+André+SP',
   },
   {
     icon: Phone,
     label: 'Telefone',
-    value: '[Telefone com DDD]',
-    href: 'tel:[Telefone]',
+    value: '(11) 4996-1437',
+    href: 'tel:+551149961437',
   },
   {
     icon: MessageCircle,
     label: 'WhatsApp',
-    value: '[WhatsApp com DDD]',
-    href: 'https://wa.me/[WhatsApp]?text=Olá! Gostaria de agendar uma visita à Grow Up.',
+    value: '(11) 93946-6440',
+    href: 'https://wa.me/5511939466440?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20uma%20visita%20%C3%A0%20Grow%20Up%20-%20Bilingual%20School.',
   },
   {
     icon: Mail,
     label: 'E-mail',
-    value: '[Email]',
-    href: 'mailto:[Email]',
+    value: 'contato@growupescola.com.br',
+    href: 'mailto:contato@growupescola.com.br',
   },
   {
     icon: Clock,
     label: 'Horário de Atendimento',
-    value: 'Segunda a Sexta\n[Horário de funcionamento]',
+    value: 'Segunda a Sexta\n6h30 às 19h',
   },
 ];
 
@@ -146,7 +146,7 @@ export default function Contato() {
                 className="mt-8"
               >
                 <a
-                  href="https://wa.me/[WhatsApp]?text=Olá! Gostaria de agendar uma visita à Grow Up."
+                  href="https://wa.me/5511939466440?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20uma%20visita%20%C3%A0%20Grow%20Up%20-%20Bilingual%20School."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-[#128C7E]"
