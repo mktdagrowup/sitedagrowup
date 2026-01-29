@@ -4,6 +4,12 @@ import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
 import { FloatingBlobs } from './FloatingBlobs';
+import { HeroCarousel } from './HeroCarousel';
+
+interface HeroImage {
+  src: string;
+  alt: string;
+}
 
 interface HeroProps {
   variant?: 'home' | 'page' | 'ciclo';
@@ -16,6 +22,7 @@ interface HeroProps {
   secondaryCtaHref?: string;
   imageSrc?: string;
   imageAlt?: string;
+  images?: HeroImage[];
   children?: ReactNode;
   accentColor?: 'green' | 'sky' | 'blue';
 }
@@ -31,6 +38,7 @@ export function Hero({
   secondaryCtaHref,
   imageSrc,
   imageAlt = 'Imagem',
+  images,
   children,
   accentColor = 'blue',
 }: HeroProps) {
@@ -53,23 +61,27 @@ export function Hero({
             {/* Mobile: Image first, then content */}
             {/* Desktop: Content left, image right */}
             
-            {/* Mobile Image (shown first on mobile, hidden on desktop) */}
+            {/* Mobile Image/Carousel (shown first on mobile, hidden on desktop) */}
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.6 }}
               className="relative lg:hidden order-1"
             >
-              <div className="aspect-[4/5] sm:aspect-[4/3] overflow-hidden rounded-3xl bg-muted shadow-xl mx-auto max-w-md">
-                {imageSrc ? (
-                  <img
-                    src={imageSrc}
-                    alt={imageAlt}
-                    className="h-full w-full object-cover"
-                    loading="eager"
-                  />
+              <div className="aspect-[4/5] sm:aspect-[4/3] mx-auto max-w-md pb-8">
+                {images && images.length > 0 ? (
+                  <HeroCarousel images={images} />
+                ) : imageSrc ? (
+                  <div className="w-full h-full rounded-3xl overflow-hidden shadow-xl bg-muted">
+                    <img
+                      src={imageSrc}
+                      alt={imageAlt}
+                      className="h-full w-full object-cover"
+                      loading="eager"
+                    />
+                  </div>
                 ) : (
-                  <div className="flex h-full w-full items-center justify-center text-muted-foreground text-sm">
+                  <div className="flex h-full w-full items-center justify-center text-muted-foreground text-sm rounded-3xl bg-muted">
                     [Imagem Hero]
                   </div>
                 )}
@@ -120,31 +132,31 @@ export function Hero({
               {children}
             </motion.div>
 
-            {/* Desktop Image (hidden on mobile, shown on desktop) */}
+            {/* Desktop Image/Carousel (hidden on mobile, shown on desktop) */}
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="relative hidden lg:block order-2"
+              className="relative hidden lg:block order-2 pb-12"
             >
-              <div className="aspect-[4/3] overflow-hidden rounded-3xl bg-muted shadow-2xl">
-                {imageSrc ? (
-                  <img
-                    src={imageSrc}
-                    alt={imageAlt}
-                    className="h-full w-full object-cover"
-                    loading="eager"
-                  />
+              <div className="aspect-[4/3]">
+                {images && images.length > 0 ? (
+                  <HeroCarousel images={images} />
+                ) : imageSrc ? (
+                  <div className="w-full h-full rounded-3xl overflow-hidden shadow-2xl bg-muted">
+                    <img
+                      src={imageSrc}
+                      alt={imageAlt}
+                      className="h-full w-full object-cover"
+                      loading="eager"
+                    />
+                  </div>
                 ) : (
-                  <div className="flex h-full w-full items-center justify-center text-muted-foreground">
+                  <div className="flex h-full w-full items-center justify-center text-muted-foreground rounded-3xl bg-muted">
                     [Imagem Hero Principal]
                   </div>
                 )}
               </div>
-              {/* Decorative Elements - vibrant brand colors */}
-              <div className="absolute -bottom-6 -left-6 h-24 w-24 rounded-3xl bg-brand-yellow/40" />
-              <div className="absolute -right-4 -top-4 h-16 w-16 rounded-full bg-brand-blue/30" />
-              <div className="absolute bottom-1/3 -right-8 h-12 w-12 rounded-2xl bg-brand-green/25" />
             </motion.div>
           </div>
         </div>
