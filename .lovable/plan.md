@@ -1,326 +1,266 @@
 
-# Plano de Redesign Visual - Grow Up Escola Bilíngue
+# Plano de Revitalização Visual - Cores Vibrantes do Logo
 
-## Objetivo
-Transformar o visual atual (cores verde floresta + tipografia clássica Playfair Display) em um design moderno, vibrante e profissional usando a paleta oficial da marca, nova tipografia rounded (Fredoka), wave dividers, e microanimações — sem alterar estrutura ou copy.
+## Diagnóstico do Problema
 
----
+Analisando o logo da Grow Up, identifico 4 cores vibrantes nos quadrantes:
+- **Azul Royal** (superior esquerdo): ~#2563EB
+- **Amarelo Dourado** (superior direito): ~#EAB308  
+- **Verde Vibrante** (inferior esquerdo): ~#22C55E
+- **Vermelho Vibrante** (inferior direito): ~#EF4444
 
-## Fase 1: Sistema de Design Base
-
-### 1.1 Atualização de Cores (`src/index.css`)
-
-**Paleta Atual → Nova Paleta:**
-
-| Token | Atual (HSL) | Novo (HEX → HSL) |
-|-------|-------------|------------------|
-| `--primary` | Forest Green 152° | Primary Blue #295DA6 → `217 60% 41%` |
-| `--secondary` | Bege 35° | Sky BG #DFEFF8 → `197 59% 92%` |
-| `--accent` | Âmbar 38° | Highlight Yellow #F6D539 → `47 91% 59%` |
-| `--destructive/CTA` | Red 0° | Accent Red #DA212B → `357 74% 49%` |
-| `--success` | Green 152° | Secondary Green #2CA346 → `133 58% 40%` |
-| `--background` | Warm 40° | Base #F9FAFB → `210 20% 98%` |
-| `--foreground` | Dark 220° | Text Strong #111111 → `0 0% 7%` |
-| `--muted-foreground` | Gray 220° | Text Muted #5F5B5C → `0 2% 36%` |
-| `--border` | Warm 35° | Border #CFCFCD → `60 1% 81%` |
-
-**Novos tokens para tints de seção:**
-```css
---section-blue: 217 35% 91%;    /* #DFE7F2 */
---section-sky: 197 59% 92%;     /* #DFEFF8 */
---section-green: 133 35% 90%;   /* #DFF1E3 */
---section-yellow: 47 75% 94%;   /* #FEF9E1 */
---section-red: 357 55% 92%;     /* #F9DEDF */
-```
-
-### 1.2 Nova Tipografia
-
-**Atual:**
-- Display: Playfair Display (serif clássica)
-- Body: Inter
-
-**Novo:**
-- Display: Fredoka (rounded, moderna, amigável)
-- Body: Inter (mantido)
-
-**Ajustes de sizing:**
-```css
-.heading-display {
-  font-size: clamp(2rem, 5vw, 3.5rem);  /* 32-56px */
-  line-height: 1.1;
-  font-weight: 700;
-}
-
-.heading-section {
-  font-size: clamp(1.75rem, 4vw, 2.5rem);  /* 28-40px */
-  line-height: 1.15;
-  font-weight: 700;
-}
-```
-
-### 1.3 Atualização de Sombras e Border Radius
-
-**Novos valores:**
-```css
---radius: 1.25rem;           /* 20px para cards */
---radius-input: 0.875rem;    /* 14px para inputs */
---radius-button: 9999px;     /* full para botões */
-
---card-shadow: 0 4px 24px -8px rgba(41, 93, 166, 0.08);
---card-shadow-hover: 0 12px 32px -8px rgba(41, 93, 166, 0.15);
-```
+O site atual usa essas cores de forma muito tímida:
+- Títulos quase todos em preto (#111)
+- Fundos pastel muito claros que "apagam" a vibração
+- Ícones todos na mesma cor (primary blue)
+- Falta de elementos decorativos coloridos
+- O gradient-text existe mas é subutilizado
 
 ---
 
-## Fase 2: Componentes Visuais Novos
+## Fase 1: Paleta de Cores Vibrantes
 
-### 2.1 Wave Dividers (`src/components/shared/WaveDivider.tsx`)
+### 1.1 Atualizar Cores no CSS
 
-Componente SVG responsivo para transições entre seções:
+Trocar as cores atuais (muito dessaturadas) pelas cores reais do logo:
 
-```text
-┌─────────────────────────────────────────┐
-│           Seção Sky BG                  │
-└─────────────────────────────────────────┘
-   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~  ← Wave SVG
-┌─────────────────────────────────────────┐
-│           Seção Green BG                │
-└─────────────────────────────────────────┘
-```
+| Token | Atual | Novo (extraído do logo) |
+|-------|-------|------------------------|
+| `--primary` | #295DA6 (azul escuro) | #2563EB (azul vibrante) |
+| `--accent` | #F6D539 (amarelo pastel) | #EAB308 (amarelo dourado) |
+| `--success` | #2CA346 (verde médio) | #22C55E (verde vibrante) |
+| `--destructive` | #DA212B (vermelho) | #EF4444 (vermelho vibrante) |
 
-Props: `variant` (wave, curve, slope), `color` (tint), `flip` (top/bottom)
+### 1.2 Novos Tints de Seção (mais saturados)
 
-### 2.2 Floating Blobs (`src/components/shared/FloatingBlobs.tsx`)
-
-Shapes animados para o Hero com Framer Motion:
-- 2-3 círculos com gradientes da paleta
-- Opacity: 0.12-0.18
-- Loop animation: 10-14s, ease-in-out
-- Escala: 150-300px
-- Posição: absolute, z-index -1
-
-### 2.3 Atualização de Componentes Existentes
-
-**Hero.tsx:**
-- Background gradient: `linear-gradient(135deg, #DFEFF8 0%, #DFE7F2 50%, #FEF9E1 100%)`
-- Headline com 2 tons: `<span className="text-primary">Grow Up</span>`
-- Adicionar FloatingBlobs no variant="home"
-- CTA vermelho com glow no hover
-
-**TrustBar.tsx:**
-- Transformar em badges/pílulas coloridas
-- Cada item com background tint diferente
-- Ícones com cores primárias
-
-**CardCiclo.tsx:**
-- Labels coloridas por ciclo:
-  - Berçário: #2CA346 (green)
-  - Infantil: #2B94CF (sky)
-  - Fundamental: #295DA6 (blue)
-- Border radius 24px
-- Hover: translateY(-4px) + shadow elevada
-
-**DepoimentosCarousel.tsx:**
-- Fundo da seção: #DFE7F2
-- Cards brancos com borda e 5 estrelas amarelas
-- Quote icon em primary blue
-
-**FAQAccordion.tsx:**
-- Fundo seção: #DFEFF8
-- Cards com radius 20px
-- Trigger com font-family Fredoka
-
-**CTASection.tsx (variant dark):**
-- Gradient: `linear-gradient(135deg, #295DA6 0%, #2B94CF 100%)`
-- Wave divider no topo
-- Botão branco com texto primary
-
-**MultiStepForm.tsx:**
-- Progress bar com cores da marca
-- Inputs com radius 14px e border mais suave
-- Botão CTA vermelho consistente
-- Estados de hover/focus com ring primary
-
-**Header.tsx:**
-- Sticky com backdrop-filter: blur(12px)
-- Background: rgba(249, 250, 251, 0.85) quando scrolled
-- CTA button vermelho
-- Logo placeholder → adicionar suporte para imagem
-
-**Footer.tsx:**
-- Background: #DFE7F2 (blue tint)
-- Organização em grid mais limpo
-- Ícones sociais com hover colorido
-
----
-
-## Fase 3: Implementação por Página
-
-### 3.1 Home (Index.tsx)
-
-```text
-┌──────────────────────────────────────────────────────────┐
-│ HERO                                                      │
-│ Gradient BG + Floating Blobs + Headline 2 tons + 2 CTAs  │
-└──────────────────────────────────────────────────────────┘
-   ~~~~~~~~~~~~~ Wave (white) ~~~~~~~~~~~~~
-┌──────────────────────────────────────────────────────────┐
-│ TRUST BAR - Pills/Badges coloridos                       │
-│ BG: White                                                │
-└──────────────────────────────────────────────────────────┘
-   ~~~~~~~~~~~~~ Wave (sky) ~~~~~~~~~~~~~
-┌──────────────────────────────────────────────────────────┐
-│ CICLOS - Cards com labels coloridas                      │
-│ BG: #DFEFF8 (Sky)                                        │
-└──────────────────────────────────────────────────────────┘
-   ~~~~~~~~~~~~~ Wave (white) ~~~~~~~~~~~~~
-┌──────────────────────────────────────────────────────────┐
-│ DIFERENCIAIS - Grid com cards alternando tints           │
-│ BG: White                                                │
-└──────────────────────────────────────────────────────────┘
-   ~~~~~~~~~~~~~ Wave (green) ~~~~~~~~~~~~~
-┌──────────────────────────────────────────────────────────┐
-│ METODOLOGIA SPLIT                                        │
-│ BG: #DFF1E3 (Green)                                      │
-└──────────────────────────────────────────────────────────┘
-   ~~~~~~~~~~~~~ Wave (blue) ~~~~~~~~~~~~~
-┌──────────────────────────────────────────────────────────┐
-│ DEPOIMENTOS - Cards brancos + estrelas                   │
-│ BG: #DFE7F2 (Blue)                                       │
-└──────────────────────────────────────────────────────────┘
-   ~~~~~~~~~~~~~ Wave (white) ~~~~~~~~~~~~~
-┌──────────────────────────────────────────────────────────┐
-│ GALERIA                                                  │
-│ BG: White                                                │
-└──────────────────────────────────────────────────────────┘
-   ~~~~~~~~~~~~~ Wave (yellow) ~~~~~~~~~~~~~
-┌──────────────────────────────────────────────────────────┐
-│ SEO LOCAL                                                │
-│ BG: #FEF9E1 (Yellow - uso pontual)                       │
-└──────────────────────────────────────────────────────────┘
-   ~~~~~~~~~~~~~ Wave (sky) ~~~~~~~~~~~~~
-┌──────────────────────────────────────────────────────────┐
-│ FAQ                                                      │
-│ BG: #DFEFF8 (Sky)                                        │
-└──────────────────────────────────────────────────────────┘
-   ~~~~~~~~~~~~~ Wave (gradient) ~~~~~~~~~~~~~
-┌──────────────────────────────────────────────────────────┐
-│ CTA FINAL - Gradient Blue→Sky + Botão branco             │
-└──────────────────────────────────────────────────────────┘
-```
-
-### 3.2 Páginas de Ciclo (Berçário, Infantil, Fundamental)
-
-- Hero com cor de acento do ciclo
-- Seções em zig-zag (SectionSplit alternando imagePosition)
-- Wave dividers entre seções
-- Labels e badges na cor do ciclo
-
-### 3.3 Contato
-
-- Card central destacado com shadow elevada
-- Form com progress bar animada (stepped gradient)
-- Botão WhatsApp com animação pulse sutil
-
----
-
-## Fase 4: Microanimações (Framer Motion)
-
-### 4.1 Animações On-Scroll
-
-```typescript
-const fadeInUp = {
-  initial: { opacity: 0, y: 16 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true },
-  transition: { duration: 0.6, ease: "easeOut" }
-};
-```
-
-### 4.2 Stagger para Grids
-
-```typescript
-const staggerContainer = {
-  hidden: {},
-  show: {
-    transition: { staggerChildren: 0.1 }
-  }
-};
-
-const staggerItem = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0 }
-};
-```
-
-### 4.3 Hover Effects
-
-```typescript
-const cardHover = {
-  rest: { y: 0, boxShadow: "var(--card-shadow)" },
-  hover: { 
-    y: -4, 
-    boxShadow: "var(--card-shadow-hover)",
-    transition: { duration: 0.3 }
-  }
-};
-
-const iconHover = {
-  rest: { rotate: 0 },
-  hover: { rotate: 4, transition: { duration: 0.2 } }
-};
-
-const ctaHover = {
-  rest: { scale: 1 },
-  hover: { 
-    scale: 1.02,
-    boxShadow: "0 10px 30px rgba(218, 33, 43, 0.25)"
-  }
-};
-```
-
-### 4.4 Floating Blobs
-
-```typescript
-const floatAnimation = {
-  animate: {
-    y: [0, -15, 0],
-    x: [0, 8, 0],
-    scale: [1, 1.02, 1],
-  },
-  transition: {
-    duration: 12,
-    repeat: Infinity,
-    ease: "easeInOut"
-  }
-};
-```
-
----
-
-## Fase 5: Acessibilidade e Performance
-
-### 5.1 Contraste WCAG AA
-
-Todas as combinações de texto/fundo serão validadas:
-- Text Strong #111111 sobre fundos claros: ratio 15:1+
-- CTA Red #DA212B com texto branco: ratio 4.6:1
-
-### 5.2 Estados de Foco
+Aumentar saturação dos fundos de seção para 15-20% (atualmente 5-10%):
 
 ```css
-:focus-visible {
-  outline: 2px solid #295DA6;
-  outline-offset: 2px;
-  border-radius: var(--radius);
+--section-blue: 217 85% 95%;    /* Mais vibrante */
+--section-yellow: 47 95% 90%;   
+--section-green: 142 85% 92%;   
+--section-red: 0 85% 95%;       
+```
+
+---
+
+## Fase 2: Tipografia Colorida
+
+### 2.1 Headlines com Cores do Logo
+
+Criar classes utilitárias para aplicar cores nos títulos:
+
+```css
+.text-brand-blue { color: #2563EB; }
+.text-brand-yellow { color: #EAB308; }
+.text-brand-green { color: #22C55E; }
+.text-brand-red { color: #EF4444; }
+```
+
+### 2.2 Headlines com 2+ Cores (Multi-color)
+
+Implementar padrão de palavras coloridas nos títulos:
+
+```jsx
+{/* Antes (monótono) */}
+<h2>Educação bilíngue para cada fase</h2>
+
+{/* Depois (vibrante) */}
+<h2>
+  Educação <span className="text-brand-blue">bilíngue</span> para 
+  <span className="text-brand-green"> cada fase</span>
+</h2>
+```
+
+### 2.3 Gradientes de 4 Cores
+
+Criar gradiente inspirado no logo (4 quadrantes):
+
+```css
+.gradient-brand {
+  background: linear-gradient(135deg, 
+    #2563EB 0%, 
+    #EAB308 35%, 
+    #22C55E 65%, 
+    #EF4444 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 ```
 
-### 5.3 Performance
+---
 
-- Waves/blobs como SVGs inline (não imagens)
-- Animações com `will-change: transform`
-- `prefers-reduced-motion` para desativar animações
+## Fase 3: Ícones Coloridos por Contexto
+
+### 3.1 Mapeamento de Cores por Ícone
+
+Em vez de todos os ícones em azul, distribuir as 4 cores:
+
+| Contexto | Cor | Uso |
+|----------|-----|-----|
+| Educação/Aprendizado | Azul #2563EB | Globe, BookOpen |
+| Crescimento/Sucesso | Verde #22C55E | Heart, Shield, Star |
+| Energia/Atenção | Amarelo #EAB308 | Sparkles, Users |
+| CTA/Urgência | Vermelho #EF4444 | ArrowRight, Calendar |
+
+### 3.2 Background de Ícones Vibrantes
+
+Trocar `bg-primary/10` (muito sutil) por backgrounds mais vivos:
+
+```jsx
+{/* Ícone com fundo colorido vibrante */}
+<div className="bg-blue-100 text-blue-600">
+  <Globe />
+</div>
+```
+
+---
+
+## Fase 4: Cards e Seções Coloridas
+
+### 4.1 Cards de Ciclo com Cor Sólida
+
+Adicionar barra lateral colorida ou header colorido nos cards:
+
+```jsx
+{/* Berçário - Verde */}
+<div className="border-l-4 border-green-500 ...">
+
+{/* Infantil - Amarelo */}
+<div className="border-l-4 border-yellow-500 ...">
+
+{/* Fundamental - Azul */}
+<div className="border-l-4 border-blue-500 ...">
+```
+
+### 4.2 Badges com Cores Sólidas (não pastéis)
+
+Trocar badges transparentes por cores sólidas:
+
+```jsx
+{/* Antes */}
+<span className="bg-primary/10 text-primary">Berçário</span>
+
+{/* Depois */}
+<span className="bg-green-500 text-white font-bold">Berçário</span>
+```
+
+### 4.3 Trust Pills Coloridas
+
+Cada métrica com cor diferente (não todas azuis):
+
+- Anos de experiência → Azul
+- Famílias atendidas → Verde  
+- Avaliação Google → Amarelo (estrelas)
+- Aprovação → Vermelho (destaque)
+
+---
+
+## Fase 5: Elementos Decorativos Vibrantes
+
+### 5.1 Floating Blobs com Cores do Logo
+
+Trocar blobs sutis por versões mais vibrantes:
+
+```jsx
+{/* Blob Azul - opacity 0.25 (antes 0.12) */}
+<motion.div
+  style={{
+    background: 'linear-gradient(135deg, #2563EB 0%, #60A5FA 100%)',
+    opacity: 0.25,
+  }}
+/>
+
+{/* Blob Amarelo */}
+{/* Blob Verde */}
+{/* Blob Vermelho (menor, pontual) */}
+```
+
+### 5.2 Decorações Geométricas (Quadrantes do Logo)
+
+Adicionar elementos que remetam ao logo:
+
+```jsx
+{/* Decoração inspirada no logo */}
+<div className="grid grid-cols-2 w-16 h-16 rounded-xl overflow-hidden">
+  <div className="bg-blue-500" />
+  <div className="bg-yellow-500" />
+  <div className="bg-green-500" />
+  <div className="bg-red-500" />
+</div>
+```
+
+### 5.3 Underlines e Highlights Coloridos
+
+Adicionar destaques visuais nos textos:
+
+```css
+.highlight-yellow {
+  background: linear-gradient(180deg, transparent 60%, #FEF08A 60%);
+}
+```
+
+---
+
+## Fase 6: Hero Vibrante
+
+### 6.1 Hero Background Multicolorido
+
+Trocar gradiente pastel por versão mais viva:
+
+```css
+.hero-gradient {
+  background: linear-gradient(135deg, 
+    rgba(37, 99, 235, 0.15) 0%,    /* Azul */
+    rgba(234, 179, 8, 0.12) 50%,   /* Amarelo */
+    rgba(34, 197, 94, 0.10) 100%   /* Verde */
+  );
+}
+```
+
+### 6.2 Headline do Hero com Múltiplas Cores
+
+```jsx
+<h1>
+  Onde o <span className="text-brand-blue">futuro</span> do seu filho 
+  começa em <span className="gradient-brand">dois idiomas</span>
+</h1>
+```
+
+---
+
+## Fase 7: CTAs e Botões com Impacto
+
+### 7.1 CTA Principal Mais Vibrante
+
+Adicionar pulse/glow mais intenso:
+
+```css
+.btn-cta-primary {
+  background: #EF4444;
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.4);
+}
+
+.btn-cta-primary:hover {
+  box-shadow: 0 0 30px rgba(239, 68, 68, 0.6);
+  transform: scale(1.05);
+}
+```
+
+### 7.2 Botão WhatsApp com Pulse
+
+```css
+.whatsapp-float {
+  animation: pulse-green 2s infinite;
+}
+
+@keyframes pulse-green {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+  50% { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); }
+}
+```
 
 ---
 
@@ -328,55 +268,45 @@ Todas as combinações de texto/fundo serão validadas:
 
 | Arquivo | Alterações |
 |---------|------------|
-| `src/index.css` | Nova paleta, tipografia, tokens, classes utilitárias |
-| `tailwind.config.ts` | Cores, fontes, radius, shadows, animações |
-| `index.html` | Link para fonte Fredoka |
-| `src/components/shared/WaveDivider.tsx` | **NOVO** - Componente wave |
-| `src/components/shared/FloatingBlobs.tsx` | **NOVO** - Blobs animados |
-| `src/components/layout/Header.tsx` | Blur effect, CTA vermelho |
-| `src/components/layout/Footer.tsx` | Fundo tint, organização |
-| `src/components/shared/Hero.tsx` | Gradient, blobs, headline 2 tons |
-| `src/components/shared/TrustBar.tsx` | Pills/badges coloridos |
-| `src/components/shared/CardCiclo.tsx` | Labels coloridas por ciclo |
-| `src/components/shared/GridDiferenciais.tsx` | Cards com tints alternados |
-| `src/components/shared/SectionSplit.tsx` | Fundos tint, wave dividers |
-| `src/components/shared/DepoimentosCarousel.tsx` | Fundo blue, estrelas |
-| `src/components/shared/FAQAccordion.tsx` | Fundo sky, typography |
-| `src/components/shared/CTASection.tsx` | Gradient, wave, botão branco |
-| `src/components/shared/GaleriaPreview.tsx` | Radius consistente |
-| `src/components/shared/MultiStepForm.tsx` | Progress bar colorida, CTA vermelho |
-| `src/pages/Index.tsx` | Waves entre seções, backgrounds |
-| `src/pages/Bercario.tsx` | Cor accent verde |
-| `src/pages/EducacaoInfantil.tsx` | Cor accent sky |
-| `src/pages/Fundamental.tsx` | Cor accent blue |
-| `src/pages/Contato.tsx` | Card destacado, form styling |
-| + Demais páginas | Background tints, waves |
+| `src/index.css` | Nova paleta vibrante, classes utilitárias coloridas |
+| `tailwind.config.ts` | Cores brand-*, saturação aumentada |
+| `src/components/shared/Hero.tsx` | Headlines multicoloridas, blobs vibrantes |
+| `src/components/shared/TrustBar.tsx` | Pills com cores diferentes |
+| `src/components/shared/CardCiclo.tsx` | Bordas/headers coloridos por ciclo |
+| `src/components/shared/GridDiferenciais.tsx` | Ícones com 4 cores rotativas |
+| `src/components/shared/FloatingBlobs.tsx` | Opacity aumentada, 4 cores |
+| `src/components/shared/DepoimentosCarousel.tsx` | Estrelas amarelas vibrantes |
+| `src/components/shared/CTASection.tsx` | Gradiente multicolorido |
+| `src/components/shared/WhatsAppFloat.tsx` | Animação pulse verde |
+| `src/pages/Index.tsx` | Títulos coloridos |
+| + Demais páginas | Headlines com spans coloridos |
 
 ---
 
-## Sequência de Implementação
+## Resultado Esperado
 
-1. **Base:** `index.css` + `tailwind.config.ts` + Fredoka font
-2. **Componentes novos:** WaveDivider + FloatingBlobs
-3. **Layout:** Header + Footer
-4. **Shared components:** Hero → TrustBar → Cards → Sections
-5. **Pages:** Home → Ciclos → Contato → Demais
-6. **Polish:** Animações fine-tuning + acessibilidade
+**Antes:** Site "apagado" com muito preto e cinza, cores pastéis quase imperceptíveis
+
+**Depois:** Site VIVO que reflete a energia do logo:
+- Títulos com palavras coloridas (azul, verde, amarelo)
+- Ícones em 4 cores rotativas
+- Cards com bordas/headers vibrantes
+- Blobs decorativos mais visíveis
+- CTAs com glow intenso
+- Estrelas amarelas brilhantes
+- Badges com cores sólidas (não transparentes)
 
 ---
 
 ## Critérios de Aceite
 
-- [ ] Paleta oficial (#295DA6, #2B94CF, #2CA346, #F6D539, #DA212B) aplicada consistentemente
-- [ ] Fredoka nos headings, Inter no body
-- [ ] Seções alternando fundos tint (nunca 2 iguais consecutivas)
-- [ ] Wave dividers entre todas as seções principais
-- [ ] CTAs vermelhos com glow no hover
-- [ ] Cards com hover translateY(-4px) + shadow
-- [ ] FloatingBlobs no Hero home
-- [ ] Header sticky com blur
-- [ ] Animações suaves (0.3-0.6s), sem lag
-- [ ] Mobile: touch targets 44px+, texto legível
-- [ ] Contraste AA em todas as combinações
-- [ ] Performance: animações não impactam scroll
-
+- [ ] Cores do logo (#2563EB, #EAB308, #22C55E, #EF4444) presentes em toda página
+- [ ] Pelo menos 2 palavras coloridas em cada headline principal (H1/H2)
+- [ ] Ícones distribuídos entre as 4 cores (não todos azuis)
+- [ ] Cards de ciclo com identificação visual por cor
+- [ ] Trust pills cada uma com cor diferente
+- [ ] Blobs com opacity mínima 0.20-0.25
+- [ ] CTA vermelho com glow visível
+- [ ] WhatsApp com animação pulse
+- [ ] Fundos de seção com saturação aumentada
+- [ ] Contraste WCAG AA mantido em todos os textos
