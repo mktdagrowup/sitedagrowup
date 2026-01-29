@@ -8,6 +8,7 @@ import { DepoimentosCarousel } from '@/components/shared/DepoimentosCarousel';
 import { GaleriaPreview } from '@/components/shared/GaleriaPreview';
 import { FAQAccordion } from '@/components/shared/FAQAccordion';
 import { CTASection } from '@/components/shared/CTASection';
+import { WaveDivider } from '@/components/shared/WaveDivider';
 import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
 import { Globe, Users, Shield, BookOpen, Heart, Sparkles } from 'lucide-react';
@@ -18,18 +19,21 @@ const ciclos = [
     ageRange: '4 meses a 2 anos',
     description: 'Cuidado integral com estimulação bilíngue desde os primeiros meses. Ambiente seguro, acolhedor e preparado para o desenvolvimento do seu bebê.',
     href: '/bercario',
+    variant: 'bercario' as const,
   },
   {
     title: 'Educação Infantil',
     ageRange: '2 a 5 anos',
     description: 'Imersão bilíngue natural através do brincar. Desenvolvimento socioemocional, motor e cognitivo com inglês presente em cada momento.',
     href: '/educacao-infantil',
+    variant: 'infantil' as const,
   },
   {
     title: 'Fundamental I',
     ageRange: '6 a 10 anos',
     description: 'Currículo completo BNCC + educação bilíngue de excelência. Fluência real em inglês e base sólida para o futuro acadêmico.',
     href: '/fundamental',
+    variant: 'fundamental' as const,
   },
 ];
 
@@ -105,20 +109,25 @@ const Index = () => {
   return (
     <Layout>
       <Helmet>
-        <title>Grow Up Escola Bilíngue em [Cidade] | Berçário ao Fundamental</title>
+        <title>Grow Up Escola Bilíngue em Santo André | Berçário ao Fundamental</title>
         <meta 
           name="description" 
-          content="Escola bilíngue em [Cidade] com imersão em inglês do berçário ao 5º ano. Turmas reduzidas, período integral e metodologia que gera fluência real. Agende sua visita!" 
+          content="Escola bilíngue em Santo André com imersão em inglês do berçário ao 5º ano. Turmas reduzidas, período integral e metodologia que gera fluência real. Agende sua visita!" 
         />
-        <meta name="keywords" content="escola bilíngue [Cidade], educação bilíngue, berçário bilíngue, educação infantil bilíngue, fundamental bilíngue, matrículas abertas" />
+        <meta name="keywords" content="escola bilíngue Santo André, educação bilíngue, berçário bilíngue, educação infantil bilíngue, fundamental bilíngue, matrículas abertas" />
         <link rel="canonical" href="https://www.growupescola.com.br/" />
       </Helmet>
 
       {/* Hero Section */}
       <Hero
         variant="home"
-        badge="Escola Bilíngue em [Cidade]"
-        headline="Onde o futuro do seu filho começa em dois idiomas"
+        badge="Escola Bilíngue em Santo André"
+        headline={
+          <>
+            Onde o futuro do seu filho começa em{' '}
+            <span className="gradient-text">dois idiomas</span>
+          </>
+        }
         subheadline="Do berçário ao 5º ano, seu filho aprende inglês de forma natural, em um ambiente seguro, acolhedor e preparado para desenvolver todo o seu potencial."
         ctaText="Agendar Visita"
         ctaHref="/contato"
@@ -130,8 +139,9 @@ const Index = () => {
       {/* Trust Bar */}
       <TrustBar />
 
-      {/* Ciclos Section */}
-      <section className="section-padding bg-background">
+      {/* Wave + Ciclos Section */}
+      <WaveDivider color="sky" />
+      <section className="section-padding section-sky">
         <div className="container-custom">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -155,6 +165,7 @@ const Index = () => {
       </section>
 
       {/* Diferenciais */}
+      <WaveDivider color="white" />
       <GridDiferenciais
         title="Por que famílias escolhem a Grow Up"
         subtitle="Mais que uma escola bilíngue: um lugar onde seu filho cresce feliz, seguro e preparado para o mundo."
@@ -169,20 +180,25 @@ const Index = () => {
         ctaText="Conhecer nossa metodologia"
         ctaHref="/metodologia"
         imageAlt="Professora ensinando em inglês na Grow Up"
+        bgColor="green"
+        showWaves
       />
 
       {/* Depoimentos */}
+      <WaveDivider color="blue" />
       <DepoimentosCarousel 
         title="O que dizem as famílias Grow Up"
       />
 
       {/* Galeria Preview */}
+      <WaveDivider color="white" />
       <GaleriaPreview 
         title="Conheça nossos espaços"
       />
 
       {/* Escola Bilíngue em [Cidade] - SEO Local */}
-      <section className="section-padding bg-secondary/20">
+      <WaveDivider color="yellow" />
+      <section className="section-padding section-yellow">
         <div className="container-custom">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -191,13 +207,14 @@ const Index = () => {
             transition={{ duration: 0.5 }}
             className="mx-auto max-w-3xl text-center"
           >
-            <h2 className="heading-section">Escola bilíngue em [Cidade]</h2>
-            <p className="mt-4 text-muted-foreground">
-              Localizada em [Bairro], a Grow Up é referência em educação bilíngue na região. 
-              Atendemos famílias de [Cidade] e bairros próximos como [Lista de Bairros], 
-              oferecendo fácil acesso e estacionamento para os pais. Nossa estrutura foi 
-              projetada para proporcionar o melhor ambiente de aprendizado bilíngue, 
-              combinando conforto, segurança e espaços que estimulam o desenvolvimento integral.
+            <h2 className="heading-section">Escola bilíngue em Santo André</h2>
+            <p className="mt-4 text-muted-foreground leading-relaxed">
+              Localizada no Jd. Santo Antônio, a Grow Up é referência em educação bilíngue na região. 
+              Atendemos famílias de Santo André e bairros próximos como Vila Assunção, Campestre, 
+              Jardim Bela Vista e região do ABC. Nossa localização oferece fácil acesso e 
+              estacionamento para os pais. Nossa estrutura foi projetada para proporcionar o 
+              melhor ambiente de aprendizado bilíngue, combinando conforto, segurança e espaços 
+              que estimulam o desenvolvimento integral.
             </p>
             <div className="mt-8">
               <a href="/contato" className="btn-cta-primary inline-flex items-center gap-2">
@@ -213,6 +230,7 @@ const Index = () => {
         title="Dúvidas frequentes"
         subtitle="Respondemos as principais perguntas das famílias que nos procuram"
         items={faqItems}
+        showWaves
       />
 
       {/* CTA Final */}

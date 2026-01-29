@@ -2,6 +2,8 @@ import { Layout } from '@/components/layout/Layout';
 import { Breadcrumbs } from '@/components/shared/Breadcrumbs';
 import { MultiStepForm } from '@/components/shared/MultiStepForm';
 import { FAQAccordion } from '@/components/shared/FAQAccordion';
+import { WaveDivider } from '@/components/shared/WaveDivider';
+import { FloatingBlobs } from '@/components/shared/FloatingBlobs';
 import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
 import { MapPin, Phone, Mail, Clock, MessageCircle } from 'lucide-react';
@@ -77,20 +79,21 @@ export default function Contato() {
   return (
     <Layout>
       <Helmet>
-        <title>Agendar Visita | Grow Up Escola Bilíngue em [Cidade]</title>
+        <title>Agendar Visita | Grow Up Escola Bilíngue em Santo André</title>
         <meta 
           name="description" 
-          content="Agende uma visita gratuita à Grow Up Escola Bilíngue em [Cidade]. Conheça nossa estrutura, metodologia e equipe. Vagas abertas para [Ano Letivo]!" 
+          content="Agende uma visita gratuita à Grow Up Escola Bilíngue em Santo André. Conheça nossa estrutura, metodologia e equipe. Vagas abertas!" 
         />
-        <meta name="keywords" content="agendar visita escola bilíngue, tour escola [Cidade], matrícula escola bilíngue, contato grow up" />
+        <meta name="keywords" content="agendar visita escola bilíngue, tour escola Santo André, matrícula escola bilíngue, contato grow up" />
         <link rel="canonical" href="https://www.growupescola.com.br/contato" />
       </Helmet>
 
       <Breadcrumbs items={[{ label: 'Agendar Visita' }]} />
 
       {/* Hero com Form */}
-      <section className="section-padding bg-gradient-to-br from-primary/5 via-background to-secondary">
-        <div className="container-custom">
+      <section className="relative section-padding hero-gradient overflow-hidden">
+        <FloatingBlobs variant="hero" />
+        <div className="container-custom relative z-10 pt-8">
           <div className="grid gap-12 lg:grid-cols-2 lg:items-start">
             {/* Content */}
             <motion.div
@@ -98,9 +101,11 @@ export default function Contato() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
             >
-              <span className="badge-primary">Vagas para [Ano Letivo]</span>
-              <h1 className="heading-display mt-4">Agende sua visita gratuita</h1>
-              <p className="mt-4 text-lg text-muted-foreground">
+              <span className="badge-primary">Vagas Abertas</span>
+              <h1 className="heading-display mt-4">
+                Agende sua <span className="gradient-text">visita gratuita</span>
+              </h1>
+              <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
                 Venha conhecer a Grow Up pessoalmente. Nossa equipe vai apresentar 
                 a estrutura, explicar a metodologia e responder todas as suas dúvidas. 
                 A visita dura cerca de 40 minutos e você pode trazer seu filho.
@@ -116,11 +121,11 @@ export default function Contato() {
                     transition={{ duration: 0.5, delay: 0.2 + index * 0.1 }}
                     className="flex items-start gap-4"
                   >
-                    <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-primary/10">
+                    <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-2xl bg-primary/10">
                       <info.icon className="h-5 w-5 text-primary" />
                     </div>
                     <div>
-                      <p className="font-medium text-foreground">{info.label}</p>
+                      <p className="font-semibold text-foreground">{info.label}</p>
                       {info.href ? (
                         <a
                           href={info.href}
@@ -149,7 +154,7 @@ export default function Contato() {
                   href="https://wa.me/5511939466440?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20uma%20visita%20%C3%A0%20Grow%20Up%20-%20Bilingual%20School."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-[#128C7E]"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-[#128C7E] hover:scale-105"
                 >
                   <MessageCircle className="h-5 w-5" />
                   Falar pelo WhatsApp
@@ -170,16 +175,17 @@ export default function Contato() {
       </section>
 
       {/* Mapa */}
-      <section className="bg-muted">
-        <div className="aspect-[21/9] w-full">
+      <WaveDivider color="white" />
+      <section className="bg-card">
+        <div className="aspect-[21/9] w-full bg-muted">
           <div className="flex h-full w-full items-center justify-center text-muted-foreground">
-            [Google Maps Embed - [Endereço]]
+            [Google Maps Embed - R. Japão, 1058 – Jd. Santo Antônio – Santo André – SP]
           </div>
         </div>
       </section>
 
       {/* Bairros Atendidos */}
-      <section className="section-padding bg-background">
+      <section className="section-padding bg-card">
         <div className="container-custom">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -188,11 +194,11 @@ export default function Contato() {
             transition={{ duration: 0.5 }}
             className="mx-auto max-w-2xl text-center"
           >
-            <h2 className="heading-section">Atendemos toda a região de [Cidade]</h2>
-            <p className="mt-4 text-muted-foreground">
-              Recebemos famílias de diversos bairros, incluindo [Bairro 1], [Bairro 2], 
-              [Bairro 3], [Bairro 4], [Bairro 5] e região. Nossa localização em [Bairro] 
-              oferece fácil acesso pela [Avenida/Rua principal].
+            <h2 className="heading-section">Atendemos toda a região de Santo André</h2>
+            <p className="mt-4 text-muted-foreground leading-relaxed">
+              Recebemos famílias de diversos bairros, incluindo Jd. Santo Antônio, Vila Assunção, 
+              Campestre, Jd. Bela Vista, Centro e região do ABC. Nossa localização 
+              oferece fácil acesso e estacionamento para os pais.
             </p>
           </motion.div>
         </div>
@@ -203,6 +209,7 @@ export default function Contato() {
         title="Dúvidas sobre a visita e matrícula"
         subtitle="Respondemos as perguntas mais comuns de famílias interessadas"
         items={faqContato}
+        showWaves
       />
     </Layout>
   );

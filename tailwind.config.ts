@@ -51,6 +51,7 @@ export default {
           DEFAULT: "hsl(var(--success))",
           foreground: "hsl(var(--success-foreground))",
         },
+        "support-sky": "hsl(var(--support-sky))",
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",
@@ -63,17 +64,20 @@ export default {
         },
       },
       fontFamily: {
-        display: ['Playfair Display', 'Georgia', 'serif'],
+        display: ['Fredoka', 'Nunito', 'system-ui', 'sans-serif'],
         body: ['Inter', 'system-ui', 'sans-serif'],
       },
       borderRadius: {
         lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+        md: "calc(var(--radius) - 4px)",
+        sm: "calc(var(--radius) - 8px)",
+        input: "var(--radius-input)",
+        button: "var(--radius-button)",
       },
       boxShadow: {
         'card': 'var(--card-shadow)',
         'card-hover': 'var(--card-shadow-hover)',
+        'cta-glow': '0 10px 30px hsla(357, 74%, 49%, 0.25)',
       },
       keyframes: {
         "accordion-down": {
@@ -89,12 +93,17 @@ export default {
           to: { opacity: "1" },
         },
         "fade-up": {
-          from: { opacity: "0", transform: "translateY(20px)" },
+          from: { opacity: "0", transform: "translateY(16px)" },
           to: { opacity: "1", transform: "translateY(0)" },
         },
         "scale-in": {
           from: { opacity: "0", transform: "scale(0.95)" },
           to: { opacity: "1", transform: "scale(1)" },
+        },
+        "float": {
+          "0%, 100%": { transform: "translateY(0) translateX(0) scale(1)" },
+          "33%": { transform: "translateY(-15px) translateX(8px) scale(1.02)" },
+          "66%": { transform: "translateY(-8px) translateX(-5px) scale(0.98)" },
         },
       },
       animation: {
@@ -103,6 +112,9 @@ export default {
         "fade-in": "fade-in 0.5s ease-out forwards",
         "fade-up": "fade-up 0.6s ease-out forwards",
         "scale-in": "scale-in 0.3s ease-out forwards",
+        "float": "float 12s ease-in-out infinite",
+        "float-delayed": "float 14s ease-in-out infinite -4s",
+        "float-slow": "float 16s ease-in-out infinite -8s",
       },
     },
   },

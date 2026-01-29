@@ -6,6 +6,7 @@ import { DepoimentosCarousel } from '@/components/shared/DepoimentosCarousel';
 import { FAQAccordion } from '@/components/shared/FAQAccordion';
 import { CTASection } from '@/components/shared/CTASection';
 import { GaleriaPreview } from '@/components/shared/GaleriaPreview';
+import { WaveDivider } from '@/components/shared/WaveDivider';
 import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
 import { Clock, Heart, Sparkles, Baby, Shield, Music } from 'lucide-react';
@@ -63,12 +64,12 @@ export default function Bercario() {
   return (
     <Layout>
       <Helmet>
-        <title>Berçário Bilíngue em [Cidade] | Grow Up Escola Bilíngue</title>
+        <title>Berçário Bilíngue em Santo André | Grow Up Escola Bilíngue</title>
         <meta 
           name="description" 
-          content="Berçário bilíngue em [Cidade] para bebês de 4 meses a 2 anos. Cuidado integral, estimulação bilíngue e ambiente seguro. Agende sua visita!" 
+          content="Berçário bilíngue em Santo André para bebês de 4 meses a 2 anos. Cuidado integral, estimulação bilíngue e ambiente seguro. Agende sua visita!" 
         />
-        <meta name="keywords" content="berçário bilíngue [Cidade], berçário em [Cidade], creche bilíngue, maternal bilíngue, baby class" />
+        <meta name="keywords" content="berçário bilíngue Santo André, berçário em Santo André, creche bilíngue, maternal bilíngue, baby class" />
         <link rel="canonical" href="https://www.growupescola.com.br/bercario" />
       </Helmet>
 
@@ -77,15 +78,21 @@ export default function Bercario() {
       <Hero
         variant="ciclo"
         badge="4 meses a 2 anos"
-        headline="Berçário Bilíngue: cuidado integral desde os primeiros meses"
+        headline={
+          <>
+            <span className="text-support-sky">Berçário Bilíngue:</span> cuidado integral desde os primeiros meses
+          </>
+        }
         subheadline="Ambiente seguro e acolhedor onde seu bebê recebe estimulação bilíngue natural, cuidado individualizado e atenção de uma equipe especializada em primeira infância."
         ctaText="Agendar Visita ao Berçário"
         ctaHref="/contato"
         imageAlt="Bebês em ambiente acolhedor do berçário bilíngue Grow Up"
+        accentColor="green"
       />
 
       {/* Proposta do Berçário */}
-      <section className="section-padding bg-background">
+      <WaveDivider color="white" />
+      <section className="section-padding bg-card">
         <div className="container-custom">
           <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
             <motion.div
@@ -95,27 +102,27 @@ export default function Bercario() {
               transition={{ duration: 0.5 }}
             >
               <h2 className="heading-section">O melhor começo para a vida bilíngue</h2>
-              <p className="mt-4 text-muted-foreground">
+              <p className="mt-4 text-muted-foreground leading-relaxed">
                 Nos primeiros anos de vida, o cérebro do bebê está em plena formação e tem uma 
                 capacidade extraordinária de absorver idiomas. Na Grow Up, aproveitamos essa 
                 janela de oportunidade com estímulos bilíngues naturais e constantes.
               </p>
-              <p className="mt-4 text-muted-foreground">
+              <p className="mt-4 text-muted-foreground leading-relaxed">
                 Mas bilinguismo é só parte da história. Nosso berçário oferece cuidado integral: 
                 alimentação balanceada, rotina estruturada, estimulação sensorial e motora, 
                 tudo em um ambiente projetado especialmente para bebês.
               </p>
               <ul className="mt-6 space-y-3">
                 <li className="flex items-start gap-3">
-                  <span className="mt-1 h-2 w-2 rounded-full bg-primary flex-shrink-0" />
+                  <span className="mt-1.5 h-2 w-2 rounded-full bg-success flex-shrink-0" />
                   <span>Equipe especializada em primeira infância</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <span className="mt-1 h-2 w-2 rounded-full bg-primary flex-shrink-0" />
+                  <span className="mt-1.5 h-2 w-2 rounded-full bg-success flex-shrink-0" />
                   <span>Espaço exclusivo, separado das crianças maiores</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <span className="mt-1 h-2 w-2 rounded-full bg-primary flex-shrink-0" />
+                  <span className="mt-1.5 h-2 w-2 rounded-full bg-success flex-shrink-0" />
                   <span>Comunicação diária com fotos e relatórios</span>
                 </li>
               </ul>
@@ -131,7 +138,7 @@ export default function Bercario() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.2 }}
-              className="aspect-[4/3] overflow-hidden rounded-2xl bg-muted"
+              className="aspect-[4/3] overflow-hidden rounded-3xl bg-muted shadow-lg"
             >
               <div className="flex h-full w-full items-center justify-center text-muted-foreground">
                 [Imagem: bebês em atividade no berçário]
@@ -142,7 +149,8 @@ export default function Bercario() {
       </section>
 
       {/* Rotina */}
-      <section className="section-padding bg-secondary/20">
+      <WaveDivider color="green" />
+      <section className="section-padding section-green">
         <div className="container-custom">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -160,7 +168,7 @@ export default function Bercario() {
 
           <div className="mx-auto max-w-2xl">
             <div className="relative">
-              <div className="absolute left-4 top-0 bottom-0 w-px bg-border" />
+              <div className="absolute left-4 top-0 bottom-0 w-px bg-success/30" />
               {rotinaBercario.map((item, index) => (
                 <motion.div
                   key={index}
@@ -170,11 +178,11 @@ export default function Bercario() {
                   transition={{ duration: 0.5, delay: index * 0.05 }}
                   className="relative flex gap-6 pb-6 last:pb-0"
                 >
-                  <div className="relative z-10 flex h-8 w-8 items-center justify-center rounded-full bg-primary text-xs font-medium text-primary-foreground">
+                  <div className="relative z-10 flex h-8 w-8 items-center justify-center rounded-full bg-success text-xs font-medium text-success-foreground">
                     <Clock className="h-4 w-4" />
                   </div>
                   <div className="flex-1 pt-1">
-                    <span className="text-sm font-semibold text-primary">{item.time}</span>
+                    <span className="text-sm font-bold text-success">{item.time}</span>
                     <p className="mt-1 text-foreground">{item.activity}</p>
                   </div>
                 </motion.div>
@@ -185,6 +193,7 @@ export default function Bercario() {
       </section>
 
       {/* Diferenciais do Ciclo */}
+      <WaveDivider color="white" />
       <GridDiferenciais
         title="Por que escolher nosso Berçário"
         subtitle="Estrutura, equipe e metodologia pensadas para os primeiros anos de vida"
@@ -193,9 +202,11 @@ export default function Bercario() {
       />
 
       {/* Galeria */}
+      <WaveDivider color="white" />
       <GaleriaPreview title="Nosso espaço de Berçário" />
 
       {/* Depoimentos Segmentados */}
+      <WaveDivider color="blue" />
       <DepoimentosCarousel title="Famílias do Berçário" />
 
       {/* FAQ Específico */}
@@ -203,6 +214,7 @@ export default function Bercario() {
         title="Dúvidas sobre o Berçário"
         subtitle="Perguntas frequentes de pais que estão conhecendo nosso berçário"
         items={faqBercario}
+        showWaves
       />
 
       {/* CTA */}

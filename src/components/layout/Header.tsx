@@ -43,15 +43,15 @@ export function Header() {
     <header
       className={`fixed left-0 right-0 top-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? 'bg-background/95 shadow-md backdrop-blur-md'
+          ? 'glass shadow-md border-b border-border/50'
           : 'bg-transparent'
       }`}
     >
       <nav className="container-custom">
         <div className="flex h-20 items-center justify-between">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary">
+          <Link to="/" className="flex items-center gap-2 group">
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary transition-transform group-hover:scale-105">
               <span className="font-display text-lg font-bold text-primary-foreground">G</span>
             </div>
             <span className="font-display text-xl font-bold text-foreground">
@@ -67,15 +67,17 @@ export function Header() {
                   <button
                     onMouseEnter={() => setOpenDropdown(item.name)}
                     onMouseLeave={() => setOpenDropdown(null)}
-                    className="flex items-center gap-1 rounded-lg px-4 py-2 text-sm font-medium text-foreground/80 transition-colors hover:bg-secondary hover:text-foreground"
+                    className="flex items-center gap-1 rounded-full px-4 py-2 text-sm font-medium text-foreground/80 transition-colors hover:bg-secondary hover:text-foreground"
                   >
                     {item.name}
-                    <ChevronDown className="h-4 w-4" />
+                    <ChevronDown className="h-4 w-4 transition-transform" style={{
+                      transform: openDropdown === item.name ? 'rotate(180deg)' : 'none'
+                    }} />
                   </button>
                 ) : (
                   <Link
                     to={item.href}
-                    className="rounded-lg px-4 py-2 text-sm font-medium text-foreground/80 transition-colors hover:bg-secondary hover:text-foreground"
+                    className="rounded-full px-4 py-2 text-sm font-medium text-foreground/80 transition-colors hover:bg-secondary hover:text-foreground"
                   >
                     {item.name}
                   </Link>
@@ -94,12 +96,12 @@ export function Header() {
                         onMouseLeave={() => setOpenDropdown(null)}
                         className="absolute left-0 top-full w-64 pt-2"
                       >
-                        <div className="rounded-xl border bg-card p-2 shadow-lg">
+                        <div className="rounded-2xl border bg-card p-2 shadow-lg">
                           {item.children.map((child) => (
                             <Link
                               key={child.name}
                               to={child.href}
-                              className="block rounded-lg px-4 py-3 transition-colors hover:bg-secondary"
+                              className="block rounded-xl px-4 py-3 transition-colors hover:bg-secondary"
                             >
                               <span className="block font-medium text-foreground">
                                 {child.name}
@@ -130,7 +132,7 @@ export function Header() {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="rounded-lg p-2 text-foreground lg:hidden"
+            className="rounded-xl p-2 text-foreground transition-colors hover:bg-secondary lg:hidden"
             aria-label={isMobileMenuOpen ? 'Fechar menu' : 'Abrir menu'}
           >
             {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -145,7 +147,7 @@ export function Header() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="border-t bg-background lg:hidden"
+            className="border-t bg-card lg:hidden"
           >
             <div className="container-custom py-4">
               {navigation.map((item) => (
@@ -175,7 +177,7 @@ export function Header() {
                               <Link
                                 key={child.name}
                                 to={child.href}
-                                className="block py-2 text-muted-foreground"
+                                className="block py-2 text-muted-foreground hover:text-primary transition-colors"
                               >
                                 {child.name}
                                 <span className="ml-2 text-sm">({child.description})</span>
@@ -188,7 +190,7 @@ export function Header() {
                   ) : (
                     <Link
                       to={item.href}
-                      className="block py-3 font-medium"
+                      className="block py-3 font-medium hover:text-primary transition-colors"
                     >
                       {item.name}
                     </Link>

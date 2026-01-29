@@ -6,6 +6,7 @@ import { DepoimentosCarousel } from '@/components/shared/DepoimentosCarousel';
 import { FAQAccordion } from '@/components/shared/FAQAccordion';
 import { CTASection } from '@/components/shared/CTASection';
 import { GaleriaPreview } from '@/components/shared/GaleriaPreview';
+import { WaveDivider } from '@/components/shared/WaveDivider';
 import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
 import { Clock, Palette, Music, BookOpen, Users, Sparkles } from 'lucide-react';
@@ -65,12 +66,12 @@ export default function EducacaoInfantil() {
   return (
     <Layout>
       <Helmet>
-        <title>Educação Infantil Bilíngue em [Cidade] | Grow Up</title>
+        <title>Educação Infantil Bilíngue em Santo André | Grow Up</title>
         <meta 
           name="description" 
-          content="Educação Infantil bilíngue em [Cidade] para crianças de 2 a 5 anos. Imersão em inglês, aprendizado pelo brincar e desenvolvimento integral. Agende sua visita!" 
+          content="Educação Infantil bilíngue em Santo André para crianças de 2 a 5 anos. Imersão em inglês, aprendizado pelo brincar e desenvolvimento integral. Agende sua visita!" 
         />
-        <meta name="keywords" content="educação infantil bilíngue [Cidade], pré-escola bilíngue, maternal bilíngue, jardim bilíngue, escola infantil" />
+        <meta name="keywords" content="educação infantil bilíngue Santo André, pré-escola bilíngue, maternal bilíngue, jardim bilíngue, escola infantil" />
         <link rel="canonical" href="https://www.growupescola.com.br/educacao-infantil" />
       </Helmet>
 
@@ -79,15 +80,21 @@ export default function EducacaoInfantil() {
       <Hero
         variant="ciclo"
         badge="2 a 5 anos"
-        headline="Educação Infantil Bilíngue: onde aprender é uma aventura"
+        headline={
+          <>
+            <span className="text-support-sky">Educação Infantil Bilíngue:</span> onde aprender é uma aventura
+          </>
+        }
         subheadline="Seu filho aprende inglês naturalmente enquanto desenvolve habilidades sociais, emocionais e cognitivas através do brincar, da arte e da descoberta."
         ctaText="Agendar Visita"
         ctaHref="/contato"
         imageAlt="Crianças em atividade na Educação Infantil bilíngue Grow Up"
+        accentColor="sky"
       />
 
       {/* Proposta */}
-      <section className="section-padding bg-background">
+      <WaveDivider color="white" />
+      <section className="section-padding bg-card">
         <div className="container-custom">
           <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
             <motion.div
@@ -97,27 +104,27 @@ export default function EducacaoInfantil() {
               transition={{ duration: 0.5 }}
             >
               <h2 className="heading-section">A base que define o futuro</h2>
-              <p className="mt-4 text-muted-foreground">
+              <p className="mt-4 text-muted-foreground leading-relaxed">
                 A Educação Infantil é a fase mais importante para o desenvolvimento. É quando 
                 se formam as bases da linguagem, da socialização, da curiosidade e do amor 
                 pelo aprendizado. Na Grow Up, aproveitamos cada momento dessa fase preciosa.
               </p>
-              <p className="mt-4 text-muted-foreground">
+              <p className="mt-4 text-muted-foreground leading-relaxed">
                 Com imersão bilíngue natural, seu filho vivencia o inglês em brincadeiras, 
                 projetos, músicas e na rotina do dia. Sem pressão, sem tradução forçada – 
                 apenas a experiência real de viver em dois idiomas.
               </p>
               <ul className="mt-6 space-y-3">
                 <li className="flex items-start gap-3">
-                  <span className="mt-1 h-2 w-2 rounded-full bg-primary flex-shrink-0" />
+                  <span className="mt-1.5 h-2 w-2 rounded-full bg-support-sky flex-shrink-0" />
                   <span>Currículo BNCC + metodologia bilíngue internacional</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <span className="mt-1 h-2 w-2 rounded-full bg-primary flex-shrink-0" />
+                  <span className="mt-1.5 h-2 w-2 rounded-full bg-support-sky flex-shrink-0" />
                   <span>Professores especializados em primeira infância</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <span className="mt-1 h-2 w-2 rounded-full bg-primary flex-shrink-0" />
+                  <span className="mt-1.5 h-2 w-2 rounded-full bg-support-sky flex-shrink-0" />
                   <span>Preparação natural para alfabetização bilíngue</span>
                 </li>
               </ul>
@@ -133,7 +140,7 @@ export default function EducacaoInfantil() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.2 }}
-              className="aspect-[4/3] overflow-hidden rounded-2xl bg-muted"
+              className="aspect-[4/3] overflow-hidden rounded-3xl bg-muted shadow-lg"
             >
               <div className="flex h-full w-full items-center justify-center text-muted-foreground">
                 [Imagem: crianças em atividade na Ed. Infantil]
@@ -144,7 +151,8 @@ export default function EducacaoInfantil() {
       </section>
 
       {/* Rotina */}
-      <section className="section-padding bg-secondary/20">
+      <WaveDivider color="sky" />
+      <section className="section-padding section-sky">
         <div className="container-custom">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -162,7 +170,7 @@ export default function EducacaoInfantil() {
 
           <div className="mx-auto max-w-2xl">
             <div className="relative">
-              <div className="absolute left-4 top-0 bottom-0 w-px bg-border" />
+              <div className="absolute left-4 top-0 bottom-0 w-px bg-support-sky/30" />
               {rotinaInfantil.map((item, index) => (
                 <motion.div
                   key={index}
@@ -172,11 +180,11 @@ export default function EducacaoInfantil() {
                   transition={{ duration: 0.5, delay: index * 0.05 }}
                   className="relative flex gap-6 pb-5 last:pb-0"
                 >
-                  <div className="relative z-10 flex h-8 w-8 items-center justify-center rounded-full bg-primary text-xs font-medium text-primary-foreground">
+                  <div className="relative z-10 flex h-8 w-8 items-center justify-center rounded-full bg-support-sky text-xs font-medium text-white">
                     <Clock className="h-4 w-4" />
                   </div>
                   <div className="flex-1 pt-1">
-                    <span className="text-sm font-semibold text-primary">{item.time}</span>
+                    <span className="text-sm font-bold text-support-sky">{item.time}</span>
                     <p className="mt-1 text-foreground">{item.activity}</p>
                   </div>
                 </motion.div>
@@ -186,6 +194,7 @@ export default function EducacaoInfantil() {
         </div>
       </section>
 
+      <WaveDivider color="white" />
       <GridDiferenciais
         title="Diferenciais da Educação Infantil"
         subtitle="O que faz nossa Educação Infantil bilíngue ser especial"
@@ -193,14 +202,17 @@ export default function EducacaoInfantil() {
         columns={3}
       />
 
+      <WaveDivider color="white" />
       <GaleriaPreview title="Nossos espaços de Educação Infantil" />
 
+      <WaveDivider color="blue" />
       <DepoimentosCarousel title="Famílias da Educação Infantil" />
 
       <FAQAccordion
         title="Dúvidas sobre a Educação Infantil"
         subtitle="Perguntas frequentes de pais interessados nesta fase"
         items={faqInfantil}
+        showWaves
       />
 
       <CTASection 

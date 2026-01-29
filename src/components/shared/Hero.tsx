@@ -3,11 +3,12 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
+import { FloatingBlobs } from './FloatingBlobs';
 
 interface HeroProps {
   variant?: 'home' | 'page' | 'ciclo';
   badge?: string;
-  headline: string;
+  headline: string | ReactNode;
   subheadline?: string;
   ctaText?: string;
   ctaHref?: string;
@@ -16,6 +17,7 @@ interface HeroProps {
   imageSrc?: string;
   imageAlt?: string;
   children?: ReactNode;
+  accentColor?: 'green' | 'sky' | 'blue';
 }
 
 export function Hero({
@@ -30,11 +32,20 @@ export function Hero({
   imageSrc,
   imageAlt = 'Imagem',
   children,
+  accentColor = 'blue',
 }: HeroProps) {
+  const accentBgMap = {
+    green: 'section-green',
+    sky: 'section-sky',
+    blue: 'section-blue',
+  };
+
   if (variant === 'home') {
     return (
-      <section className="relative min-h-[90vh] overflow-hidden bg-gradient-to-br from-primary/5 via-background to-secondary">
-        <div className="container-custom relative z-10 flex min-h-[90vh] items-center">
+      <section className="relative min-h-[90vh] overflow-hidden hero-gradient">
+        <FloatingBlobs variant="hero" />
+        
+        <div className="container-custom relative z-10 flex min-h-[90vh] items-center pt-20">
           <div className="grid gap-12 lg:grid-cols-2 lg:gap-8">
             {/* Content */}
             <motion.div
@@ -57,7 +68,7 @@ export function Hero({
                 {headline}
               </h1>
               {subheadline && (
-                <p className="mt-6 text-lg text-muted-foreground md:text-xl">
+                <p className="mt-6 text-lg text-muted-foreground md:text-xl leading-relaxed">
                   {subheadline}
                 </p>
               )}
@@ -86,7 +97,7 @@ export function Hero({
               transition={{ duration: 0.6, delay: 0.2 }}
               className="relative hidden lg:block"
             >
-              <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-muted shadow-2xl">
+              <div className="aspect-[4/3] overflow-hidden rounded-3xl bg-muted shadow-2xl">
                 {imageSrc ? (
                   <img
                     src={imageSrc}
@@ -101,16 +112,10 @@ export function Hero({
                 )}
               </div>
               {/* Decorative Elements */}
-              <div className="absolute -bottom-4 -left-4 h-24 w-24 rounded-2xl bg-accent/20" />
+              <div className="absolute -bottom-6 -left-6 h-24 w-24 rounded-3xl bg-accent/30" />
               <div className="absolute -right-4 -top-4 h-16 w-16 rounded-full bg-primary/20" />
             </motion.div>
           </div>
-        </div>
-
-        {/* Background Decoration */}
-        <div className="absolute inset-0 -z-10 opacity-30">
-          <div className="absolute right-0 top-0 h-96 w-96 rounded-full bg-primary/10 blur-3xl" />
-          <div className="absolute bottom-0 left-0 h-96 w-96 rounded-full bg-accent/10 blur-3xl" />
         </div>
       </section>
     );
@@ -118,8 +123,9 @@ export function Hero({
 
   // Page & Ciclo variants
   return (
-    <section className={`relative overflow-hidden ${variant === 'ciclo' ? 'bg-gradient-to-br from-primary/5 via-background to-secondary' : 'bg-secondary/30'}`}>
-      <div className="container-custom section-padding">
+    <section className={`relative overflow-hidden ${variant === 'ciclo' ? `${accentBgMap[accentColor]}` : 'section-sky'}`}>
+      <FloatingBlobs variant="section" />
+      <div className="container-custom section-padding relative z-10 pt-28">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -128,7 +134,11 @@ export function Hero({
         >
           <div>
             {badge && (
-              <span className="badge-primary mb-4 inline-block">
+              <span className={`mb-4 inline-block ${
+                accentColor === 'green' ? 'badge-success' :
+                accentColor === 'sky' ? 'badge-sky' :
+                'badge-primary'
+              }`}>
                 {badge}
               </span>
             )}
@@ -136,7 +146,7 @@ export function Hero({
               {headline}
             </h1>
             {subheadline && (
-              <p className="mt-4 text-lg text-muted-foreground">
+              <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
                 {subheadline}
               </p>
             )}
@@ -162,7 +172,7 @@ export function Hero({
               transition={{ duration: 0.6, delay: 0.2 }}
               className="mt-8 lg:mt-0"
             >
-              <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-muted shadow-xl">
+              <div className="aspect-[4/3] overflow-hidden rounded-3xl bg-muted shadow-xl">
                 {imageSrc ? (
                   <img
                     src={imageSrc}
