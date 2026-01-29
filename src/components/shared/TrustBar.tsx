@@ -4,7 +4,7 @@ import { Award, Users, Calendar, Star } from 'lucide-react';
 const trustItems = [
   {
     icon: Calendar,
-    number: '[X]',
+    number: '[X]+',
     label: 'Anos de experiência',
   },
   {
@@ -14,13 +14,13 @@ const trustItems = [
   },
   {
     icon: Star,
-    number: '[X.X]',
+    number: '4.9',
     label: 'Avaliação Google',
   },
   {
     icon: Award,
-    number: '[X]%',
-    label: 'Fluência em inglês',
+    number: '100%',
+    label: 'Aprovação Cambridge',
   },
 ];
 

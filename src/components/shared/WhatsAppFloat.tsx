@@ -2,22 +2,23 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MessageCircle, X, Calendar, HelpCircle } from 'lucide-react';
 
+const whatsappNumber = '55[WhatsApp]';
+
 const options = [
   {
     label: 'Agendar visita',
-    message: 'Olá! Gostaria de agendar uma visita à escola.',
+    message: 'Olá! Gostaria de agendar uma visita à Grow Up para conhecer a escola. Podem me ajudar?',
     icon: Calendar,
   },
   {
     label: 'Tirar dúvidas',
-    message: 'Olá! Tenho algumas dúvidas sobre a escola.',
+    message: 'Olá! Tenho algumas dúvidas sobre a Grow Up e gostaria de mais informações.',
     icon: HelpCircle,
   },
 ];
 
 export function WhatsAppFloat() {
   const [isOpen, setIsOpen] = useState(false);
-  const whatsappNumber = '[WhatsApp]'; // Placeholder
 
   const handleOptionClick = (message: string) => {
     const encodedMessage = encodeURIComponent(message);
@@ -34,19 +35,24 @@ export function WhatsAppFloat() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.8, y: 20 }}
             transition={{ duration: 0.2 }}
-            className="absolute bottom-16 right-0 mb-2 w-64"
+            className="absolute bottom-16 right-0 mb-2 w-72"
           >
-            <div className="rounded-xl border bg-card p-2 shadow-lg">
-              <p className="px-3 py-2 text-sm font-medium text-foreground">
+            <div className="rounded-xl border bg-card p-3 shadow-lg">
+              <p className="px-2 py-2 font-medium text-foreground">
                 Como podemos ajudar?
+              </p>
+              <p className="px-2 pb-2 text-sm text-muted-foreground">
+                Escolha uma opção para iniciar a conversa
               </p>
               {options.map((option) => (
                 <button
                   key={option.label}
                   onClick={() => handleOptionClick(option.message)}
-                  className="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-left text-sm transition-colors hover:bg-secondary"
+                  className="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-left text-sm font-medium transition-colors hover:bg-secondary"
                 >
-                  <option.icon className="h-5 w-5 text-[#25D366]" />
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#25D366]/10">
+                    <option.icon className="h-5 w-5 text-[#25D366]" />
+                  </div>
                   <span>{option.label}</span>
                 </button>
               ))}

@@ -7,39 +7,81 @@ import { FAQAccordion } from '@/components/shared/FAQAccordion';
 import { CTASection } from '@/components/shared/CTASection';
 import { GaleriaPreview } from '@/components/shared/GaleriaPreview';
 import { motion } from 'framer-motion';
-import { Clock, Heart, Sparkles, Baby } from 'lucide-react';
+import { Helmet } from 'react-helmet-async';
+import { Clock, Heart, Sparkles, Baby, Shield, Music } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const rotinaBercario = [
-  { time: '[07h00]', activity: '[Acolhimento e café da manhã]' },
-  { time: '[08h30]', activity: '[Atividades sensoriais / English Circle Time]' },
-  { time: '[10h00]', activity: '[Lanche e descanso]' },
-  { time: '[11h00]', activity: '[Atividades dirigidas / Estimulação]' },
-  { time: '[12h00]', activity: '[Almoço]' },
-  { time: '[13h00]', activity: '[Soninho / Repouso]' },
-  { time: '[15h00]', activity: '[Lanche da tarde]' },
-  { time: '[16h00]', activity: '[Atividades livres / Música / Arte]' },
+  { time: '07h00', activity: 'Acolhimento e café da manhã' },
+  { time: '08h30', activity: 'Circle Time bilíngue: músicas e histórias' },
+  { time: '09h30', activity: 'Atividades sensoriais e estimulação motora' },
+  { time: '10h30', activity: 'Lanche da manhã' },
+  { time: '11h00', activity: 'Exploração livre e brincadeiras dirigidas' },
+  { time: '12h00', activity: 'Almoço' },
+  { time: '13h00', activity: 'Soninho com música ambiente' },
+  { time: '15h00', activity: 'Lanche da tarde e atividades leves' },
+  { time: '16h00', activity: 'Música, arte sensorial e despedida' },
 ];
 
 const diferenciaisBercario = [
-  { icon: Baby, title: '[Proporção reduzida]', description: '[Descrição placeholder sobre quantidade de cuidadores por bebê]' },
-  { icon: Heart, title: '[Acolhimento humanizado]', description: '[Descrição placeholder sobre processo de adaptação]' },
-  { icon: Clock, title: '[Rotina estruturada]', description: '[Descrição placeholder sobre importância da rotina]' },
-  { icon: Sparkles, title: '[Estimulação bilíngue]', description: '[Descrição placeholder sobre primeiros contatos com inglês]' },
+  { icon: Baby, title: 'Proporção cuidador/bebê ideal', description: 'Máximo de 4 bebês por educador, garantindo atenção integral e cuidado individualizado para cada criança.' },
+  { icon: Heart, title: 'Adaptação acolhedora', description: 'Processo gradual e respeitoso, com participação ativa da família. Cada bebê tem seu tempo, e nós respeitamos.' },
+  { icon: Sparkles, title: 'Estimulação bilíngue desde cedo', description: 'Músicas, histórias e comandos em inglês desde os primeiros meses. O cérebro do bebê absorve naturalmente.' },
+  { icon: Shield, title: 'Ambiente 100% seguro', description: 'Espaço projetado para bebês: piso emborrachado, móveis sem quinas, monitoramento constante e higienização rigorosa.' },
+  { icon: Music, title: 'Musicalização e movimento', description: 'Estímulos sensoriais que desenvolvem coordenação, ritmo e linguagem de forma lúdica e prazerosa.' },
+  { icon: Clock, title: 'Comunicação em tempo real', description: 'Relatório diário com fotos, alimentação, sono e atividades. Você acompanha cada momento do seu bebê.' },
+];
+
+const faqBercario = [
+  {
+    question: 'A partir de que idade vocês recebem bebês?',
+    answer: 'Recebemos bebês a partir de 4 meses de idade. Nossa estrutura e equipe estão preparadas para cuidar dos pequenos com toda segurança e carinho que essa fase exige.',
+  },
+  {
+    question: 'Como funciona o bilinguismo com bebês tão pequenos?',
+    answer: 'Nos primeiros anos, o cérebro está em plena formação e absorve idiomas naturalmente. Usamos músicas, histórias, comandos e interações em inglês ao longo do dia. O bebê não "estuda" – ele ouve e internaliza.',
+  },
+  {
+    question: 'Qual a proporção de cuidadores por bebê?',
+    answer: 'Mantemos no máximo 4 bebês por educador, muito abaixo da média do mercado. Isso garante atenção individualizada para alimentação, sono, troca e estimulação.',
+  },
+  {
+    question: 'Como é feita a comunicação com os pais?',
+    answer: 'Enviamos relatório diário via aplicativo com informações sobre alimentação, sono, evacuações e atividades, além de fotos dos momentos especiais. Reuniões individuais acontecem periodicamente.',
+  },
+  {
+    question: 'Posso amamentar meu bebê na escola?',
+    answer: 'Sim! Temos espaço reservado para amamentação. Mães que desejam continuar amamentando são muito bem-vindas para visitar a escola nos horários combinados.',
+  },
+  {
+    question: 'Como funciona o período de adaptação no berçário?',
+    answer: 'A adaptação é gradual e individualizada. Começa com períodos curtos, com a presença de um familiar, e vai aumentando conforme o bebê demonstra segurança. Não temos pressa – cada bebê tem seu ritmo.',
+  },
 ];
 
 export default function Bercario() {
   return (
     <Layout>
+      <Helmet>
+        <title>Berçário Bilíngue em [Cidade] | Grow Up Escola Bilíngue</title>
+        <meta 
+          name="description" 
+          content="Berçário bilíngue em [Cidade] para bebês de 4 meses a 2 anos. Cuidado integral, estimulação bilíngue e ambiente seguro. Agende sua visita!" 
+        />
+        <meta name="keywords" content="berçário bilíngue [Cidade], berçário em [Cidade], creche bilíngue, maternal bilíngue, baby class" />
+        <link rel="canonical" href="https://www.growupescola.com.br/bercario" />
+      </Helmet>
+
       <Breadcrumbs items={[{ label: 'Berçário' }]} />
 
       <Hero
         variant="ciclo"
-        badge="0 a 2 anos"
-        headline="[Berçário Bilíngue]"
-        subheadline="[Subtítulo placeholder - cuidado integral, estimulação afetiva e cognitiva, primeiros passos do bilinguismo natural]"
-        ctaText="Agendar Visita"
+        badge="4 meses a 2 anos"
+        headline="Berçário Bilíngue: cuidado integral desde os primeiros meses"
+        subheadline="Ambiente seguro e acolhedor onde seu bebê recebe estimulação bilíngue natural, cuidado individualizado e atenção de uma equipe especializada em primeira infância."
+        ctaText="Agendar Visita ao Berçário"
         ctaHref="/contato"
-        imageAlt="[Bebês em ambiente acolhedor do berçário]"
+        imageAlt="Bebês em ambiente acolhedor do berçário bilíngue Grow Up"
       />
 
       {/* Proposta do Berçário */}
@@ -52,27 +94,36 @@ export default function Bercario() {
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
             >
-              <h2 className="heading-section">[O que oferecemos no Berçário]</h2>
+              <h2 className="heading-section">O melhor começo para a vida bilíngue</h2>
               <p className="mt-4 text-muted-foreground">
-                [Parágrafo 1 - placeholder sobre a proposta do berçário, cuidado integral, parceria com a família]
+                Nos primeiros anos de vida, o cérebro do bebê está em plena formação e tem uma 
+                capacidade extraordinária de absorver idiomas. Na Grow Up, aproveitamos essa 
+                janela de oportunidade com estímulos bilíngues naturais e constantes.
               </p>
               <p className="mt-4 text-muted-foreground">
-                [Parágrafo 2 - placeholder sobre estimulação adequada à faixa etária, desenvolvimento motor, cognitivo e emocional]
+                Mas bilinguismo é só parte da história. Nosso berçário oferece cuidado integral: 
+                alimentação balanceada, rotina estruturada, estimulação sensorial e motora, 
+                tudo em um ambiente projetado especialmente para bebês.
               </p>
               <ul className="mt-6 space-y-3">
                 <li className="flex items-start gap-3">
                   <span className="mt-1 h-2 w-2 rounded-full bg-primary flex-shrink-0" />
-                  <span>[Benefício 1 - placeholder]</span>
+                  <span>Equipe especializada em primeira infância</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="mt-1 h-2 w-2 rounded-full bg-primary flex-shrink-0" />
-                  <span>[Benefício 2 - placeholder]</span>
+                  <span>Espaço exclusivo, separado das crianças maiores</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="mt-1 h-2 w-2 rounded-full bg-primary flex-shrink-0" />
-                  <span>[Benefício 3 - placeholder]</span>
+                  <span>Comunicação diária com fotos e relatórios</span>
                 </li>
               </ul>
+              <div className="mt-8">
+                <Link to="/contato" className="btn-cta-primary inline-flex items-center gap-2">
+                  Conhecer o Berçário
+                </Link>
+              </div>
             </motion.div>
 
             <motion.div
@@ -83,7 +134,7 @@ export default function Bercario() {
               className="aspect-[4/3] overflow-hidden rounded-2xl bg-muted"
             >
               <div className="flex h-full w-full items-center justify-center text-muted-foreground">
-                [Imagem do Berçário]
+                [Imagem: bebês em atividade no berçário]
               </div>
             </motion.div>
           </div>
@@ -100,9 +151,10 @@ export default function Bercario() {
             transition={{ duration: 0.5 }}
             className="mx-auto max-w-2xl text-center mb-12"
           >
-            <h2 className="heading-section">[Um dia no Berçário]</h2>
+            <h2 className="heading-section">Um dia no Berçário Grow Up</h2>
             <p className="mt-4 text-muted-foreground">
-              [Subtítulo sobre a rotina - estrutura, flexibilidade, respeito ao ritmo de cada bebê]
+              Rotina estruturada com flexibilidade para respeitar o ritmo de cada bebê. 
+              Alimentação, sono e estímulos acontecem de forma natural e acolhedora.
             </p>
           </motion.div>
 
@@ -115,14 +167,14 @@ export default function Bercario() {
                   initial={{ opacity: 0, x: -20 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="relative flex gap-6 pb-8 last:pb-0"
+                  transition={{ duration: 0.5, delay: index * 0.05 }}
+                  className="relative flex gap-6 pb-6 last:pb-0"
                 >
                   <div className="relative z-10 flex h-8 w-8 items-center justify-center rounded-full bg-primary text-xs font-medium text-primary-foreground">
                     <Clock className="h-4 w-4" />
                   </div>
                   <div className="flex-1 pt-1">
-                    <span className="text-sm font-medium text-primary">{item.time}</span>
+                    <span className="text-sm font-semibold text-primary">{item.time}</span>
                     <p className="mt-1 text-foreground">{item.activity}</p>
                   </div>
                 </motion.div>
@@ -134,25 +186,31 @@ export default function Bercario() {
 
       {/* Diferenciais do Ciclo */}
       <GridDiferenciais
-        title="[Diferenciais do Berçário]"
+        title="Por que escolher nosso Berçário"
+        subtitle="Estrutura, equipe e metodologia pensadas para os primeiros anos de vida"
         items={diferenciaisBercario}
-        columns={4}
+        columns={3}
       />
 
       {/* Galeria */}
-      <GaleriaPreview title="[Nosso Berçário]" />
+      <GaleriaPreview title="Nosso espaço de Berçário" />
 
       {/* Depoimentos Segmentados */}
-      <DepoimentosCarousel title="[Famílias do Berçário]" />
+      <DepoimentosCarousel title="Famílias do Berçário" />
 
       {/* FAQ Específico */}
       <FAQAccordion
-        title="[Dúvidas sobre o Berçário]"
-        maxItems={4}
+        title="Dúvidas sobre o Berçário"
+        subtitle="Perguntas frequentes de pais que estão conhecendo nosso berçário"
+        items={faqBercario}
       />
 
       {/* CTA */}
-      <CTASection />
+      <CTASection 
+        headline="Quer conhecer nosso Berçário pessoalmente?"
+        subheadline="Agende uma visita e veja de perto o ambiente onde seu bebê vai crescer com cuidado, carinho e estímulos bilíngues."
+        ctaText="Agendar Visita"
+      />
     </Layout>
   );
 }

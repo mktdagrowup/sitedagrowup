@@ -4,31 +4,50 @@ import { Breadcrumbs } from '@/components/shared/Breadcrumbs';
 import { GridDiferenciais } from '@/components/shared/GridDiferenciais';
 import { CTASection } from '@/components/shared/CTASection';
 import { motion } from 'framer-motion';
+import { Helmet } from 'react-helmet-async';
 import { Heart, Target, Eye, Users } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const valores = [
-  { icon: Heart, title: '[Valor 1]', description: '[Descrição placeholder sobre o primeiro valor da escola]' },
-  { icon: Target, title: '[Valor 2]', description: '[Descrição placeholder sobre o segundo valor da escola]' },
-  { icon: Eye, title: '[Valor 3]', description: '[Descrição placeholder sobre o terceiro valor da escola]' },
-  { icon: Users, title: '[Valor 4]', description: '[Descrição placeholder sobre o quarto valor da escola]' },
+  { icon: Heart, title: 'Acolhimento', description: 'Cada criança é única e merece ser vista, ouvida e respeitada em seu tempo e individualidade.' },
+  { icon: Target, title: 'Excelência', description: 'Buscamos o melhor em tudo que fazemos: metodologia, equipe, estrutura e resultados.' },
+  { icon: Eye, title: 'Transparência', description: 'Comunicação clara e constante com as famílias. Portas sempre abertas para diálogo.' },
+  { icon: Users, title: 'Parceria', description: 'Escola e família juntas pelo mesmo objetivo: o desenvolvimento pleno de cada criança.' },
 ];
 
 const equipe = [
-  { name: '[Nome Diretor(a)]', role: '[Direção]', description: '[Bio curta placeholder]' },
-  { name: '[Nome Coordenador(a) 1]', role: '[Coordenação Pedagógica]', description: '[Bio curta placeholder]' },
-  { name: '[Nome Coordenador(a) 2]', role: '[Coordenação Bilíngue]', description: '[Bio curta placeholder]' },
-  { name: '[Nome Profissional]', role: '[Psicopedagogia]', description: '[Bio curta placeholder]' },
+  { name: '[Nome da Diretora]', role: 'Diretora Geral', description: 'Pedagoga com especialização em educação bilíngue e mais de [X] anos de experiência em gestão escolar.' },
+  { name: '[Nome Coord. Pedagógica]', role: 'Coordenação Pedagógica', description: 'Responsável pelo acompanhamento pedagógico e desenvolvimento curricular em português.' },
+  { name: '[Nome Coord. Bilíngue]', role: 'Coordenação Bilíngue', description: 'Especialista em metodologias de imersão e responsável pela qualidade do programa em inglês.' },
+  { name: '[Nome Psicóloga/Orientadora]', role: 'Orientação Educacional', description: 'Acompanhamento socioemocional dos alunos e apoio às famílias no processo de desenvolvimento.' },
+];
+
+const timeline = [
+  { year: '[Ano de Fundação]', title: 'Fundação da Grow Up', description: 'Nascemos com a missão de oferecer educação bilíngue de qualidade em [Cidade].' },
+  { year: '[Ano + 2]', title: 'Expansão da estrutura', description: 'Ampliação do espaço físico para atender a crescente demanda das famílias.' },
+  { year: '[Ano + 4]', title: 'Parceria Cambridge', description: 'Nos tornamos centro preparatório para certificações internacionais Cambridge.' },
+  { year: 'Hoje', title: '[Número] famílias confiam em nós', description: 'Consolidados como referência em educação bilíngue na região de [Cidade].' },
 ];
 
 export default function Sobre() {
   return (
     <Layout>
+      <Helmet>
+        <title>Sobre a Grow Up | Escola Bilíngue em [Cidade]</title>
+        <meta 
+          name="description" 
+          content="Conheça a história da Grow Up Escola Bilíngue, nossa missão, valores e a equipe apaixonada por educação que cuida do seu filho em [Cidade]." 
+        />
+        <meta name="keywords" content="sobre grow up escola, história escola bilíngue, equipe pedagógica, missão escola" />
+        <link rel="canonical" href="https://www.growupescola.com.br/sobre" />
+      </Helmet>
+
       <Breadcrumbs items={[{ label: 'Sobre' }]} />
 
       <Hero
         variant="page"
-        headline="[Sobre a Grow Up]"
-        subheadline="[Subtítulo placeholder - nossa história, missão e o que nos move]"
+        headline="Sobre a Grow Up"
+        subheadline="Uma escola que nasceu do sonho de oferecer educação bilíngue de excelência, com acolhimento e respeito à infância."
       />
 
       {/* Manifesto / Missão */}
@@ -41,17 +60,29 @@ export default function Sobre() {
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
             >
-              <span className="badge-primary">[Quem Somos]</span>
-              <h2 className="heading-section mt-4">[Nossa Missão]</h2>
+              <span className="badge-primary">Nossa Missão</span>
+              <h2 className="heading-section mt-4">Formando cidadãos globais desde a infância</h2>
               <p className="mt-4 text-muted-foreground">
-                [Parágrafo 1 - placeholder sobre a fundação da escola, motivação, propósito]
+                A Grow Up nasceu da convicção de que toda criança merece acesso a uma educação 
+                que a prepare para o mundo. Não um mundo distante, futuro – mas o mundo real, 
+                conectado, que exige fluência em mais de um idioma e habilidades que vão além 
+                do conteúdo acadêmico.
               </p>
               <p className="mt-4 text-muted-foreground">
-                [Parágrafo 2 - placeholder sobre a visão de educação, como vemos o desenvolvimento infantil]
+                Nossa missão é oferecer educação bilíngue de excelência em um ambiente 
+                acolhedor, onde cada criança se sente segura para explorar, perguntar, 
+                errar e crescer. Acreditamos que bilinguismo e desenvolvimento 
+                socioemocional caminham juntos.
               </p>
               <p className="mt-4 text-muted-foreground">
-                [Parágrafo 3 - placeholder sobre compromisso com as famílias, comunidade]
+                Mais do que ensinar inglês, formamos pessoas curiosas, empáticas e 
+                preparadas para construir seu próprio futuro – em qualquer idioma.
               </p>
+              <div className="mt-8">
+                <Link to="/contato" className="btn-cta-primary inline-flex items-center gap-2">
+                  Venha nos conhecer
+                </Link>
+              </div>
             </motion.div>
 
             <motion.div
@@ -62,7 +93,7 @@ export default function Sobre() {
               className="aspect-[4/3] overflow-hidden rounded-2xl bg-muted"
             >
               <div className="flex h-full w-full items-center justify-center text-muted-foreground">
-                [Imagem institucional - fundadores ou equipe]
+                [Imagem institucional - fundadores ou momento marcante]
               </div>
             </motion.div>
           </div>
@@ -79,36 +110,31 @@ export default function Sobre() {
             transition={{ duration: 0.5 }}
             className="mx-auto max-w-2xl text-center mb-12"
           >
-            <h2 className="heading-section">[Nossa Trajetória]</h2>
+            <h2 className="heading-section">Nossa trajetória</h2>
+            <p className="mt-4 text-muted-foreground">
+              [Tempo de escola] anos de história dedicados à educação bilíngue em [Cidade]
+            </p>
           </motion.div>
 
           <div className="mx-auto max-w-3xl">
-            {[
-              { year: '[Ano 1]', title: '[Fundação]', description: '[Descrição placeholder do marco]' },
-              { year: '[Ano 2]', title: '[Expansão]', description: '[Descrição placeholder do marco]' },
-              { year: '[Ano 3]', title: '[Conquista]', description: '[Descrição placeholder do marco]' },
-              { year: '[Atual]', title: '[Hoje]', description: '[Descrição placeholder do momento atual]' },
-            ].map((item, index) => (
+            {timeline.map((item, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, x: index % 2 === 0 ? -20 : 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                className={`relative flex gap-8 pb-12 last:pb-0 ${
-                  index % 2 === 0 ? '' : 'flex-row-reverse text-right'
-                }`}
+                className="relative flex gap-8 pb-12 last:pb-0"
               >
-                <div className="flex-1">
-                  <span className="text-sm font-medium text-primary">{item.year}</span>
+                <div className="relative flex flex-col items-center">
+                  <div className="h-4 w-4 rounded-full bg-primary" />
+                  {index < timeline.length - 1 && <div className="flex-1 w-px bg-border mt-2" />}
+                </div>
+                <div className="flex-1 -mt-1">
+                  <span className="text-sm font-semibold text-primary">{item.year}</span>
                   <h3 className="mt-1 font-display text-xl font-semibold">{item.title}</h3>
                   <p className="mt-2 text-muted-foreground">{item.description}</p>
                 </div>
-                <div className="relative flex flex-col items-center">
-                  <div className="h-4 w-4 rounded-full bg-primary" />
-                  {index < 3 && <div className="flex-1 w-px bg-border" />}
-                </div>
-                <div className="flex-1" />
               </motion.div>
             ))}
           </div>
@@ -117,8 +143,8 @@ export default function Sobre() {
 
       {/* Valores */}
       <GridDiferenciais
-        title="[Nossos Valores]"
-        subtitle="[Subtítulo sobre os princípios que guiam nossa prática]"
+        title="Nossos valores"
+        subtitle="Os princípios que guiam cada decisão e cada interação na Grow Up"
         items={valores}
         columns={4}
       />
@@ -133,13 +159,13 @@ export default function Sobre() {
             transition={{ duration: 0.5 }}
             className="mx-auto max-w-2xl text-center mb-12"
           >
-            <h2 className="heading-section">[Nossa Equipe]</h2>
+            <h2 className="heading-section">Nossa equipe</h2>
             <p className="mt-4 text-muted-foreground">
-              [Subtítulo sobre a equipe - profissionais qualificados, paixão pela educação]
+              Profissionais apaixonados por educação e comprometidos com o desenvolvimento do seu filho
             </p>
           </motion.div>
 
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
             {equipe.map((member, index) => (
               <motion.div
                 key={index}
@@ -150,7 +176,7 @@ export default function Sobre() {
                 className="text-center"
               >
                 <div className="mx-auto aspect-square w-32 overflow-hidden rounded-full bg-muted">
-                  <div className="flex h-full w-full items-center justify-center text-muted-foreground">
+                  <div className="flex h-full w-full items-center justify-center text-muted-foreground text-sm">
                     [Foto]
                   </div>
                 </div>
@@ -160,10 +186,26 @@ export default function Sobre() {
               </motion.div>
             ))}
           </div>
+
+          <motion.p
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.4 }}
+            className="mt-12 text-center text-muted-foreground"
+          >
+            Além da equipe de gestão, contamos com mais de [X] professores formados em pedagogia 
+            e educação bilíngue, auxiliares de sala, nutricionista, psicóloga e equipe de apoio.
+          </motion.p>
         </div>
       </section>
 
-      <CTASection variant="dark" />
+      <CTASection 
+        variant="dark"
+        headline="Quer conhecer nossa equipe e estrutura?"
+        subheadline="Agende uma visita e converse pessoalmente com nossa coordenação. Teremos prazer em apresentar a Grow Up para sua família."
+        ctaText="Agendar Visita"
+      />
     </Layout>
   );
 }

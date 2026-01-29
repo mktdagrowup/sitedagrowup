@@ -3,20 +3,27 @@ import { Breadcrumbs } from '@/components/shared/Breadcrumbs';
 import { MultiStepForm } from '@/components/shared/MultiStepForm';
 import { FAQAccordion } from '@/components/shared/FAQAccordion';
 import { motion } from 'framer-motion';
-import { MapPin, Phone, Mail, Clock } from 'lucide-react';
+import { Helmet } from 'react-helmet-async';
+import { MapPin, Phone, Mail, Clock, MessageCircle } from 'lucide-react';
 
 const contactInfo = [
   {
     icon: MapPin,
     label: 'Endereço',
-    value: '[Endereço completo]\n[Cidade/Região] - [Estado]',
+    value: '[Endereço completo]\n[Bairro] - [Cidade]/[Estado]',
     href: '[Link Google Maps]',
   },
   {
     icon: Phone,
     label: 'Telefone',
-    value: '[Telefone]',
+    value: '[Telefone com DDD]',
     href: 'tel:[Telefone]',
+  },
+  {
+    icon: MessageCircle,
+    label: 'WhatsApp',
+    value: '[WhatsApp com DDD]',
+    href: 'https://wa.me/[WhatsApp]?text=Olá! Gostaria de agendar uma visita à Grow Up.',
   },
   {
     icon: Mail,
@@ -26,15 +33,60 @@ const contactInfo = [
   },
   {
     icon: Clock,
-    label: 'Horário',
+    label: 'Horário de Atendimento',
     value: 'Segunda a Sexta\n[Horário de funcionamento]',
+  },
+];
+
+const faqContato = [
+  {
+    question: 'Como funciona a visita à escola?',
+    answer: 'A visita é guiada por nossa coordenação e dura cerca de 40 minutos. Você conhecerá toda a estrutura, entenderá nossa metodologia e poderá tirar todas as suas dúvidas. Agendamos em horário conveniente para sua família.',
+  },
+  {
+    question: 'Posso levar meu filho na visita?',
+    answer: 'Sim! Inclusive recomendamos. Assim você pode observar a reação dele aos espaços e à equipe. Em alguns casos, proporcionamos uma experiência rápida de interação com a turma.',
+  },
+  {
+    question: 'Quanto tempo demora para receber retorno após o contato?',
+    answer: 'Nossa equipe retorna em até 24 horas úteis, geralmente pelo WhatsApp. Se a urgência for maior, você pode ligar diretamente no nosso telefone.',
+  },
+  {
+    question: 'Vocês atendem aos sábados?',
+    answer: 'O atendimento presencial acontece de segunda a sexta. Eventualmente, realizamos eventos e visitas especiais aos sábados, divulgados em nossas redes sociais.',
+  },
+  {
+    question: 'Qual documentação preciso levar na visita?',
+    answer: 'Para a visita, não é necessário nenhum documento. Se decidir fazer a matrícula, informaremos toda a documentação necessária.',
+  },
+  {
+    question: 'A visita é gratuita?',
+    answer: 'Sim, a visita é totalmente gratuita e sem compromisso. Queremos que você conheça a escola com calma antes de tomar qualquer decisão.',
+  },
+  {
+    question: 'Vocês têm vagas disponíveis para este ano?',
+    answer: 'A disponibilidade varia por turma e período. Entre em contato para verificarmos as vagas para a idade e série do seu filho.',
+  },
+  {
+    question: 'Quais formas de pagamento vocês aceitam?',
+    answer: 'Aceitamos boleto bancário, transferência, PIX e cartão de crédito (com parcelamento). Detalhes sobre valores e condições são apresentados na visita.',
   },
 ];
 
 export default function Contato() {
   return (
     <Layout>
-      <Breadcrumbs items={[{ label: 'Contato' }]} />
+      <Helmet>
+        <title>Agendar Visita | Grow Up Escola Bilíngue em [Cidade]</title>
+        <meta 
+          name="description" 
+          content="Agende uma visita gratuita à Grow Up Escola Bilíngue em [Cidade]. Conheça nossa estrutura, metodologia e equipe. Vagas abertas para [Ano Letivo]!" 
+        />
+        <meta name="keywords" content="agendar visita escola bilíngue, tour escola [Cidade], matrícula escola bilíngue, contato grow up" />
+        <link rel="canonical" href="https://www.growupescola.com.br/contato" />
+      </Helmet>
+
+      <Breadcrumbs items={[{ label: 'Agendar Visita' }]} />
 
       {/* Hero com Form */}
       <section className="section-padding bg-gradient-to-br from-primary/5 via-background to-secondary">
@@ -46,14 +98,16 @@ export default function Contato() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
             >
-              <span className="badge-primary">[Agende sua Visita]</span>
-              <h1 className="heading-display mt-4">[Venha conhecer a Grow Up]</h1>
+              <span className="badge-primary">Vagas para [Ano Letivo]</span>
+              <h1 className="heading-display mt-4">Agende sua visita gratuita</h1>
               <p className="mt-4 text-lg text-muted-foreground">
-                [Parágrafo placeholder - convite para visita, como funciona o tour, o que esperar]
+                Venha conhecer a Grow Up pessoalmente. Nossa equipe vai apresentar 
+                a estrutura, explicar a metodologia e responder todas as suas dúvidas. 
+                A visita dura cerca de 40 minutos e você pode trazer seu filho.
               </p>
 
               {/* Contact Info */}
-              <div className="mt-8 space-y-6">
+              <div className="mt-8 space-y-5">
                 {contactInfo.map((info, index) => (
                   <motion.div
                     key={info.label}
@@ -62,7 +116,7 @@ export default function Contato() {
                     transition={{ duration: 0.5, delay: 0.2 + index * 0.1 }}
                     className="flex items-start gap-4"
                   >
-                    <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-primary/10">
+                    <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-primary/10">
                       <info.icon className="h-5 w-5 text-primary" />
                     </div>
                     <div>
@@ -72,7 +126,7 @@ export default function Contato() {
                           href={info.href}
                           target={info.href.startsWith('http') ? '_blank' : undefined}
                           rel={info.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                          className="whitespace-pre-line text-muted-foreground hover:text-primary"
+                          className="whitespace-pre-line text-muted-foreground hover:text-primary transition-colors"
                         >
                           {info.value}
                         </a>
@@ -83,6 +137,24 @@ export default function Contato() {
                   </motion.div>
                 ))}
               </div>
+
+              {/* WhatsApp direto */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.6 }}
+                className="mt-8"
+              >
+                <a
+                  href="https://wa.me/[WhatsApp]?text=Olá! Gostaria de agendar uma visita à Grow Up."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-[#128C7E]"
+                >
+                  <MessageCircle className="h-5 w-5" />
+                  Falar pelo WhatsApp
+                </a>
+              </motion.div>
             </motion.div>
 
             {/* Form */}
@@ -101,16 +173,36 @@ export default function Contato() {
       <section className="bg-muted">
         <div className="aspect-[21/9] w-full">
           <div className="flex h-full w-full items-center justify-center text-muted-foreground">
-            [Google Maps Embed - Localização da Escola]
+            [Google Maps Embed - [Endereço]]
           </div>
+        </div>
+      </section>
+
+      {/* Bairros Atendidos */}
+      <section className="section-padding bg-background">
+        <div className="container-custom">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="mx-auto max-w-2xl text-center"
+          >
+            <h2 className="heading-section">Atendemos toda a região de [Cidade]</h2>
+            <p className="mt-4 text-muted-foreground">
+              Recebemos famílias de diversos bairros, incluindo [Bairro 1], [Bairro 2], 
+              [Bairro 3], [Bairro 4], [Bairro 5] e região. Nossa localização em [Bairro] 
+              oferece fácil acesso pela [Avenida/Rua principal].
+            </p>
+          </motion.div>
         </div>
       </section>
 
       {/* FAQ */}
       <FAQAccordion
-        title="[Dúvidas sobre a visita]"
-        subtitle="[Perguntas frequentes sobre agendamento e processo de matrícula]"
-        maxItems={4}
+        title="Dúvidas sobre a visita e matrícula"
+        subtitle="Respondemos as perguntas mais comuns de famílias interessadas"
+        items={faqContato}
       />
     </Layout>
   );
