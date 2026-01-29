@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, ReactNode } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Quote, Star } from 'lucide-react';
 import { WaveDivider } from './WaveDivider';
@@ -51,7 +51,7 @@ const defaultTestimonials: Testimonial[] = [
 ];
 
 interface DepoimentosCarouselProps {
-  title?: string;
+  title?: string | ReactNode;
   testimonials?: Testimonial[];
   showWaves?: boolean;
 }
@@ -128,14 +128,14 @@ export function DepoimentosCarousel({
                   className="min-w-[calc(100%-1rem)] md:min-w-[calc(50%-1rem)] lg:min-w-[calc(33.333%-1rem)] flex-shrink-0"
                 >
                   <div className="h-full rounded-3xl border bg-card p-6 shadow-card">
-                    {/* Stars */}
+                    {/* Stars - vibrant yellow */}
                     <div className="flex gap-1 mb-4">
                       {[...Array(5)].map((_, i) => (
-                        <Star key={i} className="h-4 w-4 fill-accent text-accent" />
+                        <Star key={i} className="h-5 w-5 fill-brand-yellow text-brand-yellow" />
                       ))}
                     </div>
                     
-                    <Quote className="h-8 w-8 text-primary/30" />
+                    <Quote className="h-8 w-8 text-brand-blue" />
                     <p className="mt-4 text-foreground leading-relaxed">
                       "{testimonial.text}"
                     </p>

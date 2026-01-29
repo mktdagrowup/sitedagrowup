@@ -52,6 +52,13 @@ export default {
           foreground: "hsl(var(--success-foreground))",
         },
         "support-sky": "hsl(var(--support-sky))",
+        // Brand colors (vibrant from logo)
+        brand: {
+          blue: "hsl(var(--brand-blue))",
+          yellow: "hsl(var(--brand-yellow))",
+          green: "hsl(var(--brand-green))",
+          red: "hsl(var(--brand-red))",
+        },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",

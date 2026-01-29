@@ -15,15 +15,18 @@ interface CardCicloProps {
 const variantStyles = {
   bercario: {
     labelClass: 'label-bercario',
-    accentColor: 'hsl(var(--success))',
+    accentColor: 'hsl(142, 71%, 45%)',
+    borderColor: 'border-l-4 border-l-brand-green',
   },
   infantil: {
     labelClass: 'label-infantil',
-    accentColor: 'hsl(var(--support-sky))',
+    accentColor: 'hsl(45, 93%, 47%)',
+    borderColor: 'border-l-4 border-l-brand-yellow',
   },
   fundamental: {
     labelClass: 'label-fundamental',
-    accentColor: 'hsl(var(--primary))',
+    accentColor: 'hsl(217, 91%, 53%)',
+    borderColor: 'border-l-4 border-l-brand-blue',
   },
 };
 
@@ -48,7 +51,7 @@ export function CardCiclo({
     >
       <Link
         to={href}
-        className="group block overflow-hidden rounded-3xl border bg-card card-hover"
+        className={`group block overflow-hidden rounded-3xl border bg-card card-hover ${styles.borderColor}`}
       >
         {/* Image */}
         <div className="aspect-[16/10] overflow-hidden bg-muted relative">

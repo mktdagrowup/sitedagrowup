@@ -82,7 +82,7 @@ export default function EducacaoInfantil() {
         badge="2 a 5 anos"
         headline={
           <>
-            <span className="text-support-sky">Educação Infantil Bilíngue:</span> onde aprender é uma aventura
+            <span className="text-brand-yellow">Educação Infantil Bilíngue:</span> onde <span className="text-brand-green">aprender</span> é uma aventura
           </>
         }
         subheadline="Seu filho aprende inglês naturalmente enquanto desenvolve habilidades sociais, emocionais e cognitivas através do brincar, da arte e da descoberta."
@@ -103,7 +103,7 @@ export default function EducacaoInfantil() {
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
             >
-              <h2 className="heading-section">A base que define o futuro</h2>
+              <h2 className="heading-section">A <span className="text-brand-blue">base</span> que define o <span className="text-brand-green">futuro</span></h2>
               <p className="mt-4 text-muted-foreground leading-relaxed">
                 A Educação Infantil é a fase mais importante para o desenvolvimento. É quando 
                 se formam as bases da linguagem, da socialização, da curiosidade e do amor 
@@ -116,15 +116,15 @@ export default function EducacaoInfantil() {
               </p>
               <ul className="mt-6 space-y-3">
                 <li className="flex items-start gap-3">
-                  <span className="mt-1.5 h-2 w-2 rounded-full bg-support-sky flex-shrink-0" />
+                  <span className="mt-1.5 h-2 w-2 rounded-full bg-brand-yellow flex-shrink-0" />
                   <span>Currículo BNCC + metodologia bilíngue internacional</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <span className="mt-1.5 h-2 w-2 rounded-full bg-support-sky flex-shrink-0" />
+                  <span className="mt-1.5 h-2 w-2 rounded-full bg-brand-yellow flex-shrink-0" />
                   <span>Professores especializados em primeira infância</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <span className="mt-1.5 h-2 w-2 rounded-full bg-support-sky flex-shrink-0" />
+                  <span className="mt-1.5 h-2 w-2 rounded-full bg-brand-yellow flex-shrink-0" />
                   <span>Preparação natural para alfabetização bilíngue</span>
                 </li>
               </ul>
@@ -161,7 +161,7 @@ export default function EducacaoInfantil() {
             transition={{ duration: 0.5 }}
             className="mx-auto max-w-2xl text-center mb-12"
           >
-            <h2 className="heading-section">Um dia na Educação Infantil</h2>
+            <h2 className="heading-section">Um dia na <span className="text-brand-yellow">Educação Infantil</span></h2>
             <p className="mt-4 text-muted-foreground">
               Rotina equilibrada entre atividades dirigidas, brincadeiras livres e momentos de descanso. 
               O inglês está presente naturalmente ao longo do dia.

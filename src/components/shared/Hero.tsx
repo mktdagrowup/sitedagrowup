@@ -111,9 +111,10 @@ export function Hero({
                   </div>
                 )}
               </div>
-              {/* Decorative Elements */}
-              <div className="absolute -bottom-6 -left-6 h-24 w-24 rounded-3xl bg-accent/30" />
-              <div className="absolute -right-4 -top-4 h-16 w-16 rounded-full bg-primary/20" />
+              {/* Decorative Elements - vibrant brand colors */}
+              <div className="absolute -bottom-6 -left-6 h-24 w-24 rounded-3xl bg-brand-yellow/40" />
+              <div className="absolute -right-4 -top-4 h-16 w-16 rounded-full bg-brand-blue/30" />
+              <div className="absolute bottom-1/3 -right-8 h-12 w-12 rounded-2xl bg-brand-green/25" />
             </motion.div>
           </div>
         </div>
@@ -134,10 +135,10 @@ export function Hero({
         >
           <div>
             {badge && (
-              <span className={`mb-4 inline-block ${
-                accentColor === 'green' ? 'badge-success' :
-                accentColor === 'sky' ? 'badge-sky' :
-                'badge-primary'
+              <span className={`mb-4 inline-block font-semibold px-4 py-1.5 rounded-full text-sm ${
+                accentColor === 'green' ? 'bg-brand-green text-white' :
+                accentColor === 'sky' ? 'bg-brand-yellow text-foreground' :
+                'bg-brand-blue text-white'
               }`}>
                 {badge}
               </span>

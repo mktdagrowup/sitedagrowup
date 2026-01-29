@@ -75,7 +75,7 @@ export default function Fundamental() {
         badge="1º ao 5º ano"
         headline={
           <>
-            <span className="text-primary">Fundamental I Bilíngue:</span> fluência e excelência acadêmica
+            <span className="text-brand-blue">Fundamental I Bilíngue:</span> <span className="text-brand-green">fluência</span> e excelência acadêmica
           </>
         }
         subheadline="Currículo completo alinhado à BNCC, integrado com metodologia bilíngue que desenvolve fluência real em inglês e prepara seu filho para o futuro."
@@ -96,7 +96,7 @@ export default function Fundamental() {
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
             >
-              <h2 className="heading-section">Excelência acadêmica em dois idiomas</h2>
+              <h2 className="heading-section"><span className="text-brand-yellow">Excelência</span> acadêmica em <span className="text-brand-blue">dois idiomas</span></h2>
               <p className="mt-4 text-muted-foreground leading-relaxed">
                 O Fundamental I é a fase de consolidar conhecimentos e desenvolver autonomia. 
                 Na Grow Up, seu filho domina todo o currículo brasileiro enquanto alcança 
@@ -109,15 +109,15 @@ export default function Fundamental() {
               </p>
               <ul className="mt-6 space-y-3">
                 <li className="flex items-start gap-3">
-                  <span className="mt-1.5 h-2 w-2 rounded-full bg-primary flex-shrink-0" />
+                  <span className="mt-1.5 h-2 w-2 rounded-full bg-brand-blue flex-shrink-0" />
                   <span>100% do currículo BNCC + imersão bilíngue</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <span className="mt-1.5 h-2 w-2 rounded-full bg-primary flex-shrink-0" />
+                  <span className="mt-1.5 h-2 w-2 rounded-full bg-brand-blue flex-shrink-0" />
                   <span>Preparação para certificações Cambridge</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <span className="mt-1.5 h-2 w-2 rounded-full bg-primary flex-shrink-0" />
+                  <span className="mt-1.5 h-2 w-2 rounded-full bg-brand-blue flex-shrink-0" />
                   <span>Metodologias ativas e projetos interdisciplinares</span>
                 </li>
               </ul>
@@ -154,7 +154,7 @@ export default function Fundamental() {
             transition={{ duration: 0.5 }}
             className="mx-auto max-w-2xl text-center mb-12"
           >
-            <h2 className="heading-section">Grade curricular bilíngue</h2>
+            <h2 className="heading-section">Grade curricular <span className="text-brand-blue">bilíngue</span></h2>
             <p className="mt-4 text-muted-foreground">
               Todas as áreas do conhecimento da BNCC, com inglês integrado de forma natural e significativa.
             </p>

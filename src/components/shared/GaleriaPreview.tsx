@@ -1,3 +1,4 @@
+import { ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import { WaveDivider } from './WaveDivider';
 
@@ -17,7 +18,7 @@ const defaultImages: GalleryImage[] = [
 ];
 
 interface GaleriaPreviewProps {
-  title?: string;
+  title?: string | ReactNode;
   images?: GalleryImage[];
   showWaves?: boolean;
 }

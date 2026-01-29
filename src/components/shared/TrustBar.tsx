@@ -8,24 +8,32 @@ const trustItems = [
     number: '10+',
     label: 'Anos de experiência',
     pillColor: 'trust-pill-blue',
+    numberColor: 'trust-number-blue',
+    iconColor: 'text-brand-blue',
   },
   {
     icon: Users,
     number: '500+',
     label: 'Famílias atendidas',
-    pillColor: 'trust-pill-sky',
+    pillColor: 'trust-pill-green',
+    numberColor: 'trust-number-green',
+    iconColor: 'text-brand-green',
   },
   {
     icon: Star,
     number: '4.9',
     label: 'Avaliação Google',
     pillColor: 'trust-pill-yellow',
+    numberColor: 'trust-number-yellow',
+    iconColor: 'text-brand-yellow',
   },
   {
     icon: Award,
     number: '100%',
     label: 'Aprovação Cambridge',
-    pillColor: 'trust-pill-green',
+    pillColor: 'trust-pill-sky',
+    numberColor: 'trust-number-red',
+    iconColor: 'text-brand-red',
   },
 ];
 
@@ -48,10 +56,11 @@ export function TrustBar({ items = trustItems, showWaves = true }: TrustBarProps
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                className={`trust-pill ${item.pillColor}`}
+                whileHover={{ y: -4, transition: { duration: 0.2 } }}
+                className={`trust-pill ${item.pillColor} cursor-default`}
               >
-                <item.icon className="h-6 w-6 text-primary" />
-                <span className="trust-number">{item.number}</span>
+                <item.icon className={`h-7 w-7 ${item.iconColor}`} />
+                <span className={`trust-number ${item.numberColor}`}>{item.number}</span>
                 <span className="trust-label">{item.label}</span>
               </motion.div>
             ))}
