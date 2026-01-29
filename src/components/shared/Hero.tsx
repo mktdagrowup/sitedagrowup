@@ -42,24 +42,53 @@ export function Hero({
 
   if (variant === 'home') {
     return (
-      <section className="relative min-h-[90vh] overflow-hidden hero-gradient">
-        <FloatingBlobs variant="hero" />
+      <section className="relative min-h-[85vh] lg:min-h-[90vh] overflow-hidden hero-gradient">
+        {/* Floating blobs - smaller on mobile */}
+        <div className="hidden md:block">
+          <FloatingBlobs variant="hero" />
+        </div>
         
-        <div className="container-custom relative z-10 flex min-h-[90vh] items-center pt-20">
-          <div className="grid gap-12 lg:grid-cols-2 lg:gap-8">
+        <div className="container-custom relative z-10 flex min-h-[85vh] lg:min-h-[90vh] items-center pt-8 lg:pt-20">
+          <div className="grid gap-8 lg:grid-cols-2 lg:gap-12 w-full">
+            {/* Mobile: Image first, then content */}
+            {/* Desktop: Content left, image right */}
+            
+            {/* Mobile Image (shown first on mobile, hidden on desktop) */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6 }}
+              className="relative lg:hidden order-1"
+            >
+              <div className="aspect-[4/5] sm:aspect-[4/3] overflow-hidden rounded-3xl bg-muted shadow-xl mx-auto max-w-md">
+                {imageSrc ? (
+                  <img
+                    src={imageSrc}
+                    alt={imageAlt}
+                    className="h-full w-full object-cover"
+                    loading="eager"
+                  />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center text-muted-foreground text-sm">
+                    [Imagem Hero]
+                  </div>
+                )}
+              </div>
+            </motion.div>
+
             {/* Content */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="flex flex-col justify-center"
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="flex flex-col justify-center order-2 lg:order-1 text-center lg:text-left"
             >
               {badge && (
                 <motion.span
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.2 }}
-                  className="badge-primary mb-4 w-fit"
+                  className="badge-primary mb-4 w-fit mx-auto lg:mx-0"
                 >
                   {badge}
                 </motion.span>
@@ -68,11 +97,12 @@ export function Hero({
                 {headline}
               </h1>
               {subheadline && (
-                <p className="mt-6 text-lg text-muted-foreground md:text-xl leading-relaxed">
+                <p className="mt-4 lg:mt-6 text-base lg:text-xl text-muted-foreground leading-relaxed line-clamp-3 lg:line-clamp-none">
                   {subheadline}
                 </p>
               )}
-              <div className="mt-8 flex flex-wrap gap-4">
+              {/* CTAs hidden on mobile (BottomActionBar handles it) */}
+              <div className="mt-8 hidden lg:flex flex-wrap gap-4 justify-center lg:justify-start">
                 <Link to={ctaHref}>
                   <Button className="btn-cta-primary" size="lg">
                     {ctaText}
@@ -90,12 +120,12 @@ export function Hero({
               {children}
             </motion.div>
 
-            {/* Image */}
+            {/* Desktop Image (hidden on mobile, shown on desktop) */}
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="relative hidden lg:block"
+              className="relative hidden lg:block order-2"
             >
               <div className="aspect-[4/3] overflow-hidden rounded-3xl bg-muted shadow-2xl">
                 {imageSrc ? (

@@ -48,13 +48,14 @@ export function CardCiclo({
       viewport={{ once: true }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
       whileHover={{ y: -4 }}
+      className="h-full"
     >
       <Link
         to={href}
-        className={`group block overflow-hidden rounded-3xl border bg-card card-hover ${styles.borderColor}`}
+        className={`group block h-full overflow-hidden rounded-2xl md:rounded-3xl border bg-card card-hover ${styles.borderColor} active:scale-98`}
       >
-        {/* Image */}
-        <div className="aspect-[16/10] overflow-hidden bg-muted relative">
+        {/* Image - taller aspect ratio on mobile */}
+        <div className="aspect-[4/3] md:aspect-[16/10] overflow-hidden bg-muted relative">
           {imageSrc ? (
             <img
               src={imageSrc}
@@ -63,7 +64,7 @@ export function CardCiclo({
               loading="lazy"
             />
           ) : (
-            <div className="flex h-full w-full items-center justify-center text-muted-foreground">
+            <div className="flex h-full w-full items-center justify-center text-muted-foreground text-sm">
               [Imagem {title}]
             </div>
           )}
@@ -74,18 +75,18 @@ export function CardCiclo({
           />
         </div>
 
-        {/* Content */}
-        <div className="p-6">
+        {/* Content - more compact on mobile */}
+        <div className="p-4 md:p-6">
           <span className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold ${styles.labelClass}`}>
             {ageRange}
           </span>
-          <h3 className="heading-subsection mt-3 text-foreground">
+          <h3 className="heading-subsection mt-2 md:mt-3 text-foreground">
             {title}
           </h3>
-          <p className="mt-2 text-sm text-muted-foreground line-clamp-2">
+          <p className="mt-1.5 md:mt-2 text-sm text-muted-foreground line-clamp-2">
             {description}
           </p>
-          <div className="mt-4 flex items-center gap-2 text-sm font-semibold text-primary group-hover:gap-3 transition-all">
+          <div className="mt-3 md:mt-4 flex items-center gap-2 text-sm font-semibold text-primary group-hover:gap-3 transition-all">
             <span>Saiba mais</span>
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </div>

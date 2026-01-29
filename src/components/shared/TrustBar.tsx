@@ -46,22 +46,23 @@ export function TrustBar({ items = trustItems, showWaves = true }: TrustBarProps
   return (
     <>
       {showWaves && <WaveDivider color="white" />}
-      <section className="bg-card py-10">
+      <section className="bg-card py-6 md:py-10">
         <div className="container-custom">
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
+          {/* Mobile: 2x2 grid, Desktop: 4 columns */}
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-6">
             {items.map((item, index) => (
               <motion.div
                 key={item.label}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
+                transition={{ duration: 0.5, delay: index * 0.05 }}
                 whileHover={{ y: -4, transition: { duration: 0.2 } }}
-                className={`trust-pill ${item.pillColor} cursor-default`}
+                className={`trust-pill ${item.pillColor} cursor-default px-3 py-3 md:px-6 md:py-4`}
               >
-                <item.icon className={`h-7 w-7 ${item.iconColor}`} />
-                <span className={`trust-number ${item.numberColor}`}>{item.number}</span>
-                <span className="trust-label">{item.label}</span>
+                <item.icon className={`h-5 w-5 md:h-7 md:w-7 ${item.iconColor}`} />
+                <span className={`trust-number text-2xl md:text-3xl ${item.numberColor}`}>{item.number}</span>
+                <span className="trust-label text-xs md:text-sm">{item.label}</span>
               </motion.div>
             ))}
           </div>
