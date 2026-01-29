@@ -1,312 +1,389 @@
 
-# Plano de Revitalização Visual - Cores Vibrantes do Logo
+# Plano Mobile-First com Visual de App - Grow Up
 
-## Diagnóstico do Problema
-
-Analisando o logo da Grow Up, identifico 4 cores vibrantes nos quadrantes:
-- **Azul Royal** (superior esquerdo): ~#2563EB
-- **Amarelo Dourado** (superior direito): ~#EAB308  
-- **Verde Vibrante** (inferior esquerdo): ~#22C55E
-- **Vermelho Vibrante** (inferior direito): ~#EF4444
-
-O site atual usa essas cores de forma muito tímida:
-- Títulos quase todos em preto (#111)
-- Fundos pastel muito claros que "apagam" a vibração
-- Ícones todos na mesma cor (primary blue)
-- Falta de elementos decorativos coloridos
-- O gradient-text existe mas é subutilizado
+## Objetivo
+Transformar o site atual em uma experiência mobile-first com "cara de app": navegação simplificada, barra de ações fixa no rodapé, cards em carrossel horizontal, header compacto com drawer e foco máximo em conversão.
 
 ---
 
-## Fase 1: Paleta de Cores Vibrantes
+## Fase 1: Ajustes de Grid e Espaçamento Mobile
 
-### 1.1 Atualizar Cores no CSS
+### 1.1 Atualizações em `src/index.css`
 
-Trocar as cores atuais (muito dessaturadas) pelas cores reais do logo:
-
-| Token | Atual | Novo (extraído do logo) |
-|-------|-------|------------------------|
-| `--primary` | #295DA6 (azul escuro) | #2563EB (azul vibrante) |
-| `--accent` | #F6D539 (amarelo pastel) | #EAB308 (amarelo dourado) |
-| `--success` | #2CA346 (verde médio) | #22C55E (verde vibrante) |
-| `--destructive` | #DA212B (vermelho) | #EF4444 (vermelho vibrante) |
-
-### 1.2 Novos Tints de Seção (mais saturados)
-
-Aumentar saturação dos fundos de seção para 15-20% (atualmente 5-10%):
+Adicionar novas utilidades mobile-first:
 
 ```css
---section-blue: 217 85% 95%;    /* Mais vibrante */
---section-yellow: 47 95% 90%;   
---section-green: 142 85% 92%;   
---section-red: 0 85% 95%;       
-```
+/* Container mobile */
+.container-custom {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  /* Mobile: 16px padding = px-4 */
+}
 
----
+/* Section padding mobile-first */
+.section-padding-mobile {
+  padding-top: 2rem;      /* 32px mobile */
+  padding-bottom: 2rem;
+}
 
-## Fase 2: Tipografia Colorida
+@screen md {
+  .section-padding-mobile {
+    padding-top: 4rem;    /* 64px tablet */
+    padding-bottom: 4rem;
+  }
+}
 
-### 2.1 Headlines com Cores do Logo
+@screen lg {
+  .section-padding-mobile {
+    padding-top: 6rem;    /* 96px desktop */
+    padding-bottom: 6rem;
+  }
+}
 
-Criar classes utilitárias para aplicar cores nos títulos:
-
-```css
-.text-brand-blue { color: #2563EB; }
-.text-brand-yellow { color: #EAB308; }
-.text-brand-green { color: #22C55E; }
-.text-brand-red { color: #EF4444; }
-```
-
-### 2.2 Headlines com 2+ Cores (Multi-color)
-
-Implementar padrão de palavras coloridas nos títulos:
-
-```jsx
-{/* Antes (monótono) */}
-<h2>Educação bilíngue para cada fase</h2>
-
-{/* Depois (vibrante) */}
-<h2>
-  Educação <span className="text-brand-blue">bilíngue</span> para 
-  <span className="text-brand-green"> cada fase</span>
-</h2>
-```
-
-### 2.3 Gradientes de 4 Cores
-
-Criar gradiente inspirado no logo (4 quadrantes):
-
-```css
-.gradient-brand {
-  background: linear-gradient(135deg, 
-    #2563EB 0%, 
-    #EAB308 35%, 
-    #22C55E 65%, 
-    #EF4444 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+/* Safe area para iPhone */
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0);
 }
 ```
 
 ---
 
-## Fase 3: Ícones Coloridos por Contexto
+## Fase 2: Header Compacto + Drawer Mobile
 
-### 3.1 Mapeamento de Cores por Ícone
+### 2.1 Novo Header Mobile (`src/components/layout/Header.tsx`)
 
-Em vez de todos os ícones em azul, distribuir as 4 cores:
+Alterações:
+- Reduzir altura para 56-64px
+- Remover CTA do header mobile (vai para barra fixa)
+- Menu hamburger mais proeminente
+- Drawer em sheet lateral (não dropdown)
 
-| Contexto | Cor | Uso |
-|----------|-----|-----|
-| Educação/Aprendizado | Azul #2563EB | Globe, BookOpen |
-| Crescimento/Sucesso | Verde #22C55E | Heart, Shield, Star |
-| Energia/Atenção | Amarelo #EAB308 | Sparkles, Users |
-| CTA/Urgência | Vermelho #EF4444 | ArrowRight, Calendar |
+```text
+┌────────────────────────────────────────┐
+│ 🔵 Logo          [☰ Menu]              │  56px
+└────────────────────────────────────────┘
+```
 
-### 3.2 Background de Ícones Vibrantes
+### 2.2 Mobile Drawer Content
 
-Trocar `bg-primary/10` (muito sutil) por backgrounds mais vivos:
+```text
+┌────────────────────────────────────────┐
+│ [X] Fechar                             │
+├────────────────────────────────────────┤
+│ 🏠 Home                                │
+│ ▼ Ciclos                               │
+│    ├ Berçário                          │
+│    ├ Educação Infantil                 │
+│    └ Fundamental I                     │
+│ 📘 Metodologia                         │
+│ 🏫 Estrutura                           │
+│ ℹ️ Sobre                               │
+│ 📝 Blog                                │
+├────────────────────────────────────────┤
+│ [🔴 Agendar Visita]     [💬 WhatsApp]  │
+├────────────────────────────────────────┤
+│ 📞 (11) 4996-1437                      │
+│ ✉️ contato@growupescola.com.br         │
+│ 📍 R. Japão, 1058 - Santo André        │
+└────────────────────────────────────────┘
+```
+
+---
+
+## Fase 3: Bottom Action Bar (CRÍTICO)
+
+### 3.1 Novo Componente `src/components/shared/BottomActionBar.tsx`
+
+Barra fixa no rodapé com 2 botões:
+
+```text
+┌────────────────────────────────────────┐
+│ [🔴 Agendar Visita]  [💬 WhatsApp]     │  64-72px
+└────────────────────────────────────────┘
+                 ↑ safe-area-inset-bottom
+```
+
+Especificações:
+- Altura: 64-72px + safe-area
+- Position: fixed bottom-0
+- Z-index: 50
+- Background: white com blur sutil
+- Border-top: 1px
+- Primário: vermelho #EF4444 (Agendar Visita)
+- Secundário: outline azul #2563EB (WhatsApp)
+- WhatsApp link: `https://wa.me/5511939466440?text=...`
+
+### 3.2 Atualizar Layout
+
+Adicionar padding-bottom no main para não sobrepor conteúdo:
 
 ```jsx
-{/* Ícone com fundo colorido vibrante */}
-<div className="bg-blue-100 text-blue-600">
-  <Globe />
+<main className="flex-1 pt-16 pb-20 md:pb-0">
+  {children}
+</main>
+```
+
+### 3.3 Ocultar WhatsAppFloat no Mobile
+
+Já que teremos a barra de ações, ocultar o float no mobile:
+
+```jsx
+<div className="hidden md:block">
+  <WhatsAppFloat />
 </div>
 ```
 
 ---
 
-## Fase 4: Cards e Seções Coloridas
+## Fase 4: Hero Mobile Otimizado
 
-### 4.1 Cards de Ciclo com Cor Sólida
+### 4.1 Alterações em `src/components/shared/Hero.tsx`
 
-Adicionar barra lateral colorida ou header colorido nos cards:
+Mobile:
+- H1: 32-40px (já no heading-display, ajustar clamp)
+- Subheadline: max 2 linhas
+- Imagem com aspect-ratio 4:5 no mobile
+- Remover CTAs do hero mobile (barra fixa cobre)
+- Floating blobs menores no mobile
 
-```jsx
-{/* Berçário - Verde */}
-<div className="border-l-4 border-green-500 ...">
-
-{/* Infantil - Amarelo */}
-<div className="border-l-4 border-yellow-500 ...">
-
-{/* Fundamental - Azul */}
-<div className="border-l-4 border-blue-500 ...">
+```text
+┌────────────────────────────────────────┐
+│        [Imagem 4:5]                    │
+│                                        │
+│   "Onde o futuro do seu               │
+│    filho começa em                     │
+│    dois idiomas"                       │
+│                                        │
+│   Subheadline curta...                 │
+└────────────────────────────────────────┘
 ```
-
-### 4.2 Badges com Cores Sólidas (não pastéis)
-
-Trocar badges transparentes por cores sólidas:
-
-```jsx
-{/* Antes */}
-<span className="bg-primary/10 text-primary">Berçário</span>
-
-{/* Depois */}
-<span className="bg-green-500 text-white font-bold">Berçário</span>
-```
-
-### 4.3 Trust Pills Coloridas
-
-Cada métrica com cor diferente (não todas azuis):
-
-- Anos de experiência → Azul
-- Famílias atendidas → Verde  
-- Avaliação Google → Amarelo (estrelas)
-- Aprovação → Vermelho (destaque)
 
 ---
 
-## Fase 5: Elementos Decorativos Vibrantes
+## Fase 5: Cards em Carrossel Horizontal
 
-### 5.1 Floating Blobs com Cores do Logo
+### 5.1 Ciclos - Carrossel Snap
 
-Trocar blobs sutis por versões mais vibrantes:
+Atualizar a seção de ciclos em `Index.tsx`:
 
 ```jsx
-{/* Blob Azul - opacity 0.25 (antes 0.12) */}
+{/* Mobile: horizontal scroll */}
+<div className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 -mx-4 px-4 md:grid md:grid-cols-3 md:overflow-visible md:mx-0 md:px-0">
+  {ciclos.map((ciclo) => (
+    <div className="snap-center shrink-0 w-[85%] md:w-auto">
+      <CardCiclo {...ciclo} />
+    </div>
+  ))}
+</div>
+```
+
+### 5.2 Novo CSS para Scroll Snap
+
+```css
+/* Hide scrollbar but keep functionality */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Scroll snap */
+.snap-x {
+  scroll-snap-type: x mandatory;
+}
+.snap-center {
+  scroll-snap-align: center;
+}
+```
+
+### 5.3 Diferenciais - 2 Colunas Mobile
+
+Atualizar `GridDiferenciais.tsx`:
+
+```jsx
+<div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:gap-6">
+```
+
+### 5.4 Depoimentos - Carrossel Horizontal
+
+Atualizar `DepoimentosCarousel.tsx` para usar scroll-snap nativo em vez de Embla (mais leve):
+
+```jsx
+<div className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 hide-scrollbar md:grid md:grid-cols-3">
+```
+
+---
+
+## Fase 6: Formulário Mobile Otimizado
+
+### 6.1 Alterações em `MultiStepForm.tsx`
+
+- Card com radius 20-24px ✓ (já tem rounded-3xl)
+- Inputs altura 48-56px → aumentar de h-12 para h-14
+- Botão "Continuar" sempre visível
+- Após sucesso: adicionar botão "Ir para WhatsApp"
+
+```jsx
+{isSuccess && (
+  <div>
+    {/* ... sucesso ... */}
+    <a 
+      href="https://wa.me/5511939466440?text=..."
+      className="btn-cta-secondary w-full mt-4"
+    >
+      💬 Falar no WhatsApp agora
+    </a>
+  </div>
+)}
+```
+
+---
+
+## Fase 7: Tipografia e Espaçamento Mobile
+
+### 7.1 Ajustar heading-display para mobile
+
+```css
+.heading-display {
+  font-size: clamp(1.75rem, 6vw, 3.5rem);  /* 28px → 56px */
+  /* antes: clamp(2rem, 5vw, 3.5rem) */
+}
+
+.heading-section {
+  font-size: clamp(1.5rem, 5vw, 2.5rem);   /* 24px → 40px */
+}
+```
+
+### 7.2 Line-height Mobile
+
+```css
+body {
+  @apply leading-relaxed;  /* 1.625 */
+}
+
+.heading-display, .heading-section {
+  line-height: 1.15;
+}
+```
+
+---
+
+## Fase 8: Performance e Microanimações
+
+### 8.1 Tap Feedback
+
+Adicionar active state para botões mobile:
+
+```css
+.btn-cta-primary:active,
+.btn-cta-secondary:active {
+  transform: scale(0.98);
+  transition: transform 0.1s;
+}
+```
+
+### 8.2 Drawer Animation
+
+Usar Framer Motion com slide suave:
+
+```jsx
 <motion.div
-  style={{
-    background: 'linear-gradient(135deg, #2563EB 0%, #60A5FA 100%)',
-    opacity: 0.25,
-  }}
-/>
-
-{/* Blob Amarelo */}
-{/* Blob Verde */}
-{/* Blob Vermelho (menor, pontual) */}
+  initial={{ x: '100%' }}
+  animate={{ x: 0 }}
+  exit={{ x: '100%' }}
+  transition={{ type: 'spring', damping: 30, stiffness: 300 }}
+>
 ```
 
-### 5.2 Decorações Geométricas (Quadrantes do Logo)
+### 8.3 Reduced Motion
 
-Adicionar elementos que remetam ao logo:
-
-```jsx
-{/* Decoração inspirada no logo */}
-<div className="grid grid-cols-2 w-16 h-16 rounded-xl overflow-hidden">
-  <div className="bg-blue-500" />
-  <div className="bg-yellow-500" />
-  <div className="bg-green-500" />
-  <div className="bg-red-500" />
-</div>
-```
-
-### 5.3 Underlines e Highlights Coloridos
-
-Adicionar destaques visuais nos textos:
-
-```css
-.highlight-yellow {
-  background: linear-gradient(180deg, transparent 60%, #FEF08A 60%);
-}
-```
+Já implementado em `index.css` ✓
 
 ---
 
-## Fase 6: Hero Vibrante
+## Arquivos a Criar/Modificar
 
-### 6.1 Hero Background Multicolorido
-
-Trocar gradiente pastel por versão mais viva:
-
-```css
-.hero-gradient {
-  background: linear-gradient(135deg, 
-    rgba(37, 99, 235, 0.15) 0%,    /* Azul */
-    rgba(234, 179, 8, 0.12) 50%,   /* Amarelo */
-    rgba(34, 197, 94, 0.10) 100%   /* Verde */
-  );
-}
-```
-
-### 6.2 Headline do Hero com Múltiplas Cores
-
-```jsx
-<h1>
-  Onde o <span className="text-brand-blue">futuro</span> do seu filho 
-  começa em <span className="gradient-brand">dois idiomas</span>
-</h1>
-```
+| Arquivo | Ação | Alterações |
+|---------|------|------------|
+| `src/components/shared/BottomActionBar.tsx` | **CRIAR** | Barra fixa com 2 CTAs |
+| `src/components/layout/Layout.tsx` | Modificar | Adicionar BottomActionBar + padding-bottom |
+| `src/components/layout/Header.tsx` | Modificar | Altura 56px, drawer sheet, sem CTA mobile |
+| `src/components/shared/Hero.tsx` | Modificar | Layout mobile-first, ocultar CTAs mobile |
+| `src/components/shared/WhatsAppFloat.tsx` | Modificar | Ocultar no mobile (hidden md:block) |
+| `src/index.css` | Modificar | Safe-area, scroll-snap, tap feedback, heading sizes |
+| `src/pages/Index.tsx` | Modificar | Carrossel horizontal para ciclos |
+| `src/components/shared/GridDiferenciais.tsx` | Modificar | 2 colunas mobile |
+| `src/components/shared/DepoimentosCarousel.tsx` | Modificar | Scroll-snap nativo |
+| `src/components/shared/CardCiclo.tsx` | Modificar | Ajustes de tamanho mobile |
+| `src/components/shared/MultiStepForm.tsx` | Modificar | Inputs maiores, botão WhatsApp pós-sucesso |
+| `src/components/shared/TrustBar.tsx` | Modificar | Layout 2x2 mobile |
 
 ---
 
-## Fase 7: CTAs e Botões com Impacto
+## Estrutura Visual Final (Mobile)
 
-### 7.1 CTA Principal Mais Vibrante
-
-Adicionar pulse/glow mais intenso:
-
-```css
-.btn-cta-primary {
-  background: #EF4444;
-  box-shadow: 0 0 20px rgba(239, 68, 68, 0.4);
-}
-
-.btn-cta-primary:hover {
-  box-shadow: 0 0 30px rgba(239, 68, 68, 0.6);
-  transform: scale(1.05);
-}
+```text
+┌────────────────────────────────────────┐
+│ 🔵 Logo          [☰]                   │ Header 56px
+├────────────────────────────────────────┤
+│                                        │
+│   ╭──────────────────────────────╮     │
+│   │     [Imagem Hero 4:5]        │     │
+│   ╰──────────────────────────────╯     │
+│                                        │
+│   "Onde o futuro do seu filho         │
+│    começa em dois idiomas"             │
+│                                        │
+│   Subheadline...                       │
+│                                        │
+├────────────────────────────────────────┤
+│ [Trust Pills - 2x2 grid]               │
+├────────────────────────────────────────┤
+│ ~~~~~~~~~~~~ wave ~~~~~~~~~~~~         │
+├────────────────────────────────────────┤
+│ "Educação bilíngue para cada fase"     │
+│                                        │
+│ ┌──────┐ ┌──────┐ ┌──────┐            │
+│ │Card1 │→│Card2 │→│Card3 │ ← snap     │
+│ │      │ │      │ │      │            │
+│ └──────┘ └──────┘ └──────┘            │
+├────────────────────────────────────────┤
+│ ~~~~~~~~~~~~ wave ~~~~~~~~~~~~         │
+├────────────────────────────────────────┤
+│ "Por que famílias escolhem..."         │
+│                                        │
+│ ┌─────┐ ┌─────┐                       │
+│ │ 🌐  │ │ 👥  │                       │
+│ └─────┘ └─────┘  ← 2 colunas          │
+│ ┌─────┐ ┌─────┐                       │
+│ │ 🛡️  │ │ 📚  │                       │
+│ └─────┘ └─────┘                       │
+│        ...                             │
+├────────────────────────────────────────┤
+│         ... mais seções ...            │
+│                                        │
+│                                        │
+│                                        │
+├────────────────────────────────────────┤
+│ [🔴 Agendar Visita] [💬 WhatsApp]      │ Fixed 72px
+└────────────────────────────────────────┘
 ```
-
-### 7.2 Botão WhatsApp com Pulse
-
-```css
-.whatsapp-float {
-  animation: pulse-green 2s infinite;
-}
-
-@keyframes pulse-green {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
-  50% { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); }
-}
-```
-
----
-
-## Arquivos a Modificar
-
-| Arquivo | Alterações |
-|---------|------------|
-| `src/index.css` | Nova paleta vibrante, classes utilitárias coloridas |
-| `tailwind.config.ts` | Cores brand-*, saturação aumentada |
-| `src/components/shared/Hero.tsx` | Headlines multicoloridas, blobs vibrantes |
-| `src/components/shared/TrustBar.tsx` | Pills com cores diferentes |
-| `src/components/shared/CardCiclo.tsx` | Bordas/headers coloridos por ciclo |
-| `src/components/shared/GridDiferenciais.tsx` | Ícones com 4 cores rotativas |
-| `src/components/shared/FloatingBlobs.tsx` | Opacity aumentada, 4 cores |
-| `src/components/shared/DepoimentosCarousel.tsx` | Estrelas amarelas vibrantes |
-| `src/components/shared/CTASection.tsx` | Gradiente multicolorido |
-| `src/components/shared/WhatsAppFloat.tsx` | Animação pulse verde |
-| `src/pages/Index.tsx` | Títulos coloridos |
-| + Demais páginas | Headlines com spans coloridos |
-
----
-
-## Resultado Esperado
-
-**Antes:** Site "apagado" com muito preto e cinza, cores pastéis quase imperceptíveis
-
-**Depois:** Site VIVO que reflete a energia do logo:
-- Títulos com palavras coloridas (azul, verde, amarelo)
-- Ícones em 4 cores rotativas
-- Cards com bordas/headers vibrantes
-- Blobs decorativos mais visíveis
-- CTAs com glow intenso
-- Estrelas amarelas brilhantes
-- Badges com cores sólidas (não transparentes)
 
 ---
 
 ## Critérios de Aceite
 
-- [ ] Cores do logo (#2563EB, #EAB308, #22C55E, #EF4444) presentes em toda página
-- [ ] Pelo menos 2 palavras coloridas em cada headline principal (H1/H2)
-- [ ] Ícones distribuídos entre as 4 cores (não todos azuis)
-- [ ] Cards de ciclo com identificação visual por cor
-- [ ] Trust pills cada uma com cor diferente
-- [ ] Blobs com opacity mínima 0.20-0.25
-- [ ] CTA vermelho com glow visível
-- [ ] WhatsApp com animação pulse
-- [ ] Fundos de seção com saturação aumentada
-- [ ] Contraste WCAG AA mantido em todos os textos
+- [ ] Header mobile: 56-64px, sem CTA, drawer lateral
+- [ ] Bottom Action Bar: 64-72px, 2 botões, safe-area
+- [ ] Hero mobile: H1 32px, imagem 4:5, CTAs ocultos
+- [ ] Ciclos: carrossel horizontal com snap
+- [ ] Diferenciais: grid 2 colunas mobile
+- [ ] Depoimentos: scroll horizontal leve
+- [ ] Form: inputs 48-56px, botão WhatsApp pós-sucesso
+- [ ] WhatsAppFloat: oculto no mobile
+- [ ] Padding lateral: 16-20px consistente
+- [ ] Wave dividers: funcionando no mobile
+- [ ] Tap feedback: scale 0.98 em botões
+- [ ] Performance: scroll suave, sem lag
+- [ ] Safe-area: respeitada no iPhone
