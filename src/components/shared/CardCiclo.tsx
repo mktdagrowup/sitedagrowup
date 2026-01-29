@@ -9,7 +9,23 @@ interface CardCicloProps {
   href: string;
   imageSrc?: string;
   index?: number;
+  variant?: 'bercario' | 'infantil' | 'fundamental';
 }
+
+const variantStyles = {
+  bercario: {
+    labelClass: 'label-bercario',
+    accentColor: 'hsl(var(--success))',
+  },
+  infantil: {
+    labelClass: 'label-infantil',
+    accentColor: 'hsl(var(--support-sky))',
+  },
+  fundamental: {
+    labelClass: 'label-fundamental',
+    accentColor: 'hsl(var(--primary))',
+  },
+};
 
 export function CardCiclo({
   title,
@@ -18,20 +34,24 @@ export function CardCiclo({
   href,
   imageSrc,
   index = 0,
+  variant = 'bercario',
 }: CardCicloProps) {
+  const styles = variantStyles[variant];
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
+      whileHover={{ y: -4 }}
     >
       <Link
         to={href}
-        className="group block overflow-hidden rounded-2xl border bg-card card-hover"
+        className="group block overflow-hidden rounded-3xl border bg-card card-hover"
       >
         {/* Image */}
-        <div className="aspect-[16/10] overflow-hidden bg-muted">
+        <div className="aspect-[16/10] overflow-hidden bg-muted relative">
           {imageSrc ? (
             <img
               src={imageSrc}
@@ -44,18 +64,25 @@ export function CardCiclo({
               [Imagem {title}]
             </div>
           )}
+          {/* Overlay gradient on hover */}
+          <div 
+            className="absolute inset-0 opacity-0 group-hover:opacity-20 transition-opacity duration-300"
+            style={{ background: `linear-gradient(135deg, ${styles.accentColor} 0%, transparent 100%)` }}
+          />
         </div>
 
         {/* Content */}
         <div className="p-6">
-          <span className="badge-accent">{ageRange}</span>
+          <span className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold ${styles.labelClass}`}>
+            {ageRange}
+          </span>
           <h3 className="heading-subsection mt-3 text-foreground">
             {title}
           </h3>
           <p className="mt-2 text-sm text-muted-foreground line-clamp-2">
             {description}
           </p>
-          <div className="mt-4 flex items-center gap-2 text-sm font-medium text-primary">
+          <div className="mt-4 flex items-center gap-2 text-sm font-semibold text-primary group-hover:gap-3 transition-all">
             <span>Saiba mais</span>
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </div>

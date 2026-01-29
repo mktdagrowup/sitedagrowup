@@ -6,6 +6,7 @@ import { DepoimentosCarousel } from '@/components/shared/DepoimentosCarousel';
 import { FAQAccordion } from '@/components/shared/FAQAccordion';
 import { CTASection } from '@/components/shared/CTASection';
 import { GaleriaPreview } from '@/components/shared/GaleriaPreview';
+import { WaveDivider } from '@/components/shared/WaveDivider';
 import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
 import { BookOpen, Globe, Brain, Trophy, Target, Users } from 'lucide-react';
@@ -58,12 +59,12 @@ export default function Fundamental() {
   return (
     <Layout>
       <Helmet>
-        <title>Fundamental I Bilíngue em [Cidade] | 1º ao 5º ano | Grow Up</title>
+        <title>Fundamental I Bilíngue em Santo André | 1º ao 5º ano | Grow Up</title>
         <meta 
           name="description" 
-          content="Fundamental I bilíngue em [Cidade] do 1º ao 5º ano. Fluência em inglês, currículo completo BNCC e preparação para certificações Cambridge. Agende sua visita!" 
+          content="Fundamental I bilíngue em Santo André do 1º ao 5º ano. Fluência em inglês, currículo completo BNCC e preparação para certificações Cambridge. Agende sua visita!" 
         />
-        <meta name="keywords" content="fundamental bilíngue [Cidade], ensino fundamental bilíngue, escola bilíngue 1º ao 5º ano, Cambridge kids" />
+        <meta name="keywords" content="fundamental bilíngue Santo André, ensino fundamental bilíngue, escola bilíngue 1º ao 5º ano, Cambridge kids" />
         <link rel="canonical" href="https://www.growupescola.com.br/fundamental" />
       </Helmet>
 
@@ -72,15 +73,21 @@ export default function Fundamental() {
       <Hero
         variant="ciclo"
         badge="1º ao 5º ano"
-        headline="Fundamental I Bilíngue: fluência e excelência acadêmica"
+        headline={
+          <>
+            <span className="text-primary">Fundamental I Bilíngue:</span> fluência e excelência acadêmica
+          </>
+        }
         subheadline="Currículo completo alinhado à BNCC, integrado com metodologia bilíngue que desenvolve fluência real em inglês e prepara seu filho para o futuro."
         ctaText="Agendar Visita"
         ctaHref="/contato"
         imageAlt="Alunos do Fundamental I em sala de aula bilíngue Grow Up"
+        accentColor="blue"
       />
 
       {/* Proposta */}
-      <section className="section-padding bg-background">
+      <WaveDivider color="white" />
+      <section className="section-padding bg-card">
         <div className="container-custom">
           <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
             <motion.div
@@ -90,27 +97,27 @@ export default function Fundamental() {
               transition={{ duration: 0.5 }}
             >
               <h2 className="heading-section">Excelência acadêmica em dois idiomas</h2>
-              <p className="mt-4 text-muted-foreground">
+              <p className="mt-4 text-muted-foreground leading-relaxed">
                 O Fundamental I é a fase de consolidar conhecimentos e desenvolver autonomia. 
                 Na Grow Up, seu filho domina todo o currículo brasileiro enquanto alcança 
                 fluência real em inglês – não como matéria, mas como ferramenta de aprendizado.
               </p>
-              <p className="mt-4 text-muted-foreground">
+              <p className="mt-4 text-muted-foreground leading-relaxed">
                 Nossos alunos aprendem ciências fazendo experimentos em inglês, resolvem 
                 problemas matemáticos com enunciados bilíngues e desenvolvem projetos que 
                 conectam conhecimentos de forma significativa.
               </p>
               <ul className="mt-6 space-y-3">
                 <li className="flex items-start gap-3">
-                  <span className="mt-1 h-2 w-2 rounded-full bg-primary flex-shrink-0" />
+                  <span className="mt-1.5 h-2 w-2 rounded-full bg-primary flex-shrink-0" />
                   <span>100% do currículo BNCC + imersão bilíngue</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <span className="mt-1 h-2 w-2 rounded-full bg-primary flex-shrink-0" />
+                  <span className="mt-1.5 h-2 w-2 rounded-full bg-primary flex-shrink-0" />
                   <span>Preparação para certificações Cambridge</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <span className="mt-1 h-2 w-2 rounded-full bg-primary flex-shrink-0" />
+                  <span className="mt-1.5 h-2 w-2 rounded-full bg-primary flex-shrink-0" />
                   <span>Metodologias ativas e projetos interdisciplinares</span>
                 </li>
               </ul>
@@ -126,7 +133,7 @@ export default function Fundamental() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.2 }}
-              className="aspect-[4/3] overflow-hidden rounded-2xl bg-muted"
+              className="aspect-[4/3] overflow-hidden rounded-3xl bg-muted shadow-lg"
             >
               <div className="flex h-full w-full items-center justify-center text-muted-foreground">
                 [Imagem: alunos do Fundamental em atividade]
@@ -137,7 +144,8 @@ export default function Fundamental() {
       </section>
 
       {/* Grade Curricular */}
-      <section className="section-padding bg-secondary/20">
+      <WaveDivider color="blue" />
+      <section className="section-padding section-blue">
         <div className="container-custom">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -160,11 +168,12 @@ export default function Fundamental() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="rounded-xl border bg-card p-6 text-center"
+                whileHover={{ y: -4 }}
+                className="rounded-3xl border bg-card p-6 text-center shadow-card"
               >
-                <h3 className="font-display text-lg font-semibold">{item.area}</h3>
+                <h3 className="font-display text-lg font-bold">{item.area}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">{item.description}</p>
-                <p className="mt-4 text-2xl font-bold text-primary">{item.english}</p>
+                <p className="mt-4 text-3xl font-bold text-primary">{item.english}</p>
                 <p className="text-xs text-muted-foreground">do conteúdo em inglês</p>
               </motion.div>
             ))}
@@ -172,15 +181,17 @@ export default function Fundamental() {
         </div>
       </section>
 
+      <WaveDivider color="white" />
       <GridDiferenciais
         title="Diferenciais do Fundamental I"
-        subtitle="O que faz nosso Fundamental bilíngue ser referência em [Cidade]"
+        subtitle="O que faz nosso Fundamental bilíngue ser referência em Santo André"
         items={diferenciaisFundamental}
         columns={3}
       />
 
       {/* Certificações */}
-      <section className="section-padding bg-background">
+      <WaveDivider color="green" />
+      <section className="section-padding section-green">
         <div className="container-custom">
           <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
             <motion.div
@@ -188,7 +199,7 @@ export default function Fundamental() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="aspect-video overflow-hidden rounded-2xl bg-muted lg:order-2"
+              className="aspect-video overflow-hidden rounded-3xl bg-muted shadow-lg lg:order-2"
             >
               <div className="flex h-full w-full items-center justify-center text-muted-foreground">
                 [Logo Cambridge + alunos com certificados]
@@ -204,12 +215,12 @@ export default function Fundamental() {
             >
               <span className="badge-accent">Certificações Internacionais</span>
               <h2 className="heading-section mt-4">Preparação Cambridge</h2>
-              <p className="mt-4 text-muted-foreground">
+              <p className="mt-4 text-muted-foreground leading-relaxed">
                 A partir do 3º ano, nossos alunos são preparados para as certificações 
                 Cambridge Young Learners (Starters, Movers e Flyers), reconhecidas mundialmente 
                 como comprovação de proficiência em inglês.
               </p>
-              <p className="mt-4 text-muted-foreground">
+              <p className="mt-4 text-muted-foreground leading-relaxed">
                 As provas são opcionais, mas muito recomendadas. Além de validar o aprendizado, 
                 participar de exames internacionais desenvolve segurança e familiaridade com 
                 avaliações formais em inglês.
@@ -219,14 +230,17 @@ export default function Fundamental() {
         </div>
       </section>
 
+      <WaveDivider color="white" />
       <GaleriaPreview title="Nossos espaços do Fundamental" />
 
+      <WaveDivider color="blue" />
       <DepoimentosCarousel title="Famílias do Fundamental I" />
 
       <FAQAccordion
         title="Dúvidas sobre o Fundamental I"
         subtitle="Perguntas frequentes sobre esta fase de ensino"
         items={faqFundamental}
+        showWaves
       />
 
       <CTASection 

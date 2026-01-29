@@ -1,6 +1,7 @@
 import { ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import { LucideIcon, BookOpen, Globe, Heart, Shield, Users, Sparkles } from 'lucide-react';
+import { WaveDivider } from './WaveDivider';
 
 interface DiferencialItem {
   icon: LucideIcon;
@@ -11,34 +12,42 @@ interface DiferencialItem {
 const defaultItems: DiferencialItem[] = [
   {
     icon: Globe,
-    title: '[Diferencial 1]',
-    description: '[Descrição do diferencial - placeholder para texto sobre imersão bilíngue]',
+    title: 'Imersão Bilíngue',
+    description: 'Inglês presente em todas as atividades do dia, não apenas em aulas isoladas.',
   },
   {
     icon: BookOpen,
-    title: '[Diferencial 2]',
-    description: '[Descrição do diferencial - placeholder para texto sobre metodologia]',
+    title: 'Currículo Completo',
+    description: '100% alinhado à BNCC, integrado com metodologias internacionais de ensino.',
   },
   {
     icon: Heart,
-    title: '[Diferencial 3]',
-    description: '[Descrição do diferencial - placeholder para texto sobre acolhimento]',
+    title: 'Acolhimento',
+    description: 'Adaptação gradual e comunicação constante com as famílias.',
   },
   {
     icon: Shield,
-    title: '[Diferencial 4]',
-    description: '[Descrição do diferencial - placeholder para texto sobre segurança]',
+    title: 'Segurança Total',
+    description: 'Monitoramento 24h, acesso biométrico e equipe treinada.',
   },
   {
     icon: Users,
-    title: '[Diferencial 5]',
-    description: '[Descrição do diferencial - placeholder para texto sobre equipe]',
+    title: 'Turmas Reduzidas',
+    description: 'Atenção individualizada e acompanhamento próximo de cada criança.',
   },
   {
     icon: Sparkles,
-    title: '[Diferencial 6]',
-    description: '[Descrição do diferencial - placeholder para texto sobre atividades]',
+    title: 'Desenvolvimento Integral',
+    description: 'Música, arte, movimento e tecnologia para formação completa.',
   },
+];
+
+// Cycle through tint colors for alternation
+const tintColors = [
+  'section-blue',
+  'section-sky',
+  'section-green',
+  'section-yellow',
 ];
 
 interface GridDiferenciaisProps {
@@ -46,13 +55,15 @@ interface GridDiferenciaisProps {
   subtitle?: string;
   items?: DiferencialItem[];
   columns?: 2 | 3 | 4 | 6;
+  showWaves?: boolean;
 }
 
 export function GridDiferenciais({
-  title = '[Título da Seção]',
+  title = 'Nossos Diferenciais',
   subtitle,
   items = defaultItems,
   columns = 3,
+  showWaves = false,
 }: GridDiferenciaisProps) {
   const gridCols = {
     2: 'md:grid-cols-2',
@@ -62,44 +73,48 @@ export function GridDiferenciais({
   };
 
   return (
-    <section className="section-padding bg-background">
-      <div className="container-custom">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="mx-auto max-w-2xl text-center"
-        >
-          <h2 className="heading-section">{title}</h2>
-          {subtitle && (
-            <p className="mt-4 text-muted-foreground">{subtitle}</p>
-          )}
-        </motion.div>
+    <>
+      {showWaves && <WaveDivider color="white" />}
+      <section className="section-padding bg-card">
+        <div className="container-custom">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="mx-auto max-w-2xl text-center"
+          >
+            <h2 className="heading-section">{title}</h2>
+            {subtitle && (
+              <p className="mt-4 text-muted-foreground">{subtitle}</p>
+            )}
+          </motion.div>
 
-        <div className={`mt-12 grid gap-6 ${gridCols[columns]}`}>
-          {items.map((item, index) => (
-            <motion.div
-              key={item.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="group rounded-xl border bg-card p-6 transition-colors hover:border-primary/20 hover:bg-secondary/50"
-            >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                <item.icon className="h-6 w-6" />
-              </div>
-              <h3 className="mt-4 font-display text-lg font-semibold text-foreground">
-                {item.title}
-              </h3>
-              <p className="mt-2 text-sm text-muted-foreground">
-                {item.description}
-              </p>
-            </motion.div>
-          ))}
+          <div className={`mt-12 grid gap-6 ${gridCols[columns]}`}>
+            {items.map((item, index) => (
+              <motion.div
+                key={item.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                whileHover={{ y: -4, transition: { duration: 0.2 } }}
+                className={`group rounded-2xl border p-6 transition-all ${tintColors[index % tintColors.length]} hover:shadow-card`}
+              >
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary transition-all group-hover:bg-primary group-hover:text-primary-foreground group-hover:scale-110 group-hover:rotate-3">
+                  <item.icon className="h-6 w-6" />
+                </div>
+                <h3 className="mt-4 font-display text-lg font-bold text-foreground">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
+                  {item.description}
+                </p>
+              </motion.div>
+            ))}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }
