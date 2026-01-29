@@ -7,40 +7,83 @@ import { FAQAccordion } from '@/components/shared/FAQAccordion';
 import { CTASection } from '@/components/shared/CTASection';
 import { GaleriaPreview } from '@/components/shared/GaleriaPreview';
 import { motion } from 'framer-motion';
-import { Clock, Palette, Music, BookOpen } from 'lucide-react';
+import { Helmet } from 'react-helmet-async';
+import { Clock, Palette, Music, BookOpen, Users, Sparkles } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const rotinaInfantil = [
-  { time: '[07h00]', activity: '[Acolhimento e café da manhã]' },
-  { time: '[08h00]', activity: '[Circle Time / English Morning]' },
-  { time: '[09h00]', activity: '[Atividades pedagógicas bilíngues]' },
-  { time: '[10h30]', activity: '[Recreio / Playground]' },
-  { time: '[11h00]', activity: '[Artes / Música / Movimento]' },
-  { time: '[12h00]', activity: '[Almoço]' },
-  { time: '[13h00]', activity: '[Repouso / Quiet Time]' },
-  { time: '[14h30]', activity: '[Atividades complementares]' },
-  { time: '[16h00]', activity: '[Lanche e despedida]' },
+  { time: '07h00', activity: 'Acolhimento e café da manhã' },
+  { time: '08h00', activity: 'Circle Time: good morning songs e calendar' },
+  { time: '08h30', activity: 'Atividades pedagógicas bilíngues' },
+  { time: '10h00', activity: 'Lanche e recreio no playground' },
+  { time: '10h30', activity: 'Artes, música ou movimento' },
+  { time: '11h30', activity: 'Higiene e preparação para o almoço' },
+  { time: '12h00', activity: 'Almoço' },
+  { time: '13h00', activity: 'Quiet time / descanso' },
+  { time: '14h30', activity: 'Atividades complementares e projetos' },
+  { time: '16h00', activity: 'Lanche da tarde e atividades livres' },
+  { time: '17h00', activity: 'Preparação e despedida' },
 ];
 
 const diferenciaisInfantil = [
-  { icon: BookOpen, title: '[Imersão 50% inglês]', description: '[Descrição placeholder sobre carga horária bilíngue]' },
-  { icon: Palette, title: '[Artes e expressão]', description: '[Descrição placeholder sobre desenvolvimento criativo]' },
-  { icon: Music, title: '[Musicalização]', description: '[Descrição placeholder sobre música e ritmo]' },
-  { icon: Clock, title: '[Período integral]', description: '[Descrição placeholder sobre opções de horário]' },
+  { icon: BookOpen, title: 'Imersão 50% em inglês', description: 'Metade do dia acontece em inglês de forma natural: brincadeiras, arte, música e rotinas.' },
+  { icon: Palette, title: 'Arte e expressão', description: 'Ateliê de artes, teatro, desenho e atividades que desenvolvem criatividade e autoexpressão.' },
+  { icon: Music, title: 'Musicalização bilíngue', description: 'Aulas de música com repertório em português e inglês, desenvolvendo ritmo, linguagem e sensibilidade.' },
+  { icon: Users, title: 'Turmas de até 15 alunos', description: 'Grupos pequenos para garantir atenção individualizada e acompanhamento próximo do desenvolvimento.' },
+  { icon: Sparkles, title: 'Aprendizado pelo brincar', description: 'Metodologia que respeita a infância: seu filho aprende enquanto brinca, explora e descobre.' },
+  { icon: Clock, title: 'Período flexível', description: 'Opções de meio período ou integral que se adaptam à rotina da sua família.' },
+];
+
+const faqInfantil = [
+  {
+    question: 'Como funciona a imersão bilíngue na Educação Infantil?',
+    answer: 'Aproximadamente 50% do dia acontece em inglês: circle time, atividades de arte, música e parte das brincadeiras. Professores fluentes conduzem essas atividades de forma natural, sem tradução. A criança absorve o idioma vivenciando-o.',
+  },
+  {
+    question: 'Meu filho não sabe nada de inglês. Ele vai conseguir acompanhar?',
+    answer: 'Sim! A imersão é justamente para isso. Crianças nessa idade aprendem por contexto, gestos, repetição e vivência. Em poucas semanas, seu filho já começa a compreender e, gradualmente, a se expressar em inglês.',
+  },
+  {
+    question: 'Como é feita a alfabetização em duas línguas?',
+    answer: 'A alfabetização formal começa no último ano da Educação Infantil e continua no Fundamental. Trabalhamos a consciência fonológica em ambos os idiomas, respeitando o processo natural de cada criança.',
+  },
+  {
+    question: 'Vocês seguem a BNCC?',
+    answer: 'Sim! Nosso currículo é totalmente alinhado à Base Nacional Comum Curricular, integrado com a proposta bilíngue. Seu filho desenvolve todas as competências exigidas, com o diferencial da fluência em inglês.',
+  },
+  {
+    question: 'Qual a diferença entre Infantil I, II, III e IV?',
+    answer: 'Cada turma corresponde a uma faixa etária: Infantil I (2 anos), Infantil II (3 anos), Infantil III (4 anos) e Infantil IV (5 anos). As atividades e estímulos são adequados ao desenvolvimento de cada fase.',
+  },
+  {
+    question: 'Como é a transição do Berçário para a Educação Infantil?',
+    answer: 'A transição acontece de forma gradual e planejada. A criança visita a nova turma, conhece os professores e o espaço antes da mudança definitiva. A equipe acompanha de perto para garantir segurança emocional.',
+  },
 ];
 
 export default function EducacaoInfantil() {
   return (
     <Layout>
+      <Helmet>
+        <title>Educação Infantil Bilíngue em [Cidade] | Grow Up</title>
+        <meta 
+          name="description" 
+          content="Educação Infantil bilíngue em [Cidade] para crianças de 2 a 5 anos. Imersão em inglês, aprendizado pelo brincar e desenvolvimento integral. Agende sua visita!" 
+        />
+        <meta name="keywords" content="educação infantil bilíngue [Cidade], pré-escola bilíngue, maternal bilíngue, jardim bilíngue, escola infantil" />
+        <link rel="canonical" href="https://www.growupescola.com.br/educacao-infantil" />
+      </Helmet>
+
       <Breadcrumbs items={[{ label: 'Educação Infantil' }]} />
 
       <Hero
         variant="ciclo"
         badge="2 a 5 anos"
-        headline="[Educação Infantil Bilíngue]"
-        subheadline="[Subtítulo placeholder - desenvolvimento integral, imersão natural no inglês, preparação para o fundamental]"
+        headline="Educação Infantil Bilíngue: onde aprender é uma aventura"
+        subheadline="Seu filho aprende inglês naturalmente enquanto desenvolve habilidades sociais, emocionais e cognitivas através do brincar, da arte e da descoberta."
         ctaText="Agendar Visita"
         ctaHref="/contato"
-        imageAlt="[Crianças em atividade na educação infantil]"
+        imageAlt="Crianças em atividade na Educação Infantil bilíngue Grow Up"
       />
 
       {/* Proposta */}
@@ -53,27 +96,36 @@ export default function EducacaoInfantil() {
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
             >
-              <h2 className="heading-section">[O que oferecemos na Ed. Infantil]</h2>
+              <h2 className="heading-section">A base que define o futuro</h2>
               <p className="mt-4 text-muted-foreground">
-                [Parágrafo 1 - placeholder sobre a proposta, aprendizado através do brincar, desenvolvimento socioemocional]
+                A Educação Infantil é a fase mais importante para o desenvolvimento. É quando 
+                se formam as bases da linguagem, da socialização, da curiosidade e do amor 
+                pelo aprendizado. Na Grow Up, aproveitamos cada momento dessa fase preciosa.
               </p>
               <p className="mt-4 text-muted-foreground">
-                [Parágrafo 2 - placeholder sobre bilinguismo natural, preparação para alfabetização em duas línguas]
+                Com imersão bilíngue natural, seu filho vivencia o inglês em brincadeiras, 
+                projetos, músicas e na rotina do dia. Sem pressão, sem tradução forçada – 
+                apenas a experiência real de viver em dois idiomas.
               </p>
               <ul className="mt-6 space-y-3">
                 <li className="flex items-start gap-3">
                   <span className="mt-1 h-2 w-2 rounded-full bg-primary flex-shrink-0" />
-                  <span>[Benefício 1 - placeholder]</span>
+                  <span>Currículo BNCC + metodologia bilíngue internacional</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="mt-1 h-2 w-2 rounded-full bg-primary flex-shrink-0" />
-                  <span>[Benefício 2 - placeholder]</span>
+                  <span>Professores especializados em primeira infância</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="mt-1 h-2 w-2 rounded-full bg-primary flex-shrink-0" />
-                  <span>[Benefício 3 - placeholder]</span>
+                  <span>Preparação natural para alfabetização bilíngue</span>
                 </li>
               </ul>
+              <div className="mt-8">
+                <Link to="/contato" className="btn-cta-primary inline-flex items-center gap-2">
+                  Conhecer a Educação Infantil
+                </Link>
+              </div>
             </motion.div>
 
             <motion.div
@@ -84,7 +136,7 @@ export default function EducacaoInfantil() {
               className="aspect-[4/3] overflow-hidden rounded-2xl bg-muted"
             >
               <div className="flex h-full w-full items-center justify-center text-muted-foreground">
-                [Imagem Educação Infantil]
+                [Imagem: crianças em atividade na Ed. Infantil]
               </div>
             </motion.div>
           </div>
@@ -101,9 +153,10 @@ export default function EducacaoInfantil() {
             transition={{ duration: 0.5 }}
             className="mx-auto max-w-2xl text-center mb-12"
           >
-            <h2 className="heading-section">[Um dia na Educação Infantil]</h2>
+            <h2 className="heading-section">Um dia na Educação Infantil</h2>
             <p className="mt-4 text-muted-foreground">
-              [Subtítulo sobre a rotina - equilíbrio entre estrutura e liberdade]
+              Rotina equilibrada entre atividades dirigidas, brincadeiras livres e momentos de descanso. 
+              O inglês está presente naturalmente ao longo do dia.
             </p>
           </motion.div>
 
@@ -116,14 +169,14 @@ export default function EducacaoInfantil() {
                   initial={{ opacity: 0, x: -20 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="relative flex gap-6 pb-8 last:pb-0"
+                  transition={{ duration: 0.5, delay: index * 0.05 }}
+                  className="relative flex gap-6 pb-5 last:pb-0"
                 >
                   <div className="relative z-10 flex h-8 w-8 items-center justify-center rounded-full bg-primary text-xs font-medium text-primary-foreground">
                     <Clock className="h-4 w-4" />
                   </div>
                   <div className="flex-1 pt-1">
-                    <span className="text-sm font-medium text-primary">{item.time}</span>
+                    <span className="text-sm font-semibold text-primary">{item.time}</span>
                     <p className="mt-1 text-foreground">{item.activity}</p>
                   </div>
                 </motion.div>
@@ -134,21 +187,27 @@ export default function EducacaoInfantil() {
       </section>
 
       <GridDiferenciais
-        title="[Diferenciais da Ed. Infantil]"
+        title="Diferenciais da Educação Infantil"
+        subtitle="O que faz nossa Educação Infantil bilíngue ser especial"
         items={diferenciaisInfantil}
-        columns={4}
+        columns={3}
       />
 
-      <GaleriaPreview title="[Nossa Ed. Infantil]" />
+      <GaleriaPreview title="Nossos espaços de Educação Infantil" />
 
-      <DepoimentosCarousel title="[Famílias da Ed. Infantil]" />
+      <DepoimentosCarousel title="Famílias da Educação Infantil" />
 
       <FAQAccordion
-        title="[Dúvidas sobre a Ed. Infantil]"
-        maxItems={4}
+        title="Dúvidas sobre a Educação Infantil"
+        subtitle="Perguntas frequentes de pais interessados nesta fase"
+        items={faqInfantil}
       />
 
-      <CTASection />
+      <CTASection 
+        headline="Venha conhecer nossa Educação Infantil"
+        subheadline="Agende uma visita e veja como seu filho pode aprender inglês naturalmente enquanto se desenvolve de forma completa."
+        ctaText="Agendar Visita"
+      />
     </Layout>
   );
 }

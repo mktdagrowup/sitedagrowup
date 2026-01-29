@@ -5,27 +5,28 @@ import { Breadcrumbs } from '@/components/shared/Breadcrumbs';
 import { GridDiferenciais } from '@/components/shared/GridDiferenciais';
 import { CTASection } from '@/components/shared/CTASection';
 import { motion } from 'framer-motion';
-import { Shield, Camera, Leaf, Utensils } from 'lucide-react';
+import { Helmet } from 'react-helmet-async';
+import { Shield, Camera, Leaf, Utensils, Wifi, Heart } from 'lucide-react';
 
 const ambientes = [
-  { name: 'Salas de Aula', count: '[X] fotos' },
-  { name: 'Playground', count: '[X] fotos' },
-  { name: 'Biblioteca', count: '[X] fotos' },
-  { name: 'Refeitório', count: '[X] fotos' },
-  { name: 'Área Externa', count: '[X] fotos' },
-  { name: 'Laboratórios', count: '[X] fotos' },
+  { name: 'Salas de Aula', count: '8 fotos', description: 'Espaços amplos e iluminados, mobiliário adequado para cada idade.' },
+  { name: 'Playground', count: '6 fotos', description: 'Área externa com brinquedos seguros e piso emborrachado.' },
+  { name: 'Biblioteca Bilíngue', count: '4 fotos', description: 'Acervo em português e inglês para todas as idades.' },
+  { name: 'Refeitório', count: '4 fotos', description: 'Cozinha própria com cardápio elaborado por nutricionista.' },
+  { name: 'Área Verde', count: '5 fotos', description: 'Contato com a natureza para atividades ao ar livre.' },
+  { name: 'Salas Especiais', count: '6 fotos', description: 'Ateliê de arte, sala de música e laboratório maker.' },
 ];
 
 const seguranca = [
-  { icon: Camera, title: '[Monitoramento 24h]', description: '[Descrição placeholder sobre câmeras e segurança]' },
-  { icon: Shield, title: '[Acesso controlado]', description: '[Descrição placeholder sobre controle de entrada/saída]' },
-  { icon: Leaf, title: '[Espaços adequados]', description: '[Descrição placeholder sobre adequação dos espaços]' },
-  { icon: Utensils, title: '[Cozinha própria]', description: '[Descrição placeholder sobre alimentação]' },
+  { icon: Camera, title: 'Monitoramento 24 horas', description: 'Câmeras em todos os ambientes com gravação contínua e acesso controlado para a equipe.' },
+  { icon: Shield, title: 'Acesso biométrico', description: 'Entrada e saída de alunos controlada por biometria. Apenas responsáveis autorizados.' },
+  { icon: Heart, title: 'Enfermaria equipada', description: 'Espaço para primeiros socorros com profissional treinado disponível em período integral.' },
+  { icon: Utensils, title: 'Cozinha própria', description: 'Alimentação preparada diariamente, com cardápio supervisionado por nutricionista.' },
 ];
 
-const allImages = Array.from({ length: 20 }, (_, i) => ({
+const allImages = Array.from({ length: 12 }, (_, i) => ({
   id: i + 1,
-  alt: `[Foto ${i + 1}]`,
+  alt: `Foto do ambiente ${i + 1}`,
   category: ambientes[i % ambientes.length].name,
 }));
 
@@ -38,12 +39,22 @@ export default function Estrutura() {
 
   return (
     <Layout>
+      <Helmet>
+        <title>Estrutura da Escola | Grow Up Escola Bilíngue em [Cidade]</title>
+        <meta 
+          name="description" 
+          content="Conheça a estrutura da Grow Up: salas amplas, playground seguro, biblioteca bilíngue e ambientes projetados para o desenvolvimento integral. Agende sua visita!" 
+        />
+        <meta name="keywords" content="estrutura escola bilíngue, instalações escola infantil, ambiente escolar seguro, escola com playground" />
+        <link rel="canonical" href="https://www.growupescola.com.br/estrutura" />
+      </Helmet>
+
       <Breadcrumbs items={[{ label: 'Estrutura' }]} />
 
       <Hero
         variant="page"
-        headline="[Nossa Estrutura]"
-        subheadline="[Subtítulo placeholder - ambientes pensados para o desenvolvimento integral, segurança e conforto]"
+        headline="Estrutura pensada para o desenvolvimento"
+        subheadline="Cada ambiente da Grow Up foi projetado para estimular a aprendizagem bilíngue, garantir segurança e proporcionar bem-estar aos nossos alunos."
       />
 
       {/* Visão Geral */}
@@ -56,12 +67,20 @@ export default function Estrutura() {
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
             >
-              <h2 className="heading-section">[Espaços que inspiram]</h2>
+              <h2 className="heading-section">Espaços que inspiram</h2>
               <p className="mt-4 text-muted-foreground">
-                [Parágrafo 1 - placeholder sobre a estrutura física, metragem, quantidade de salas]
+                Com mais de [X] m² de área construída em [Bairro], a Grow Up oferece 
+                infraestrutura completa para crianças do berçário ao Fundamental I. 
+                Cada espaço foi pensado para a faixa etária que o utiliza.
               </p>
               <p className="mt-4 text-muted-foreground">
-                [Parágrafo 2 - placeholder sobre como os espaços foram pensados para cada faixa etária]
+                Salas amplas e bem iluminadas, playground com piso de segurança, 
+                área verde para contato com a natureza, biblioteca bilíngue com 
+                acervo diversificado e espaços especiais para arte, música e tecnologia.
+              </p>
+              <p className="mt-4 text-muted-foreground">
+                A segurança é prioridade: monitoramento por câmeras, acesso biométrico, 
+                equipe treinada e protocolos rigorosos em todas as atividades.
               </p>
             </motion.div>
 
@@ -90,9 +109,9 @@ export default function Estrutura() {
             transition={{ duration: 0.5 }}
             className="mx-auto max-w-2xl text-center mb-12"
           >
-            <h2 className="heading-section">[Nossos Ambientes]</h2>
+            <h2 className="heading-section">Nossos ambientes</h2>
             <p className="mt-4 text-muted-foreground">
-              [Subtítulo sobre os diferentes espaços da escola]
+              Cada espaço projetado para estimular aprendizado, criatividade e bem-estar.
             </p>
           </motion.div>
 
@@ -111,9 +130,9 @@ export default function Estrutura() {
                     [Imagem {ambiente.name}]
                   </div>
                 </div>
-                <div className="p-4">
+                <div className="p-5">
                   <h3 className="font-display text-lg font-semibold">{ambiente.name}</h3>
-                  <p className="text-sm text-muted-foreground">{ambiente.count}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">{ambiente.description}</p>
                 </div>
               </motion.div>
             ))}
@@ -131,7 +150,10 @@ export default function Estrutura() {
             transition={{ duration: 0.5 }}
             className="mb-8"
           >
-            <h2 className="heading-section text-center">[Galeria Completa]</h2>
+            <h2 className="heading-section text-center">Galeria de fotos</h2>
+            <p className="mt-4 text-muted-foreground text-center">
+              Navegue pelos nossos espaços e imagine seu filho aqui
+            </p>
           </motion.div>
 
           {/* Filtros */}
@@ -166,7 +188,7 @@ export default function Estrutura() {
             layout
             className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4"
           >
-            {filteredImages.slice(0, 12).map((image, index) => (
+            {filteredImages.map((image, index) => (
               <motion.div
                 key={image.id}
                 layout
@@ -176,7 +198,7 @@ export default function Estrutura() {
                 className="aspect-square overflow-hidden rounded-xl bg-muted"
               >
                 <div className="flex h-full w-full items-center justify-center text-sm text-muted-foreground">
-                  {image.alt}
+                  [Foto {image.id}]
                 </div>
               </motion.div>
             ))}
@@ -186,13 +208,70 @@ export default function Estrutura() {
 
       {/* Segurança */}
       <GridDiferenciais
-        title="[Segurança e Conforto]"
-        subtitle="[Subtítulo sobre os cuidados com segurança e bem-estar]"
+        title="Segurança e bem-estar"
+        subtitle="Protocolos rigorosos para que você tenha tranquilidade"
         items={seguranca}
         columns={4}
       />
 
-      <CTASection />
+      {/* Como chegar */}
+      <section className="section-padding bg-secondary/20">
+        <div className="container-custom">
+          <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+            >
+              <h2 className="heading-section">Como chegar</h2>
+              <p className="mt-4 text-muted-foreground">
+                Estamos localizados em [Bairro], em [Cidade], com fácil acesso 
+                pela [Avenida/Rua principal]. Contamos com estacionamento para 
+                embarque e desembarque dos alunos.
+              </p>
+              <div className="mt-6 space-y-3">
+                <p className="flex items-start gap-3">
+                  <span className="font-semibold">Endereço:</span>
+                  <span className="text-muted-foreground">[Endereço completo]</span>
+                </p>
+                <p className="flex items-start gap-3">
+                  <span className="font-semibold">Referência:</span>
+                  <span className="text-muted-foreground">[Próximo a / Em frente a]</span>
+                </p>
+              </div>
+              <div className="mt-8">
+                <a 
+                  href="[Link Google Maps]" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="btn-cta-secondary inline-flex items-center gap-2"
+                >
+                  Ver no Google Maps
+                </a>
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              className="aspect-video overflow-hidden rounded-2xl bg-muted"
+            >
+              <div className="flex h-full w-full items-center justify-center text-muted-foreground">
+                [Google Maps Embed]
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      <CTASection 
+        headline="Quer conhecer nossa estrutura pessoalmente?"
+        subheadline="Agende uma visita guiada e veja de perto cada ambiente da Grow Up. Sua família é muito bem-vinda!"
+        ctaText="Agendar Visita"
+      />
     </Layout>
   );
 }
