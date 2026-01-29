@@ -80,7 +80,7 @@ export default function Bercario() {
         badge="4 meses a 2 anos"
         headline={
           <>
-            <span className="text-support-sky">Berçário Bilíngue:</span> cuidado integral desde os primeiros meses
+            <span className="text-brand-green">Berçário Bilíngue:</span> cuidado <span className="text-brand-yellow">integral</span> desde os primeiros meses
           </>
         }
         subheadline="Ambiente seguro e acolhedor onde seu bebê recebe estimulação bilíngue natural, cuidado individualizado e atenção de uma equipe especializada em primeira infância."
@@ -101,7 +101,7 @@ export default function Bercario() {
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
             >
-              <h2 className="heading-section">O melhor começo para a vida bilíngue</h2>
+              <h2 className="heading-section">O melhor <span className="text-brand-green">começo</span> para a vida <span className="text-brand-blue">bilíngue</span></h2>
               <p className="mt-4 text-muted-foreground leading-relaxed">
                 Nos primeiros anos de vida, o cérebro do bebê está em plena formação e tem uma 
                 capacidade extraordinária de absorver idiomas. Na Grow Up, aproveitamos essa 
@@ -114,15 +114,15 @@ export default function Bercario() {
               </p>
               <ul className="mt-6 space-y-3">
                 <li className="flex items-start gap-3">
-                  <span className="mt-1.5 h-2 w-2 rounded-full bg-success flex-shrink-0" />
+                  <span className="mt-1.5 h-2 w-2 rounded-full bg-brand-green flex-shrink-0" />
                   <span>Equipe especializada em primeira infância</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <span className="mt-1.5 h-2 w-2 rounded-full bg-success flex-shrink-0" />
+                  <span className="mt-1.5 h-2 w-2 rounded-full bg-brand-green flex-shrink-0" />
                   <span>Espaço exclusivo, separado das crianças maiores</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <span className="mt-1.5 h-2 w-2 rounded-full bg-success flex-shrink-0" />
+                  <span className="mt-1.5 h-2 w-2 rounded-full bg-brand-green flex-shrink-0" />
                   <span>Comunicação diária com fotos e relatórios</span>
                 </li>
               </ul>
@@ -159,7 +159,7 @@ export default function Bercario() {
             transition={{ duration: 0.5 }}
             className="mx-auto max-w-2xl text-center mb-12"
           >
-            <h2 className="heading-section">Um dia no Berçário Grow Up</h2>
+            <h2 className="heading-section">Um dia no <span className="text-brand-green">Berçário</span> Grow Up</h2>
             <p className="mt-4 text-muted-foreground">
               Rotina estruturada com flexibilidade para respeitar o ritmo de cada bebê. 
               Alimentação, sono e estímulos acontecem de forma natural e acolhedora.

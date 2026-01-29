@@ -42,16 +42,24 @@ const defaultItems: DiferencialItem[] = [
   },
 ];
 
+// Cycle through brand colors for icons
+const iconColors = [
+  { bg: 'bg-brand-blue/15', text: 'text-brand-blue', hoverBg: 'group-hover:bg-brand-blue' },
+  { bg: 'bg-brand-green/15', text: 'text-brand-green', hoverBg: 'group-hover:bg-brand-green' },
+  { bg: 'bg-brand-yellow/15', text: 'text-brand-yellow', hoverBg: 'group-hover:bg-brand-yellow' },
+  { bg: 'bg-brand-red/15', text: 'text-brand-red', hoverBg: 'group-hover:bg-brand-red' },
+];
+
 // Cycle through tint colors for alternation
 const tintColors = [
   'section-blue',
-  'section-sky',
   'section-green',
   'section-yellow',
+  'section-sky',
 ];
 
 interface GridDiferenciaisProps {
-  title?: string;
+  title?: string | ReactNode;
   subtitle?: string;
   items?: DiferencialItem[];
   columns?: 2 | 3 | 4 | 6;
@@ -91,27 +99,30 @@ export function GridDiferenciais({
           </motion.div>
 
           <div className={`mt-12 grid gap-6 ${gridCols[columns]}`}>
-            {items.map((item, index) => (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                whileHover={{ y: -4, transition: { duration: 0.2 } }}
-                className={`group rounded-2xl border p-6 transition-all ${tintColors[index % tintColors.length]} hover:shadow-card`}
-              >
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary transition-all group-hover:bg-primary group-hover:text-primary-foreground group-hover:scale-110 group-hover:rotate-3">
-                  <item.icon className="h-6 w-6" />
-                </div>
-                <h3 className="mt-4 font-display text-lg font-bold text-foreground">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                  {item.description}
-                </p>
-              </motion.div>
-            ))}
+            {items.map((item, index) => {
+              const colorSet = iconColors[index % iconColors.length];
+              return (
+                <motion.div
+                  key={item.title}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  whileHover={{ y: -4, transition: { duration: 0.2 } }}
+                  className={`group rounded-2xl border p-6 transition-all ${tintColors[index % tintColors.length]} hover:shadow-card`}
+                >
+                  <div className={`flex h-12 w-12 items-center justify-center rounded-2xl ${colorSet.bg} ${colorSet.text} transition-all ${colorSet.hoverBg} group-hover:text-white group-hover:scale-110 group-hover:rotate-3`}>
+                    <item.icon className="h-6 w-6" />
+                  </div>
+                  <h3 className="mt-4 font-display text-lg font-bold text-foreground">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
+                    {item.description}
+                  </p>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </section>

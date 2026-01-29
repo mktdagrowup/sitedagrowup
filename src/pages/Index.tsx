@@ -124,8 +124,8 @@ const Index = () => {
         badge="Escola Bilíngue em Santo André"
         headline={
           <>
-            Onde o futuro do seu filho começa em{' '}
-            <span className="gradient-text">dois idiomas</span>
+            Onde o <span className="text-brand-blue">futuro</span> do seu filho começa em{' '}
+            <span className="gradient-brand">dois idiomas</span>
           </>
         }
         subheadline="Do berçário ao 5º ano, seu filho aprende inglês de forma natural, em um ambiente seguro, acolhedor e preparado para desenvolver todo o seu potencial."
@@ -150,7 +150,9 @@ const Index = () => {
             transition={{ duration: 0.5 }}
             className="mx-auto max-w-2xl text-center mb-12"
           >
-            <h2 className="heading-section">Educação bilíngue para cada fase</h2>
+            <h2 className="heading-section">
+              Educação <span className="text-brand-blue">bilíngue</span> para <span className="text-brand-green">cada fase</span>
+            </h2>
             <p className="mt-4 text-muted-foreground">
               Do berçário ao Fundamental I, acompanhamos toda a jornada do seu filho com a mesma excelência e atenção individualizada.
             </p>
@@ -167,7 +169,7 @@ const Index = () => {
       {/* Diferenciais */}
       <WaveDivider color="white" />
       <GridDiferenciais
-        title="Por que famílias escolhem a Grow Up"
+        title={<>Por que famílias <span className="text-brand-green">escolhem</span> a <span className="text-brand-blue">Grow Up</span></>}
         subtitle="Mais que uma escola bilíngue: um lugar onde seu filho cresce feliz, seguro e preparado para o mundo."
         items={diferenciais}
       />
@@ -175,7 +177,7 @@ const Index = () => {
       {/* Metodologia Split Section */}
       <SectionSplit
         badge="Nossa Metodologia"
-        title="Bilinguismo imersivo: seu filho vive o inglês"
+        title={<>Bilinguismo <span className="text-brand-yellow">imersivo</span>: seu filho <span className="text-brand-green">vive</span> o inglês</>}
         description="Na Grow Up, seu filho não estuda inglês como matéria. Ele vive experiências reais no idioma: brinca, aprende ciências, faz arte e interage com colegas em inglês. É assim que a fluência acontece naturalmente, sem decoreba e sem pressão. O resultado? Crianças que pensam e se expressam em dois idiomas com a mesma facilidade."
         ctaText="Conhecer nossa metodologia"
         ctaHref="/metodologia"
@@ -187,13 +189,13 @@ const Index = () => {
       {/* Depoimentos */}
       <WaveDivider color="blue" />
       <DepoimentosCarousel 
-        title="O que dizem as famílias Grow Up"
+        title={<>O que dizem as <span className="text-brand-yellow">famílias</span> Grow Up</>}
       />
 
       {/* Galeria Preview */}
       <WaveDivider color="white" />
       <GaleriaPreview 
-        title="Conheça nossos espaços"
+        title={<>Conheça nossos <span className="text-brand-blue">espaços</span></>}
       />
 
       {/* Escola Bilíngue em [Cidade] - SEO Local */}
@@ -207,7 +209,7 @@ const Index = () => {
             transition={{ duration: 0.5 }}
             className="mx-auto max-w-3xl text-center"
           >
-            <h2 className="heading-section">Escola bilíngue em Santo André</h2>
+            <h2 className="heading-section">Escola <span className="text-brand-blue">bilíngue</span> em <span className="text-brand-green">Santo André</span></h2>
             <p className="mt-4 text-muted-foreground leading-relaxed">
               Localizada no Jd. Santo Antônio, a Grow Up é referência em educação bilíngue na região. 
               Atendemos famílias de Santo André e bairros próximos como Vila Assunção, Campestre, 

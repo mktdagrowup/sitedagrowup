@@ -7,7 +7,7 @@ import { WaveDivider } from './WaveDivider';
 
 interface SectionSplitProps {
   badge?: string;
-  title: string;
+  title: string | ReactNode;
   description: string;
   ctaText?: string;
   ctaHref?: string;

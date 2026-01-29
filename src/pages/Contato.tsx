@@ -103,7 +103,7 @@ export default function Contato() {
             >
               <span className="badge-primary">Vagas Abertas</span>
               <h1 className="heading-display mt-4">
-                Agende sua <span className="gradient-text">visita gratuita</span>
+                Agende sua <span className="text-brand-green">visita</span> <span className="text-brand-blue">gratuita</span>
               </h1>
               <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
                 Venha conhecer a Grow Up pessoalmente. Nossa equipe vai apresentar 
@@ -121,8 +121,8 @@ export default function Contato() {
                     transition={{ duration: 0.5, delay: 0.2 + index * 0.1 }}
                     className="flex items-start gap-4"
                   >
-                    <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-2xl bg-primary/10">
-                      <info.icon className="h-5 w-5 text-primary" />
+                    <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-2xl bg-brand-blue/15">
+                      <info.icon className="h-5 w-5 text-brand-blue" />
                     </div>
                     <div>
                       <p className="font-semibold text-foreground">{info.label}</p>
@@ -194,7 +194,7 @@ export default function Contato() {
             transition={{ duration: 0.5 }}
             className="mx-auto max-w-2xl text-center"
           >
-            <h2 className="heading-section">Atendemos toda a região de Santo André</h2>
+            <h2 className="heading-section">Atendemos toda a <span className="text-brand-blue">região</span> de <span className="text-brand-green">Santo André</span></h2>
             <p className="mt-4 text-muted-foreground leading-relaxed">
               Recebemos famílias de diversos bairros, incluindo Jd. Santo Antônio, Vila Assunção, 
               Campestre, Jd. Bela Vista, Centro e região do ABC. Nossa localização 

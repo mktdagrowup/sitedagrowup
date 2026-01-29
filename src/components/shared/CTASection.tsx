@@ -26,7 +26,7 @@ export function CTASection({
       <WaveDivider color={isDark ? 'blue' : 'background'} flip />
       <section
         className={`section-padding relative overflow-hidden ${
-          isDark ? 'bg-gradient-to-br from-primary to-support-sky text-primary-foreground' : 'section-yellow'
+          isDark ? 'bg-gradient-to-br from-brand-blue via-brand-green to-brand-blue text-white' : 'section-yellow'
         }`}
       >
         {/* Background pattern for dark variant */}
@@ -44,27 +44,27 @@ export function CTASection({
           >
             <h2
               className={`heading-section ${
-                isDark ? 'text-primary-foreground' : 'text-foreground'
+                isDark ? 'text-white' : 'text-foreground'
               }`}
             >
               {headline}
             </h2>
             <p
               className={`mt-4 text-lg leading-relaxed ${
-                isDark ? 'text-primary-foreground/85' : 'text-muted-foreground'
+                isDark ? 'text-white/90' : 'text-muted-foreground'
               }`}
             >
               {subheadline}
             </p>
             <Link to={ctaHref} className="mt-8 inline-block">
-              <Button
-                size="lg"
-                className={
-                  isDark
-                    ? 'bg-white text-primary hover:bg-white/90 rounded-full px-8 min-h-[48px] font-semibold shadow-lg'
-                    : 'btn-cta-primary'
-                }
-              >
+                <Button
+                  size="lg"
+                  className={
+                    isDark
+                      ? 'bg-white text-brand-blue hover:bg-white/90 rounded-full px-8 min-h-[48px] font-bold shadow-lg hover:scale-105 transition-transform'
+                      : 'btn-cta-primary'
+                  }
+                >
                 {ctaText}
                 <ArrowRight className="h-4 w-4" />
               </Button>
