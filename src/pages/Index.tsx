@@ -133,6 +133,11 @@ const Index = () => {
         ctaHref="/contato"
         secondaryCtaText="Conhecer Metodologia"
         secondaryCtaHref="/metodologia"
+        images={[
+          { src: '', alt: 'Crianças aprendendo em ambiente bilíngue' },
+          { src: '', alt: 'Atividades lúdicas na Grow Up' },
+          { src: '', alt: 'Professora com alunos em aula bilíngue' },
+        ]}
         imageAlt="Crianças aprendendo em ambiente bilíngue na Grow Up"
       />
 
