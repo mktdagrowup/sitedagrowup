@@ -1,0 +1,23 @@
+# Grow Up Escola Bilíngue - Sitemap
+# [URL do site]
+
+# Páginas principais
+/
+/bercario/
+/educacao-infantil/
+/fundamental/
+/metodologia/
+/estrutura/
+/sobre/
+/contato/
+
+# Blog
+/blog/
+/blog/categoria/educacao-bilingue/
+/blog/categoria/desenvolvimento-infantil/
+/blog/categoria/dicas-para-pais/
+/blog/categoria/novidades/
+
+# Legal
+/politica-de-privacidade/
+/termos-de-uso/
