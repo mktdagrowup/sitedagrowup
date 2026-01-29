@@ -74,10 +74,10 @@ export function GridDiferenciais({
   showWaves = false,
 }: GridDiferenciaisProps) {
   const gridCols = {
-    2: 'md:grid-cols-2',
-    3: 'md:grid-cols-2 lg:grid-cols-3',
-    4: 'md:grid-cols-2 lg:grid-cols-4',
-    6: 'md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6',
+    2: 'grid-cols-2',
+    3: 'grid-cols-2 lg:grid-cols-3',
+    4: 'grid-cols-2 lg:grid-cols-4',
+    6: 'grid-cols-2 md:grid-cols-3 xl:grid-cols-6',
   };
 
   return (
@@ -98,7 +98,8 @@ export function GridDiferenciais({
             )}
           </motion.div>
 
-          <div className={`mt-12 grid gap-6 ${gridCols[columns]}`}>
+          {/* Mobile: 2 columns grid, Desktop: as specified */}
+          <div className={`mt-8 md:mt-12 grid gap-3 md:gap-6 ${gridCols[columns]}`}>
             {items.map((item, index) => {
               const colorSet = iconColors[index % iconColors.length];
               return (
@@ -107,17 +108,17 @@ export function GridDiferenciais({
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  transition={{ duration: 0.5, delay: index * 0.05 }}
                   whileHover={{ y: -4, transition: { duration: 0.2 } }}
-                  className={`group rounded-2xl border p-6 transition-all ${tintColors[index % tintColors.length]} hover:shadow-card`}
+                  className={`group rounded-2xl border p-4 md:p-6 transition-all ${tintColors[index % tintColors.length]} hover:shadow-card active:scale-98`}
                 >
-                  <div className={`flex h-12 w-12 items-center justify-center rounded-2xl ${colorSet.bg} ${colorSet.text} transition-all ${colorSet.hoverBg} group-hover:text-white group-hover:scale-110 group-hover:rotate-3`}>
-                    <item.icon className="h-6 w-6" />
+                  <div className={`flex h-10 w-10 md:h-12 md:w-12 items-center justify-center rounded-2xl ${colorSet.bg} ${colorSet.text} transition-all ${colorSet.hoverBg} group-hover:text-white group-hover:scale-110 group-hover:rotate-3`}>
+                    <item.icon className="h-5 w-5 md:h-6 md:w-6" />
                   </div>
-                  <h3 className="mt-4 font-display text-lg font-bold text-foreground">
+                  <h3 className="mt-3 md:mt-4 font-display text-base md:text-lg font-bold text-foreground">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
+                  <p className="mt-1 md:mt-2 text-xs md:text-sm text-muted-foreground leading-relaxed line-clamp-3 md:line-clamp-none">
                     {item.description}
                   </p>
                 </motion.div>

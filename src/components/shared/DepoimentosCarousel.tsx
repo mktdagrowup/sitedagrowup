@@ -78,7 +78,7 @@ export function DepoimentosCarousel({
       {showWaves && <WaveDivider color="blue" />}
       <section className="section-padding section-blue overflow-hidden">
         <div className="container-custom">
-          <div className="flex items-end justify-between mb-12">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-8 md:mb-12 gap-4">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -91,6 +91,7 @@ export function DepoimentosCarousel({
               </p>
             </motion.div>
 
+            {/* Desktop navigation arrows */}
             <div className="hidden md:flex gap-2">
               <button
                 onClick={prev}
@@ -111,8 +112,25 @@ export function DepoimentosCarousel({
             </div>
           </div>
 
-          {/* Carousel Container */}
-          <div className="relative">
+          {/* Mobile: Horizontal scroll with snap, Desktop: Animated slider */}
+          {/* Mobile version */}
+          <div className="flex gap-4 overflow-x-auto snap-x-mandatory hide-scrollbar pb-4 -mx-4 px-4 md:hidden">
+            {testimonials.map((testimonial, index) => (
+              <motion.div
+                key={testimonial.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: index * 0.05 }}
+                className="snap-center shrink-0 w-[85%] sm:w-[75%]"
+              >
+                <TestimonialCard testimonial={testimonial} />
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Desktop version - animated slider */}
+          <div className="relative hidden md:block">
             <motion.div
               className="flex gap-6"
               animate={{ x: `-${currentIndex * (100 / itemsPerView + 2)}%` }}
@@ -125,53 +143,21 @@ export function DepoimentosCarousel({
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="min-w-[calc(100%-1rem)] md:min-w-[calc(50%-1rem)] lg:min-w-[calc(33.333%-1rem)] flex-shrink-0"
+                  className="min-w-[calc(50%-1rem)] lg:min-w-[calc(33.333%-1rem)] flex-shrink-0"
                 >
-                  <div className="h-full rounded-3xl border bg-card p-6 shadow-card">
-                    {/* Stars - vibrant yellow */}
-                    <div className="flex gap-1 mb-4">
-                      {[...Array(5)].map((_, i) => (
-                        <Star key={i} className="h-5 w-5 fill-brand-yellow text-brand-yellow" />
-                      ))}
-                    </div>
-                    
-                    <Quote className="h-8 w-8 text-brand-blue" />
-                    <p className="mt-4 text-foreground leading-relaxed">
-                      "{testimonial.text}"
-                    </p>
-                    <div className="mt-6 flex items-center gap-3">
-                      <div className="h-12 w-12 rounded-full bg-muted flex items-center justify-center overflow-hidden">
-                        {testimonial.avatar ? (
-                          <img
-                            src={testimonial.avatar}
-                            alt={testimonial.name}
-                            className="h-full w-full object-cover"
-                          />
-                        ) : (
-                          <span className="text-lg font-semibold text-muted-foreground">
-                            {testimonial.name.charAt(1)}
-                          </span>
-                        )}
-                      </div>
-                      <div>
-                        <p className="font-semibold text-foreground">{testimonial.name}</p>
-                        <p className="text-sm text-muted-foreground">{testimonial.role}</p>
-                      </div>
-                    </div>
-                  </div>
+                  <TestimonialCard testimonial={testimonial} />
                 </motion.div>
               ))}
             </motion.div>
           </div>
 
           {/* Mobile Navigation Dots */}
-          <div className="mt-6 flex justify-center gap-2 md:hidden">
-            {Array.from({ length: testimonials.length }).map((_, index) => (
+          <div className="mt-4 flex justify-center gap-2 md:hidden">
+            {testimonials.map((_, index) => (
               <button
                 key={index}
-                onClick={() => setCurrentIndex(Math.min(index, maxIndex))}
                 className={`h-2 w-2 rounded-full transition-colors ${
-                  index === currentIndex ? 'bg-primary' : 'bg-muted-foreground/30'
+                  index === 0 ? 'bg-primary' : 'bg-muted-foreground/30'
                 }`}
                 aria-label={`Ir para depoimento ${index + 1}`}
               />
@@ -180,5 +166,42 @@ export function DepoimentosCarousel({
         </div>
       </section>
     </>
+  );
+}
+
+function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
+  return (
+    <div className="h-full rounded-3xl border bg-card p-5 md:p-6 shadow-card">
+      {/* Stars - vibrant yellow */}
+      <div className="flex gap-1 mb-3 md:mb-4">
+        {[...Array(5)].map((_, i) => (
+          <Star key={i} className="h-4 w-4 md:h-5 md:w-5 fill-brand-yellow text-brand-yellow" />
+        ))}
+      </div>
+      
+      <Quote className="h-6 w-6 md:h-8 md:w-8 text-brand-blue" />
+      <p className="mt-3 md:mt-4 text-sm md:text-base text-foreground leading-relaxed line-clamp-4 md:line-clamp-none">
+        "{testimonial.text}"
+      </p>
+      <div className="mt-4 md:mt-6 flex items-center gap-3">
+        <div className="h-10 w-10 md:h-12 md:w-12 rounded-full bg-muted flex items-center justify-center overflow-hidden shrink-0">
+          {testimonial.avatar ? (
+            <img
+              src={testimonial.avatar}
+              alt={testimonial.name}
+              className="h-full w-full object-cover"
+            />
+          ) : (
+            <span className="text-base md:text-lg font-semibold text-muted-foreground">
+              {testimonial.name.charAt(1)}
+            </span>
+          )}
+        </div>
+        <div className="min-w-0">
+          <p className="font-semibold text-foreground truncate">{testimonial.name}</p>
+          <p className="text-xs md:text-sm text-muted-foreground truncate">{testimonial.role}</p>
+        </div>
+      </div>
+    </div>
   );
 }

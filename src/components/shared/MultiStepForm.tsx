@@ -77,28 +77,39 @@ export function MultiStepForm({ onSubmit }: MultiStepFormProps) {
     }
   };
 
+  const whatsappUrl = `https://wa.me/5511939466440?text=${encodeURIComponent('Olá! Acabei de solicitar uma visita pelo site. Gostaria de confirmar o agendamento!')}`;
+
   if (isSuccess) {
     return (
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="rounded-3xl border bg-card p-8 text-center shadow-card"
+        className="rounded-3xl border bg-card p-6 md:p-8 text-center shadow-card"
       >
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-success/10">
-          <Check className="h-8 w-8 text-success" />
+        <div className="mx-auto flex h-14 w-14 md:h-16 md:w-16 items-center justify-center rounded-full bg-success/10">
+          <Check className="h-7 w-7 md:h-8 md:w-8 text-success" />
         </div>
-        <h3 className="mt-6 font-display text-2xl font-bold">
+        <h3 className="mt-5 md:mt-6 font-display text-xl md:text-2xl font-bold">
           Solicitação Enviada!
         </h3>
-        <p className="mt-2 text-muted-foreground">
+        <p className="mt-2 text-sm md:text-base text-muted-foreground">
           Recebemos seu contato. Vamos falar com você em breve pelo WhatsApp.
         </p>
+        {/* WhatsApp CTA after success */}
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center gap-2 mt-6 w-full px-6 py-3 text-base font-semibold rounded-full border-2 border-[#25D366] text-[#25D366] hover:bg-[#25D366] hover:text-white transition-all active:scale-98"
+        >
+          💬 Falar no WhatsApp agora
+        </a>
       </motion.div>
     );
   }
 
   return (
-    <div className="rounded-3xl border bg-card p-8 shadow-card">
+    <div className="rounded-3xl border bg-card p-5 md:p-8 shadow-card">
       {/* Progress Indicator */}
       <div className="mb-8">
         <div className="flex items-center justify-between mb-2">
@@ -131,7 +142,7 @@ export function MultiStepForm({ onSubmit }: MultiStepFormProps) {
                 placeholder="Como podemos te chamar?"
                 value={formData.name}
                 onChange={(e) => handleInputChange('name', e.target.value)}
-                className={`mt-2 rounded-xl h-12 ${errors.name ? 'border-destructive' : ''}`}
+                className={`mt-2 rounded-xl h-14 text-base ${errors.name ? 'border-destructive' : ''}`}
               />
               {errors.name && (
                 <p className="mt-1 text-sm text-destructive">{errors.name}</p>
@@ -145,14 +156,14 @@ export function MultiStepForm({ onSubmit }: MultiStepFormProps) {
                 placeholder="(11) 99999-9999"
                 value={formData.whatsapp}
                 onChange={(e) => handleInputChange('whatsapp', e.target.value)}
-                className={`mt-2 rounded-xl h-12 ${errors.whatsapp ? 'border-destructive' : ''}`}
+                className={`mt-2 rounded-xl h-14 text-base ${errors.whatsapp ? 'border-destructive' : ''}`}
               />
               {errors.whatsapp && (
                 <p className="mt-1 text-sm text-destructive">{errors.whatsapp}</p>
               )}
             </div>
 
-            <Button onClick={handleNext} className="btn-cta-primary w-full">
+            <Button onClick={handleNext} className="btn-cta-primary w-full h-14 text-base">
               Continuar
               <ArrowRight className="h-4 w-4" />
             </Button>
@@ -173,7 +184,7 @@ export function MultiStepForm({ onSubmit }: MultiStepFormProps) {
                 id="childAge"
                 value={formData.childAge}
                 onChange={(e) => handleInputChange('childAge', e.target.value)}
-                className={`mt-2 flex h-12 w-full rounded-xl border bg-background px-4 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                className={`mt-2 flex h-14 w-full rounded-xl border bg-background px-4 py-2 text-base ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                   errors.childAge ? 'border-destructive' : 'border-input'
                 }`}
               >
@@ -200,7 +211,7 @@ export function MultiStepForm({ onSubmit }: MultiStepFormProps) {
                 id="preferredTime"
                 value={formData.preferredTime}
                 onChange={(e) => handleInputChange('preferredTime', e.target.value)}
-                className={`mt-2 flex h-12 w-full rounded-xl border bg-background px-4 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                className={`mt-2 flex h-14 w-full rounded-xl border bg-background px-4 py-2 text-base ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                   errors.preferredTime ? 'border-destructive' : 'border-input'
                 }`}
               >
@@ -218,7 +229,7 @@ export function MultiStepForm({ onSubmit }: MultiStepFormProps) {
               <Button
                 variant="outline"
                 onClick={() => setStep(1)}
-                className="flex-1 rounded-full h-12"
+                className="flex-1 rounded-full h-14"
               >
                 <ArrowLeft className="h-4 w-4" />
                 Voltar
@@ -226,7 +237,7 @@ export function MultiStepForm({ onSubmit }: MultiStepFormProps) {
               <Button
                 onClick={handleSubmit}
                 disabled={isSubmitting}
-                className="btn-cta-primary flex-1"
+                className="btn-cta-primary flex-1 h-14"
               >
                 {isSubmitting ? (
                   <>

@@ -186,8 +186,31 @@
 @layer components {
   /* === SECTION SPACING === */
   .section-padding {
-    padding-top: var(--section-padding);
-    padding-bottom: var(--section-padding);
+    padding-top: clamp(2rem, 6vw, var(--section-padding));
+    padding-bottom: clamp(2rem, 6vw, var(--section-padding));
+  }
+
+  /* === SAFE AREA (iPhone) === */
+  .safe-area-bottom {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0.75rem));
+  }
+
+  /* === SCROLL SNAP UTILITIES === */
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .snap-x-mandatory {
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .snap-center {
+    scroll-snap-align: center;
   }
 
   /* === CONTAINER === */
@@ -280,10 +303,10 @@
 
   /* === CTA BUTTONS === */
   .btn-cta-primary {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold transition-all duration-300;
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold transition-all duration-200;
     @apply bg-destructive text-destructive-foreground;
     border-radius: var(--radius-button);
-    min-height: 44px;
+    min-height: 48px;
     box-shadow: 0 0 20px hsla(0, 84%, 60%, 0.3);
   }
 
@@ -292,23 +315,36 @@
     transform: scale(1.05);
   }
 
+  .btn-cta-primary:active {
+    transform: scale(0.98);
+  }
+
   .btn-cta-primary:focus-visible {
     @apply outline-none ring-2 ring-destructive ring-offset-2;
   }
 
   .btn-cta-secondary {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold transition-all duration-300;
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold transition-all duration-200;
     @apply border-2 border-primary bg-transparent text-primary;
     border-radius: var(--radius-button);
-    min-height: 44px;
+    min-height: 48px;
   }
 
   .btn-cta-secondary:hover {
     @apply bg-primary text-primary-foreground;
   }
 
+  .btn-cta-secondary:active {
+    transform: scale(0.98);
+  }
+
   .btn-cta-secondary:focus-visible {
     @apply outline-none ring-2 ring-primary ring-offset-2;
+  }
+
+  /* === TAP FEEDBACK === */
+  .active\:scale-98:active {
+    transform: scale(0.98);
   }
 
   /* === WHATSAPP FLOAT === */
@@ -367,12 +403,12 @@
     @apply text-sm font-medium text-muted-foreground;
   }
 
-  /* === HEADINGS === */
+  /* === HEADINGS (Mobile-First) === */
   .heading-display {
     font-family: var(--font-display);
     font-weight: 700;
     line-height: 1.1;
-    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-size: clamp(1.75rem, 6vw, 3.5rem); /* 28px → 56px */
     letter-spacing: -0.02em;
   }
 
@@ -380,14 +416,14 @@
     font-family: var(--font-display);
     font-weight: 700;
     line-height: 1.15;
-    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-size: clamp(1.5rem, 5vw, 2.5rem); /* 24px → 40px */
     letter-spacing: -0.01em;
   }
 
   .heading-subsection {
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: clamp(1.125rem, 2vw, 1.5rem);
+    font-size: clamp(1.125rem, 3vw, 1.5rem);
     line-height: 1.3;
   }
 

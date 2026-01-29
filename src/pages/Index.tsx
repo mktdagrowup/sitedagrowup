@@ -148,7 +148,7 @@ const Index = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="mx-auto max-w-2xl text-center mb-12"
+            className="mx-auto max-w-2xl text-center mb-8 md:mb-12"
           >
             <h2 className="heading-section">
               Educação <span className="text-brand-blue">bilíngue</span> para <span className="text-brand-green">cada fase</span>
@@ -158,9 +158,12 @@ const Index = () => {
             </p>
           </motion.div>
 
-          <div className="grid gap-6 md:grid-cols-3">
+          {/* Mobile: Horizontal scroll carousel, Desktop: Grid */}
+          <div className="flex gap-4 overflow-x-auto snap-x-mandatory hide-scrollbar pb-4 -mx-4 px-4 md:grid md:grid-cols-3 md:overflow-visible md:mx-0 md:px-0 md:pb-0">
             {ciclos.map((ciclo, index) => (
-              <CardCiclo key={ciclo.title} {...ciclo} index={index} />
+              <div key={ciclo.title} className="snap-center shrink-0 w-[85%] sm:w-[75%] md:w-auto">
+                <CardCiclo {...ciclo} index={index} />
+              </div>
             ))}
           </div>
         </div>
