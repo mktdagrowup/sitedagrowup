@@ -51,20 +51,20 @@ export function Footer() {
               <div className="flex items-start gap-3 text-sm">
                 <MapPin className="mt-0.5 h-4 w-4 flex-shrink-0 text-primary" />
                 <span className="text-muted-foreground">
-                  [Endereço completo]<br />
-                  [Cidade/Região] - [Estado]
+                  R. Japão, 1058 – Jd. Santo Antônio<br />
+                  Santo André – SP
                 </span>
               </div>
               <div className="flex items-center gap-3 text-sm">
                 <Phone className="h-4 w-4 flex-shrink-0 text-primary" />
-                <a href="tel:[Telefone]" className="text-muted-foreground hover:text-foreground">
-                  [Telefone]
+                <a href="tel:+551149961437" className="text-muted-foreground hover:text-foreground">
+                  (11) 4996-1437
                 </a>
               </div>
               <div className="flex items-center gap-3 text-sm">
                 <Mail className="h-4 w-4 flex-shrink-0 text-primary" />
-                <a href="mailto:[Email]" className="text-muted-foreground hover:text-foreground">
-                  [Email]
+                <a href="mailto:contato@growupescola.com.br" className="text-muted-foreground hover:text-foreground">
+                  contato@growupescola.com.br
                 </a>
               </div>
             </div>

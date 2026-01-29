@@ -2,17 +2,17 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MessageCircle, X, Calendar, HelpCircle } from 'lucide-react';
 
-const whatsappNumber = '55[WhatsApp]';
+const whatsappNumber = '5511939466440';
 
 const options = [
   {
     label: 'Agendar visita',
-    message: 'Olá! Gostaria de agendar uma visita à Grow Up para conhecer a escola. Podem me ajudar?',
+    message: 'Olá! Vim pelo site e quero agendar uma visita à Grow Up - Bilingual School. Podem me ajudar?',
     icon: Calendar,
   },
   {
     label: 'Tirar dúvidas',
-    message: 'Olá! Tenho algumas dúvidas sobre a Grow Up e gostaria de mais informações.',
+    message: 'Olá, estou no site e gostaria de saber mais sobre a Grow Up - Bilingual School.',
     icon: HelpCircle,
   },
 ];
