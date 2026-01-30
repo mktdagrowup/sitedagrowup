@@ -1,11 +1,12 @@
-import { Link } from 'react-router-dom';
 import { Calendar, MessageCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { useScheduleModal } from '@/contexts/ScheduleModalContext';
 
 const whatsappNumber = '5511939466440';
 const whatsappMessage = 'Olá! Vim pelo site e gostaria de saber mais sobre a Grow Up - Bilingual School.';
 
 export function BottomActionBar() {
+  const { openModal } = useScheduleModal();
   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
 
   return (
@@ -13,12 +14,13 @@ export function BottomActionBar() {
       <div className="glass border-t border-border/50 px-4 py-3 safe-area-bottom">
         <div className="flex gap-3">
           {/* Primary CTA - Agendar Visita */}
-          <Link to="/contato" className="flex-1">
-            <Button className="btn-cta-primary w-full h-12 text-base active:scale-98">
-              <Calendar className="h-5 w-5" />
-              Agendar Visita
-            </Button>
-          </Link>
+          <Button 
+            className="btn-cta-primary flex-1 h-12 text-base active:scale-98"
+            onClick={() => openModal()}
+          >
+            <Calendar className="h-5 w-5" />
+            Agendar Visita
+          </Button>
 
           {/* Secondary CTA - WhatsApp */}
           <a

@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, ChevronDown, Phone, Mail, MapPin } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
+import { useScheduleModal } from '@/contexts/ScheduleModalContext';
 
 const navigation = [
   {
@@ -32,6 +33,7 @@ export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const location = useLocation();
+  const { openModal } = useScheduleModal();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -143,11 +145,12 @@ export function Header() {
 
             {/* Desktop CTA Button */}
             <div className="hidden lg:block">
-              <Link to="/contato">
-                <Button className="btn-cta-primary">
-                  Agendar Visita
-                </Button>
-              </Link>
+              <Button 
+                className="btn-cta-primary"
+                onClick={() => openModal()}
+              >
+                Agendar Visita
+              </Button>
             </div>
 
             {/* Mobile Menu Button */}
@@ -253,11 +256,15 @@ export function Header() {
               {/* CTA Buttons */}
               <div className="p-4 border-t border-border/50">
                 <div className="grid grid-cols-2 gap-3">
-                  <Link to="/contato" className="col-span-2">
-                    <Button className="btn-cta-primary w-full h-12">
-                      Agendar Visita
-                    </Button>
-                  </Link>
+                  <Button 
+                    className="btn-cta-primary w-full h-12 col-span-2"
+                    onClick={() => {
+                      setIsMobileMenuOpen(false);
+                      openModal();
+                    }}
+                  >
+                    Agendar Visita
+                  </Button>
                   <a
                     href={`https://wa.me/${contactInfo.whatsapp}?text=${encodeURIComponent('Olá! Vim pelo site e gostaria de saber mais sobre a Grow Up - Bilingual School.')}`}
                     target="_blank"
