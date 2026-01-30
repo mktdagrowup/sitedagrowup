@@ -175,7 +175,7 @@ function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
             />
           ) : (
             <span className="text-base md:text-lg font-semibold text-muted-foreground">
-              {testimonial.name.charAt(1)}
+              {testimonial.name.charAt(0)}
             </span>
           )}
         </div>
