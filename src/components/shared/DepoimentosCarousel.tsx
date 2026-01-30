@@ -162,7 +162,7 @@ function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
       </div>
       
       <Quote className="h-6 w-6 md:h-8 md:w-8 text-brand-blue" />
-      <p className="mt-3 md:mt-4 text-sm md:text-base text-foreground leading-relaxed line-clamp-4 md:line-clamp-none">
+      <p className="mt-3 md:mt-4 text-sm md:text-base text-foreground leading-relaxed whitespace-normal break-words">
         "{testimonial.text}"
       </p>
       <div className="mt-4 md:mt-6 flex items-center gap-3">
