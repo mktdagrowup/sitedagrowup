@@ -10,7 +10,7 @@ import refeitorio from '@/assets/escola/refeitorio.jpg';
 import salaInfantil from '@/assets/escola/sala-infantil.jpg';
 import salaFundamental01 from '@/assets/escola/sala-fundamental-01.jpg';
 
-// Imagens da escola - atividades com crianças
+// Imagens da escola - atividades com crianças (Ed. Infantil / Kids)
 import criancasAbraco from '@/assets/escola/criancas-abraco.jpg';
 import playgroundCavalinhos from '@/assets/escola/playground-cavalinhos.jpg';
 import criancasTubos from '@/assets/escola/criancas-tubos-coloridos.jpg';
@@ -22,6 +22,7 @@ interface GalleryImage {
   category?: string;
 }
 
+// Galeria padrão com mix de estrutura e atividades (Ed. Infantil)
 const defaultImages: GalleryImage[] = [
   { src: criancasAbraco, alt: 'Crianças se abraçando felizes', category: 'convivência' },
   { src: salaInfantil, alt: 'Sala de Educação Infantil com mesas grupais', category: 'salas' },

@@ -12,22 +12,18 @@ import { Helmet } from 'react-helmet-async';
 import { Clock, Heart, Sparkles, Baby, Shield, Music } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
-// Imagens do berçário
+// Imagens do berçário (apenas estrutura - aguardando fotos específicas de bebês)
 import bercarioSala from '@/assets/escola/bercario-sala-01.jpg';
+import bercarioSala02 from '@/assets/escola/bercario-sala-02.jpg';
 import bercarioSensorial from '@/assets/escola/bercario-sensorial.jpg';
-import bercarioAtividade from '@/assets/escola/bercario-atividade-arte.jpg';
-import criancasAbraco from '@/assets/escola/criancas-abraco.jpg';
-import criancaBrinquedo from '@/assets/escola/crianca-brinquedo.jpg';
-import artePintura from '@/assets/escola/arte-pintura-maos.jpg';
+import salaAtividades from '@/assets/escola/sala-atividades.jpg';
 
-// Imagens para galeria do berçário
+// Galeria do berçário - usando imagens da estrutura
 const galeriaBercario = [
-  { src: bercarioAtividade, alt: 'Professora com bebês em atividade de arte', category: 'atividades' },
-  { src: criancasAbraco, alt: 'Crianças se abraçando no playground', category: 'socialização' },
-  { src: criancaBrinquedo, alt: 'Criança feliz brincando no playground', category: 'brincadeiras' },
-  { src: artePintura, alt: 'Criança com mãos pintadas em atividade sensorial', category: 'arte' },
   { src: bercarioSensorial, alt: 'Sala do berçário com janelas coloridas', category: 'estrutura' },
   { src: bercarioSala, alt: 'Bercinhos coloridos do berçário', category: 'estrutura' },
+  { src: bercarioSala02, alt: 'Área de descanso do berçário', category: 'estrutura' },
+  { src: salaAtividades, alt: 'Sala de atividades sensoriais', category: 'atividades' },
 ];
 
 const rotinaBercario = [
