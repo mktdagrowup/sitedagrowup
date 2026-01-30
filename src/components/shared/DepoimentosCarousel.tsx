@@ -87,7 +87,7 @@ export function DepoimentosCarousel({
             >
               <h2 className="heading-section">{title}</h2>
               <p className="mt-2 text-muted-foreground">
-                Mais de 500 famílias confiam na Grow Up
+                Mais de 150 famílias confiam na Grow Up
               </p>
             </motion.div>
 
