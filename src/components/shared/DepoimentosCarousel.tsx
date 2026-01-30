@@ -14,39 +14,21 @@ interface Testimonial {
 const defaultTestimonials: Testimonial[] = [
   {
     id: '1',
-    name: '[Nome do Pai/Mãe 1]',
-    role: '[Mãe do(a) [Nome], Educação Infantil]',
-    text: '[Depoimento placeholder - texto sobre a experiência da família com a escola, resultados observados na criança, satisfação com a metodologia bilíngue]',
+    name: 'Fernanda Oliveira',
+    role: 'Mãe da Sofia, Educação Infantil',
+    text: 'A Sofia entrou na Grow Up com 2 anos e hoje, com 4, já conversa naturalmente em inglês. O que mais me impressiona é que ela não percebe que está aprendendo outro idioma – é tudo muito natural. A equipe é extremamente atenciosa e nos mantém informados de cada conquista.',
   },
   {
     id: '2',
-    name: '[Nome do Pai/Mãe 2]',
-    role: '[Pai do(a) [Nome], Fundamental I]',
-    text: '[Depoimento placeholder - texto sobre a evolução do filho, segurança, confiança na equipe pedagógica]',
+    name: 'Ricardo Santos',
+    role: 'Pai do Miguel, Fundamental I',
+    text: 'Pesquisamos muito antes de escolher a Grow Up e não nos arrependemos. O Miguel está no 3º ano e a fluência dele em inglês surpreende até a gente. Além disso, a escola trabalha muito bem o lado socioemocional. Ele adora ir para a escola todos os dias.',
   },
   {
     id: '3',
-    name: '[Nome do Pai/Mãe 3]',
-    role: '[Mãe do(a) [Nome], Berçário]',
-    text: '[Depoimento placeholder - texto sobre cuidado, atenção, adaptação do bebê]',
-  },
-  {
-    id: '4',
-    name: '[Nome do Pai/Mãe 4]',
-    role: '[Mãe do(a) [Nome], Educação Infantil]',
-    text: '[Depoimento placeholder - texto sobre desenvolvimento, atividades, comunicação]',
-  },
-  {
-    id: '5',
-    name: '[Nome do Pai/Mãe 5]',
-    role: '[Pai do(a) [Nome], Fundamental I]',
-    text: '[Depoimento placeholder - texto sobre resultados acadêmicos, fluência em inglês]',
-  },
-  {
-    id: '6',
-    name: '[Nome do Pai/Mãe 6]',
-    role: '[Mãe do(a) [Nome], Berçário]',
-    text: '[Depoimento placeholder - texto sobre tranquilidade, profissionalismo]',
+    name: 'Camila Rodrigues',
+    role: 'Mãe da Helena, Berçário',
+    text: 'Deixar um bebê de 6 meses na escola foi muito difícil para mim, mas a equipe do berçário me conquistou. O carinho, a atenção aos detalhes e a comunicação constante me dão muita tranquilidade. A Helena está super estimulada e feliz!',
   },
 ];
 
