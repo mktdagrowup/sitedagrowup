@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
-import { Instagram, Facebook, Youtube, Mail, Phone, MapPin } from 'lucide-react';
+import { Instagram, Facebook, Mail, Phone, MapPin } from 'lucide-react';
 import { WaveDivider } from '@/components/shared/WaveDivider';
-import logoVertical from '@/assets/logo-vertical.png';
 
 const footerLinks = {
   ciclos: [
@@ -25,7 +24,6 @@ const footerLinks = {
 const socialLinks = [
   { name: 'Instagram', href: 'https://instagram.com/growupescola', icon: Instagram },
   { name: 'Facebook', href: 'https://facebook.com/growupescola', icon: Facebook },
-  { name: 'YouTube', href: 'https://youtube.com/@growupescola', icon: Youtube },
 ];
 
 export function Footer() {
@@ -35,22 +33,14 @@ export function Footer() {
       <footer className="section-blue">
         {/* Main Footer */}
         <div className="container-custom py-12 lg:py-16">
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-            {/* Brand & Contact */}
-            <div className="lg:col-span-1">
-              <Link to="/" className="block group">
-                <img 
-                  src={logoVertical}
-                  alt="Grow Up Bilingual School"
-                  className="h-20 w-auto transition-transform group-hover:scale-105"
-                />
-              </Link>
-              <p className="mt-4 text-sm text-muted-foreground">
-                Escola bilíngue com imersão em inglês do berçário ao Fundamental I. Formando cidadãos globais desde os primeiros anos.
-              </p>
+          <div className="grid gap-8 md:grid-cols-3">
+            {/* Contato */}
+            <div>
+              <h3 className="font-display text-sm font-bold uppercase tracking-wider text-foreground">
+                Contato
+              </h3>
               
-              {/* NAP - Name, Address, Phone */}
-              <div className="mt-6 space-y-3">
+              <div className="mt-4 space-y-3">
                 <div className="flex items-start gap-3 text-sm">
                   <MapPin className="mt-0.5 h-4 w-4 flex-shrink-0 text-primary" />
                   <span className="text-muted-foreground">
@@ -89,7 +79,7 @@ export function Footer() {
               </div>
             </div>
 
-            {/* Ciclos */}
+            {/* Navegação - Ciclos + Institucional */}
             <div>
               <h3 className="font-display text-sm font-bold uppercase tracking-wider text-foreground">
                 Ciclos
@@ -106,11 +96,8 @@ export function Footer() {
                   </li>
                 ))}
               </ul>
-            </div>
 
-            {/* Institucional */}
-            <div>
-              <h3 className="font-display text-sm font-bold uppercase tracking-wider text-foreground">
+              <h3 className="mt-6 font-display text-sm font-bold uppercase tracking-wider text-foreground">
                 Institucional
               </h3>
               <ul className="mt-4 space-y-3">
@@ -127,7 +114,7 @@ export function Footer() {
               </ul>
             </div>
 
-            {/* Horários & Legal */}
+            {/* Horários + Legal */}
             <div>
               <h3 className="font-display text-sm font-bold uppercase tracking-wider text-foreground">
                 Horários
@@ -137,7 +124,7 @@ export function Footer() {
                 <p className="font-semibold text-foreground">6h30 às 19h</p>
               </div>
 
-              <h3 className="mt-8 font-display text-sm font-bold uppercase tracking-wider text-foreground">
+              <h3 className="mt-6 font-display text-sm font-bold uppercase tracking-wider text-foreground">
                 Legal
               </h3>
               <ul className="mt-4 space-y-3">
@@ -163,7 +150,7 @@ export function Footer() {
               © {new Date().getFullYear()} Grow Up Escola Bilíngue. Todos os direitos reservados.
             </p>
             <p className="text-center text-sm text-muted-foreground">
-              CNPJ: [CNPJ] | Autorização SEE/SP
+              CNPJ: 28.078.993/0001-33 | Autorização SEE/SP
             </p>
           </div>
         </div>
