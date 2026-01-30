@@ -61,7 +61,7 @@ export default function Sobre() {
               transition={{ duration: 0.5 }}
             >
               <span className="badge-primary">Nossa Missão</span>
-              <h2 className="heading-section mt-4">Formando cidadãos globais desde a infância</h2>
+              <h2 className="heading-section mt-4">Formando <span className="text-brand-blue">cidadãos globais</span> desde a infância</h2>
               <p className="mt-4 text-muted-foreground">
                 A Grow Up nasceu da convicção de que toda criança merece acesso a uma educação 
                 que a prepare para o mundo. Não um mundo distante, futuro – mas o mundo real, 
@@ -110,7 +110,7 @@ export default function Sobre() {
             transition={{ duration: 0.5 }}
             className="mx-auto max-w-2xl text-center mb-12"
           >
-            <h2 className="heading-section">Nossa trajetória</h2>
+            <h2 className="heading-section">Nossa <span className="text-brand-green">trajetória</span></h2>
             <p className="mt-4 text-muted-foreground">
               [Tempo de escola] anos de história dedicados à educação bilíngue em [Cidade]
             </p>
@@ -159,7 +159,7 @@ export default function Sobre() {
             transition={{ duration: 0.5 }}
             className="mx-auto max-w-2xl text-center mb-12"
           >
-            <h2 className="heading-section">Nossa equipe</h2>
+            <h2 className="heading-section">Nossa <span className="text-brand-yellow">equipe</span></h2>
             <p className="mt-4 text-muted-foreground">
               Profissionais apaixonados por educação e comprometidos com o desenvolvimento do seu filho
             </p>

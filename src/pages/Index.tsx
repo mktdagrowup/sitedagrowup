@@ -187,8 +187,8 @@ const Index = () => {
 
       {/* Hero Section */}
       <Hero variant="home" badge="Escola Bilíngue em Santo André" headline={<>
-            Onde o <span className="text-brand-blue">futuro</span> do seu filho começa em{' '}
-            <span className="gradient-brand">dois idiomas</span>
+          Onde o <span className="text-brand-blue">futuro</span> do seu filho começa em{' '}
+            <span className="text-brand-yellow">dois idiomas</span>
           </>} subheadline="Do berçário ao 5º ano, seu filho aprende inglês de forma natural, em um ambiente seguro, acolhedor e preparado para desenvolver todo o seu potencial." ctaText="Agendar Visita" ctaHref="/contato" secondaryCtaText="Conhecer Metodologia" secondaryCtaHref="/metodologia" images={getRandomHeroImages()} imageAlt="Imagem da escola Grow Up" />
 
       {/* Trust Bar */}
