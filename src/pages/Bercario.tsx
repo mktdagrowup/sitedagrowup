@@ -12,18 +12,26 @@ import { Helmet } from 'react-helmet-async';
 import { Clock, Heart, Sparkles, Baby, Shield, Music } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
-// Imagens do berçário (apenas estrutura - aguardando fotos específicas de bebês)
+// Imagens do berçário - estrutura
 import bercarioSala from '@/assets/escola/bercario-sala-01.jpg';
-import bercarioSala02 from '@/assets/escola/bercario-sala-02.jpg';
 import bercarioSensorial from '@/assets/escola/bercario-sensorial.jpg';
-import salaAtividades from '@/assets/escola/sala-atividades.jpg';
 
-// Galeria do berçário - usando imagens da estrutura
+// Imagens do berçário - atividades com bebês
+import bercarioPiscinaBolinhas from '@/assets/escola/bercario-piscina-bolinhas.jpg';
+import bercarioPinturaAzul from '@/assets/escola/bercario-pintura-azul.jpg';
+import bercarioEspelho from '@/assets/escola/bercario-espelho.jpg';
+import bercarioAtividadeColetiva from '@/assets/escola/bercario-atividade-coletiva.jpg';
+import bercarioProfessora from '@/assets/escola/bercario-professora.jpg';
+import bercarioAranha from '@/assets/escola/bercario-aranha.jpg';
+
+// Galeria do berçário - bebês em atividades reais
 const galeriaBercario = [
-  { src: bercarioSensorial, alt: 'Sala do berçário com janelas coloridas', category: 'estrutura' },
-  { src: bercarioSala, alt: 'Bercinhos coloridos do berçário', category: 'estrutura' },
-  { src: bercarioSala02, alt: 'Área de descanso do berçário', category: 'estrutura' },
-  { src: salaAtividades, alt: 'Sala de atividades sensoriais', category: 'atividades' },
+  { src: bercarioPiscinaBolinhas, alt: 'Bebê brincando na piscina de bolinhas coloridas', category: 'brincadeiras' },
+  { src: bercarioAtividadeColetiva, alt: 'Bebês em atividade de pintura coletiva', category: 'atividades' },
+  { src: bercarioPinturaAzul, alt: 'Bebê em atividade sensorial com tinta', category: 'sensorial' },
+  { src: bercarioEspelho, alt: 'Bebê explorando espelho com colegas', category: 'exploração' },
+  { src: bercarioAranha, alt: 'Bebê em atividade de coordenação motora', category: 'motor' },
+  { src: bercarioProfessora, alt: 'Professora auxiliando bebê em atividade de pintura', category: 'cuidado' },
 ];
 
 const rotinaBercario = [
