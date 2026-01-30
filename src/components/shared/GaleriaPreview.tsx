@@ -2,16 +2,19 @@ import { ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import { WaveDivider } from './WaveDivider';
 
-// Imagens da escola
+// Imagens da escola - estrutura
 import fachadaPlayground from '@/assets/escola/fachada-playground.jpg';
-import bercarioSala01 from '@/assets/escola/bercario-sala-01.jpg';
-import bercarioSala02 from '@/assets/escola/bercario-sala-02.jpg';
 import bercarioSensorial from '@/assets/escola/bercario-sensorial.jpg';
 import salaAtividades from '@/assets/escola/sala-atividades.jpg';
 import refeitorio from '@/assets/escola/refeitorio.jpg';
 import salaInfantil from '@/assets/escola/sala-infantil.jpg';
 import salaFundamental01 from '@/assets/escola/sala-fundamental-01.jpg';
-import salaFundamental02 from '@/assets/escola/sala-fundamental-02.jpg';
+
+// Imagens da escola - atividades com crianças
+import criancasAbraco from '@/assets/escola/criancas-abraco.jpg';
+import playgroundCavalinhos from '@/assets/escola/playground-cavalinhos.jpg';
+import criancasTubos from '@/assets/escola/criancas-tubos-coloridos.jpg';
+import criancaAreia from '@/assets/escola/crianca-areia.jpg';
 
 interface GalleryImage {
   src?: string;
@@ -20,12 +23,12 @@ interface GalleryImage {
 }
 
 const defaultImages: GalleryImage[] = [
-  { src: fachadaPlayground, alt: 'Fachada da escola com playground colorido', category: 'playground' },
+  { src: criancasAbraco, alt: 'Crianças se abraçando felizes', category: 'convivência' },
   { src: salaInfantil, alt: 'Sala de Educação Infantil com mesas grupais', category: 'salas' },
-  { src: bercarioSensorial, alt: 'Sala do berçário com janelas coloridas', category: 'berçário' },
+  { src: playgroundCavalinhos, alt: 'Crianças brincando no playground', category: 'playground' },
+  { src: criancasTubos, alt: 'Crianças com uniforme em frente aos tubos coloridos', category: 'área externa' },
+  { src: criancaAreia, alt: 'Criança brincando na areia', category: 'playground' },
   { src: refeitorio, alt: 'Refeitório com cadeiras coloridas', category: 'refeitório' },
-  { src: salaFundamental01, alt: 'Sala do Fundamental com lousa e TV', category: 'salas' },
-  { src: salaAtividades, alt: 'Sala de atividades com tapetes lúdicos', category: 'atividades' },
 ];
 
 interface GaleriaPreviewProps {
