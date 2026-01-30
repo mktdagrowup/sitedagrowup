@@ -26,7 +26,8 @@ import infantilAmigas from '@/assets/escola/infantil-amigas.jpg';
 
 // Imagens do Fundamental
 import fundamentalMatematica from '@/assets/escola/fundamental-matematica.jpg';
-import salaFundamental from '@/assets/escola/sala-fundamental-01.jpg';
+import fundamentalArtePintura from '@/assets/escola/fundamental-arte-pintura.jpg';
+import fundamentalLeituraMeninos from '@/assets/escola/fundamental-leitura-meninos.jpg';
 
 // Imagens da Estrutura
 import fachadaPlayground from '@/assets/escola/fachada-playground.jpg';
@@ -50,7 +51,8 @@ const allHeroImages = [
   { src: infantilAmigas, alt: 'Amigas brincando juntas' },
   // Fundamental
   { src: fundamentalMatematica, alt: 'Alunos do fundamental em atividade de matemática' },
-  { src: salaFundamental, alt: 'Sala de aula do Fundamental' },
+  { src: fundamentalArtePintura, alt: 'Alunos em atividade de arte' },
+  { src: fundamentalLeituraMeninos, alt: 'Alunos lendo no recreio' },
   // Estrutura
   { src: fachadaPlayground, alt: 'Fachada da Grow Up com playground colorido' },
   { src: refeitorio, alt: 'Refeitório da escola' },
@@ -93,7 +95,7 @@ const ciclos = [
     description: 'Currículo completo BNCC + educação bilíngue de excelência. Fluência real em inglês e base sólida para o futuro acadêmico.',
     href: '/fundamental',
     variant: 'fundamental' as const,
-    imageSrc: salaFundamental,
+    imageSrc: fundamentalArtePintura,
   },
 ];
 

@@ -61,7 +61,7 @@ export function WaveDivider({
       <svg
         viewBox="0 0 1440 128"
         preserveAspectRatio="none"
-        className="block w-full h-12 md:h-16 lg:h-20"
+        className="block w-full h-6 md:h-8 lg:h-10"
         style={{
           transform: flip ? 'rotate(180deg)' : 'none',
         }}
