@@ -125,7 +125,7 @@ export default function Fundamental() {
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
             >
-              <h2 className="heading-section"><span className="text-brand-yellow">Excelência</span> acadêmica em <span className="text-brand-blue">dois idiomas</span></h2>
+              <h2 className="heading-section"><span className="text-brand-red">Excelência</span> acadêmica em <span className="text-brand-blue">dois idiomas</span></h2>
               <p className="mt-4 text-muted-foreground leading-relaxed">
                 O Fundamental I é a fase de consolidar conhecimentos e desenvolver autonomia. 
                 Na Grow Up, seu filho domina todo o currículo brasileiro enquanto alcança 

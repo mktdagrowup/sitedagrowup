@@ -139,7 +139,7 @@ export default function Metodologia() {
             transition={{ duration: 0.5 }}
             className="mx-auto max-w-2xl text-center mb-12"
           >
-            <h2 className="heading-section">Como funciona na prática?</h2>
+            <h2 className="heading-section">Como funciona na <span className="text-brand-red">prática</span>?</h2>
             <p className="mt-4 text-muted-foreground">
               A imersão bilíngue não acontece por mágica. É resultado de ambiente, equipe e currículo 
               cuidadosamente integrados.

@@ -210,7 +210,7 @@ const Index = () => {
           duration: 0.5
         }} className="mx-auto max-w-2xl text-center mb-8 md:mb-12">
             <h2 className="heading-section">
-              Educação <span className="text-brand-blue">bilíngue</span> para <span className="text-brand-green">cada fase</span>
+              Educação <span className="text-brand-blue">bilíngue</span> para <span className="text-brand-red">cada fase</span>
             </h2>
             <p className="mt-4 text-muted-foreground">
               Do berçário ao Fundamental I, acompanhamos toda a jornada do seu filho com a mesma excelência e atenção individualizada.
@@ -228,10 +228,10 @@ const Index = () => {
 
       {/* Diferenciais */}
       <WaveDivider color="white" />
-      <GridDiferenciais title={<>Por que famílias <span className="text-brand-green">escolhem</span> a <span className="text-brand-blue">Grow Up</span></>} subtitle="Mais que uma escola bilíngue: um lugar onde seu filho cresce feliz, seguro e preparado para o mundo." items={diferenciais} />
+      <GridDiferenciais title={<>Por que famílias <span className="text-brand-red">escolhem</span> a <span className="text-brand-blue">Grow Up</span></>} subtitle="Mais que uma escola bilíngue: um lugar onde seu filho cresce feliz, seguro e preparado para o mundo." items={diferenciais} />
 
       {/* Metodologia Split Section */}
-      <SectionSplit badge="Nossa Metodologia" title={<>Bilíngue <span className="text-brand-yellow">imersivo</span>: seu filho <span className="text-brand-green">vive</span> o inglês</>} description="Na Grow Up, seu filho não estuda inglês como matéria. Ele vive experiências reais no idioma: brinca, aprende ciências, faz arte e interage com colegas em inglês. É assim que a fluência acontece naturalmente, sem decoreba e sem pressão. O resultado? Crianças que pensam e se expressam em dois idiomas com a mesma facilidade." ctaText="Conhecer nossa metodologia" ctaHref="/metodologia" imageSrc={metodologiaApresentacao} imageAlt="Aluna apresentando trabalho sobre René Descartes no World Maths Day" bgColor="green" showWaves />
+      <SectionSplit badge="Nossa Metodologia" title={<>Bilíngue <span className="text-brand-yellow">imersivo</span>: seu filho <span className="text-brand-red">vive</span> o inglês</>} description="Na Grow Up, seu filho não estuda inglês como matéria. Ele vive experiências reais no idioma: brinca, aprende ciências, faz arte e interage com colegas em inglês. É assim que a fluência acontece naturalmente, sem decoreba e sem pressão. O resultado? Crianças que pensam e se expressam em dois idiomas com a mesma facilidade." ctaText="Conhecer nossa metodologia" ctaHref="/metodologia" imageSrc={metodologiaApresentacao} imageAlt="Aluna apresentando trabalho sobre René Descartes no World Maths Day" bgColor="green" showWaves />
 
       {/* Depoimentos */}
       <WaveDivider color="blue" />
