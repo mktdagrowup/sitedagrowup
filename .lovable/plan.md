@@ -1,153 +1,151 @@
 
-# Plano: Ajustes de Layout e Atualizacao do Rodape
+# Plano: Adicionar Imagens da Escola ao Site
 
-## Problemas Identificados
+## Analise das Imagens Recebidas
 
-1. **Espaco excessivo entre Header e Hero**: O layout tem `pt-14 lg:pt-20` no main, mas o Hero inicia sem conteudo imediato
-2. **Logo no Footer fora de padrao**: O logo vertical adicionado nao ficou harmonioso
-3. **Espacos em branco no Footer**: Grid de 4 colunas deixando espacos vazios
-4. **Links de redes sociais incorretos**: YouTube errado, falta dominio correto
-5. **CNPJ placeholder**: Precisa ser atualizado para 28.078.993/0001-33
-
----
-
-## Alteracoes Planejadas
-
-### 1. Layout.tsx - Remover Espaco Extra
-
-Reduzir o padding-top do main para que o Hero comece mais proximo do header:
-
-| Arquivo | Alteracao |
-|---------|-----------|
-| `src/components/layout/Layout.tsx` | Remover `pt-14 lg:pt-20` do main (Hero ja tem seu proprio espacamento) |
+| Arquivo | Conteudo | Uso Recomendado |
+|---------|----------|-----------------|
+| `IMG_20240127_082507122.jpg` | Bercario - bercinhos coloridos, equipamentos sensoriais | Pagina Bercario, Hero carrossel |
+| `IMG_20240127_082517020.jpg` | Bercario - angulo diferente dos bercinhos | Galeria Bercario |
+| `IMG_20240127_082530777.jpg` | Bercario - janelas coloridas, mobiliario sensorial | Pagina Bercario (secao principal) |
+| `IMG_20240127_082959572.jpg` | Sala atividades - tapetes, almofadas coloridas | Hero carrossel, Galeria |
+| `IMG_20240127_085223426.jpg` | Refeitorio - cadeiras coloridas, arte nas paredes | Pagina Estrutura, Galeria |
+| `IMG_20240127_085602586.jpg` | Sala Ed. Infantil - mesas grupais, cores vibrantes | Pagina Ed. Infantil, CardCiclo |
+| `IMG_20240127_085923904.jpg` | Sala Fundamental - carteiras, lousa, TV | Pagina Fundamental, CardCiclo |
+| `IMG_20240127_085951717.jpg` | Sala Fundamental - espelho, carteiras coloridas | Galeria Fundamental |
+| `IMG_20240127_090050038_HDR.jpg` | Fachada externa - playground, escorregadores | Hero carrossel, Estrutura |
 
 ---
 
-### 2. Footer.tsx - Reestruturacao Completa
+## Estrutura de Arquivos
 
-**Remocoes:**
-- Remover o logo vertical (fora de padrao)
-- Remover o YouTube das redes sociais
-
-**Atualizacoes:**
-- Redes sociais: `instagram.com/growupescola` e `fb.com/growupescola`
-- CNPJ: `28.078.993/0001-33`
-
-**Nova Estrutura (3 colunas no desktop):**
+Salvar em `src/assets/escola/` para organizacao por contexto:
 
 ```text
-┌────────────────────────────────────────────────────────────┐
-│                       FOOTER                               │
-├──────────────────┬──────────────────┬─────────────────────┤
-│ CONTATO          │ NAVEGACAO        │ HORARIOS            │
-│                  │                  │                     │
-│ Endereco         │ Ciclos:          │ Segunda a Sexta     │
-│ Telefone         │ - Bercario       │ 6h30 as 19h         │
-│ Email            │ - Ed. Infantil   │                     │
-│                  │ - Fundamental    │ Legal:              │
-│ [IG] [FB]        │                  │ - Privacidade       │
-│                  │ Institucional:   │ - Termos            │
-│                  │ - Metodologia    │                     │
-│                  │ - Estrutura...   │                     │
-└──────────────────┴──────────────────┴─────────────────────┘
-│ © 2025 Grow Up Escola Bilingue     CNPJ: 28.078...        │
-└────────────────────────────────────────────────────────────┘
+src/assets/escola/
+├── bercario-sala-01.jpg
+├── bercario-sala-02.jpg  
+├── bercario-sensorial.jpg
+├── sala-atividades.jpg
+├── refeitorio.jpg
+├── sala-infantil.jpg
+├── sala-fundamental-01.jpg
+├── sala-fundamental-02.jpg
+└── fachada-playground.jpg
 ```
 
 ---
 
-## Detalhes Tecnicos
+## Locais de Aplicacao
 
-### Layout.tsx (linha 17)
+### 1. Hero da Home (Index.tsx)
 
-**Antes:**
+**3 melhores imagens para o carrossel empilhado:**
+- `fachada-playground.jpg` - Fachada colorida com playground (impacto visual)
+- `bercario-sensorial.jpg` - Janelas coloridas do bercario (cores vibrantes)
+- `sala-atividades.jpg` - Sala com tapetes ludicos (ambiente acolhedor)
+
 ```tsx
-<main className="flex-1 pt-14 lg:pt-20 pb-24 md:pb-0">
+images={[
+  { src: fachadaPlayground, alt: 'Fachada da Grow Up com playground colorido' },
+  { src: bercarioSensorial, alt: 'Sala do bercario com janelas ludicas' },
+  { src: salaAtividades, alt: 'Sala de atividades com ambiente acolhedor' },
+]}
 ```
 
-**Depois:**
-```tsx
-<main className="flex-1 pb-24 md:pb-0">
-```
+### 2. Cards de Ciclos (Index.tsx)
 
-*Nota: O espacamento do header fixo sera tratado pelo Hero (que ja tem padding interno)*
+Cada CardCiclo recebera uma imagem representativa:
+- **Bercario**: `bercario-sala-01.jpg`
+- **Ed. Infantil**: `sala-infantil.jpg`
+- **Fundamental**: `sala-fundamental-01.jpg`
+
+### 3. Pagina Bercario (Bercario.tsx)
+
+- **Hero ciclo**: `bercario-sensorial.jpg` (janelas coloridas)
+- **Secao "O melhor comeco"**: `bercario-sala-01.jpg`
+- **Galeria**: `bercario-sala-02.jpg`, `bercario-sensorial.jpg`
+
+### 4. Pagina Estrutura (Estrutura.tsx)
+
+- **Visao geral**: `fachada-playground.jpg`
+- **Cards ambientes**: Distribuir entre salas, refeitorio, playground
+- **Galeria filtrada**: Todas as imagens disponiveis
+
+### 5. Componente GaleriaPreview
+
+Atualizar `defaultImages` com as novas fotos para exibicao em todas as paginas.
 
 ---
 
-### Footer.tsx - Alteracoes
+## Alteracoes por Arquivo
 
-**1. Remover import e uso do logo:**
-```tsx
-// Remover: import logoVertical from '@/assets/logo-vertical.png';
-// Remover: <Link to="/">...<img src={logoVertical} />...</Link>
+### Novos arquivos (copiar imagens)
+
+```
+user-uploads://IMG_20240127_082507122.jpg -> src/assets/escola/bercario-sala-01.jpg
+user-uploads://IMG_20240127_082517020.jpg -> src/assets/escola/bercario-sala-02.jpg
+user-uploads://IMG_20240127_082530777.jpg -> src/assets/escola/bercario-sensorial.jpg
+user-uploads://IMG_20240127_082959572.jpg -> src/assets/escola/sala-atividades.jpg
+user-uploads://IMG_20240127_085223426.jpg -> src/assets/escola/refeitorio.jpg
+user-uploads://IMG_20240127_085602586.jpg -> src/assets/escola/sala-infantil.jpg
+user-uploads://IMG_20240127_085923904.jpg -> src/assets/escola/sala-fundamental-01.jpg
+user-uploads://IMG_20240127_085951717.jpg -> src/assets/escola/sala-fundamental-02.jpg
+user-uploads://IMG_20240127_090050038_HDR.jpg -> src/assets/escola/fachada-playground.jpg
 ```
 
-**2. Atualizar socialLinks:**
-```tsx
-const socialLinks = [
-  { name: 'Instagram', href: 'https://instagram.com/growupescola', icon: Instagram },
-  { name: 'Facebook', href: 'https://facebook.com/growupescola', icon: Facebook },
-  // Remover YouTube
-];
-```
+### Index.tsx
 
-**3. Simplificar grid para 3 colunas:**
-```tsx
-<div className="grid gap-8 md:grid-cols-3">
-```
+1. Importar as 3 imagens do Hero
+2. Importar as 3 imagens dos CardCiclo
+3. Atualizar o array `images` do Hero
+4. Adicionar `imageSrc` a cada item de `ciclos`
 
-**4. Primeira coluna - Contato direto (sem logo):**
-```tsx
-<div>
-  <h3>Contato</h3>
-  <div>Endereco...</div>
-  <div>Telefone...</div>
-  <div>Email...</div>
-  <div>Redes sociais...</div>
-</div>
-```
+### Bercario.tsx
 
-**5. Segunda coluna - Ciclos + Institucional juntos:**
-```tsx
-<div>
-  <h3>Ciclos</h3>
-  <ul>...</ul>
-  <h3 className="mt-6">Institucional</h3>
-  <ul>...</ul>
-</div>
-```
+1. Importar 2 imagens do bercario
+2. Adicionar `imageSrc` ao Hero (variante ciclo)
+3. Substituir placeholder da secao "O melhor comeco"
 
-**6. Terceira coluna - Horarios + Legal:**
-```tsx
-<div>
-  <h3>Horarios</h3>
-  <p>...</p>
-  <h3 className="mt-6">Legal</h3>
-  <ul>...</ul>
-</div>
-```
+### Estrutura.tsx
 
-**7. Atualizar CNPJ no bottom bar:**
-```tsx
-<p>CNPJ: 28.078.993/0001-33 | Autorizacao SEE/SP</p>
-```
+1. Importar `fachada-playground.jpg`
+2. Adicionar a imagem na secao "Visao Geral"
+
+### GaleriaPreview.tsx
+
+1. Importar todas as imagens
+2. Atualizar `defaultImages` com as fotos reais
 
 ---
 
-## Arquivos a Modificar
+## Ordem de Implementacao
 
-| Arquivo | Alteracoes |
-|---------|-----------|
-| `src/components/layout/Layout.tsx` | Remover padding-top do main |
-| `src/components/layout/Footer.tsx` | Remover logo, atualizar redes sociais, CNPJ, simplificar grid |
+1. Copiar todas as 9 imagens para `src/assets/escola/`
+2. Atualizar `Index.tsx` (Hero + CardCiclos)
+3. Atualizar `Bercario.tsx` (Hero + secao)
+4. Atualizar `Estrutura.tsx` (visao geral)
+5. Atualizar `GaleriaPreview.tsx` (galeria global)
 
 ---
 
-## Resultado Esperado
+## Observacao sobre Imagem Duplicada
 
-- Hero comeca imediatamente apos o header (sem gap extra)
-- Footer mais limpo com 3 colunas equilibradas
-- Sem logo no footer (mais clean)
-- Redes sociais corretas (Instagram + Facebook)
-- CNPJ oficial visivel
-- Endereco, telefone e email mantidos no footer
+`IMG_20240127_082530777.jpg` e `IMG_20240127_082530777_1.jpg` sao a mesma foto.
+Usarei apenas uma versao para evitar duplicacao.
+
+---
+
+## Resultado Visual Esperado
+
+### Hero Home
+Carrossel com 3 fotos empilhadas rotacionando:
+- Fachada colorida com playground (primeiro plano)
+- Sala do bercario com janelas ludicas
+- Sala de atividades acolhedora
+
+### Cards de Ciclos
+Cada card tera uma foto real da area correspondente, substituindo os placeholders "[Imagem Bercario]".
+
+### Galerias
+Grid de fotos reais da escola em todas as paginas que usam GaleriaPreview.
