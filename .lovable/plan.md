@@ -1,146 +1,139 @@
 
+# Plano: Corrigir Meta Tags Open Graph para Compartilhamento em Redes Sociais
 
-# Plano: Padronizar Cores da Marca nos Títulos
+## Problema Identificado
+Ao compartilhar o link do site no WhatsApp (e outras redes sociais), aparecem textos genéricos como:
+- **Título**: "[Grow Up Escola Bilíngue | [Cidade]]"
+- **Descrição**: "[OG description placeholder]"
 
-## Contexto
-O usuário quer que **todos os títulos** usem exclusivamente as 4 cores do logo Grow Up: vermelho, verde, azul e amarelo. Além disso, o degradê (`gradient-brand`) em "dois idiomas" deve ser removido e substituído por uma cor sólida da marca.
-
----
-
-## Alterações por Arquivo
-
-### 1. Homepage (`src/pages/Index.tsx`)
-
-| Seção | Antes | Depois |
-|-------|-------|--------|
-| Hero | `<span className="gradient-brand">dois idiomas</span>` | `<span className="text-brand-yellow">dois idiomas</span>` |
-
-O degradê será removido e substituído por amarelo, mantendo harmonia com o azul de "futuro".
+Isso acontece porque o arquivo `index.html` contém placeholders nas meta tags Open Graph, Twitter Card e JSON-LD Schema em vez das informações reais da escola.
 
 ---
 
-### 2. Berçário (`src/pages/Bercario.tsx`)
+## Dados Reais a Utilizar
 
-| Seção | Antes | Depois |
-|-------|-------|--------|
-| Hero | Título ok, mas verificar consistência | Manter as cores existentes (verde, amarelo) |
-| Proposta | `<span className="text-brand-red">começo</span>` e `<span className="text-brand-blue">bilíngue</span>` | Já correto |
-| Rotina | `<span className="text-brand-green">Berçário</span>` | Já correto |
+Com base nas informações já existentes no projeto (página de Contato):
 
-Nenhuma alteração necessária nesta página.
-
----
-
-### 3. Educação Infantil (`src/pages/EducacaoInfantil.tsx`)
-
-| Seção | Antes | Depois |
-|-------|-------|--------|
-| Proposta | `<span className="text-brand-red">base</span>` e `<span className="text-brand-green">futuro</span>` | Já correto |
-| Rotina | `<span className="text-brand-yellow">Educação Infantil</span>` | Já correto |
-
-Nenhuma alteração necessária nesta página.
+| Campo | Valor |
+|-------|-------|
+| **Nome** | Grow Up Escola Bilíngue |
+| **Cidade** | Santo André, SP |
+| **Endereço** | R. Japão, 1058 – Jd. Santo Antônio |
+| **Telefone** | (11) 4996-1437 |
+| **WhatsApp** | (11) 93946-6440 |
+| **E-mail** | contato@growupescola.com.br |
+| **CEP** | 09270-300 (Jd. Santo Antônio, Santo André) |
 
 ---
 
-### 4. Fundamental (`src/pages/Fundamental.tsx`)
+## Alterações no arquivo `index.html`
 
-| Seção | Antes | Depois |
-|-------|-------|--------|
-| Hero | Cores ok (azul, verde) | Manter |
-| Proposta | `<span className="text-brand-red">Excelência</span>` e `<span className="text-brand-blue">dois idiomas</span>` | Já correto |
-| Grade Curricular | `<span className="text-brand-blue">bilíngue</span>` | Já correto |
+### 1. Título da Página (linha 9)
 
-Nenhuma alteração necessária nesta página.
+**Antes:**
+```html
+<title>[Grow Up Escola Bilíngue | [Cidade] - Berçário, Educação Infantil e Fundamental]</title>
+```
+
+**Depois:**
+```html
+<title>Grow Up Escola Bilíngue em Santo André | Berçário, Educação Infantil e Fundamental</title>
+```
+
+### 2. Meta Description (linha 10)
+
+**Antes:**
+```html
+<meta name="description" content="[Meta description placeholder...]" />
+```
+
+**Depois:**
+```html
+<meta name="description" content="Escola bilíngue em Santo André com imersão em inglês do berçário ao 5º ano. Turmas reduzidas, período integral e metodologia que gera fluência real. Agende sua visita!" />
+```
+
+### 3. Open Graph Tags (linhas 13-17)
+
+**Antes:**
+```html
+<meta property="og:title" content="[Grow Up Escola Bilíngue | [Cidade]]" />
+<meta property="og:description" content="[OG description placeholder]" />
+<meta property="og:image" content="[URL da imagem OG - 1200x630]" />
+```
+
+**Depois:**
+```html
+<meta property="og:title" content="Grow Up Escola Bilíngue em Santo André | Educação Bilíngue do Berçário ao Fundamental" />
+<meta property="og:description" content="Seu filho fluente em inglês de forma natural. Escola bilíngue com imersão, turmas reduzidas e período integral. Agende uma visita gratuita!" />
+<meta property="og:image" content="/og-image.jpg" />
+<meta property="og:url" content="https://www.growupescola.com.br/" />
+```
+
+### 4. Twitter Card (linhas 20-22)
+
+**Antes:**
+```html
+<meta name="twitter:title" content="[Grow Up Escola Bilíngue]" />
+<meta name="twitter:description" content="[Twitter description placeholder]" />
+```
+
+**Depois:**
+```html
+<meta name="twitter:title" content="Grow Up Escola Bilíngue em Santo André" />
+<meta name="twitter:description" content="Educação bilíngue com imersão em inglês do berçário ao 5º ano. Turmas reduzidas e fluência real. Agende sua visita!" />
+<meta name="twitter:image" content="/og-image.jpg" />
+```
+
+### 5. JSON-LD Schema (linhas 30-45)
+
+**Antes:**
+```json
+{
+  "name": "[Grow Up Escola Bilíngue]",
+  "description": "[Descrição placeholder]",
+  "telephone": "[Telefone]",
+  "streetAddress": "[Endereço]",
+  "addressLocality": "[Cidade]",
+  "addressRegion": "[Estado]",
+  "postalCode": "[CEP]"
+}
+```
+
+**Depois:**
+```json
+{
+  "name": "Grow Up Escola Bilíngue",
+  "description": "Escola bilíngue em Santo André com imersão em inglês do berçário ao 5º ano. Turmas reduzidas, período integral e metodologia que gera fluência real.",
+  "telephone": "+55 11 4996-1437",
+  "streetAddress": "R. Japão, 1058 - Jd. Santo Antônio",
+  "addressLocality": "Santo André",
+  "addressRegion": "SP",
+  "postalCode": "09270-300"
+}
+```
 
 ---
 
-### 5. Metodologia (`src/pages/Metodologia.tsx`)
+## Imagem OG (Open Graph)
 
-| Seção | Antes | Depois |
-|-------|-------|--------|
-| Bilinguismo | `O que é educação bilíngue imersiva?` (sem cor) | `O que é <span className="text-brand-blue">educação bilíngue</span> imersiva?` |
-| Como funciona | `<span className="text-brand-red">prática</span>` | Já correto |
-| Comparativo | `Escola bilíngue vs. Curso de inglês` (sem cor) | `Escola <span className="text-brand-green">bilíngue</span> vs. Curso de <span className="text-brand-yellow">inglês</span>` |
-| Resultados | `Resultados comprovados` (sem cor) | `Resultados <span className="text-brand-red">comprovados</span>` |
+Para a imagem que aparece no compartilhamento, usarei a imagem da fachada com playground (`fachada-playground.jpg`), que é visualmente atraente e representa bem a escola. A imagem será copiada para a pasta `public/` para ser acessível via URL direta.
+
+**Arquivo**: `src/assets/escola/fachada-playground.jpg` → `public/og-image.jpg`
 
 ---
 
-### 6. Sobre (`src/pages/Sobre.tsx`)
+## Resumo das Alterações
 
-| Seção | Antes | Depois |
-|-------|-------|--------|
-| Missão | `Formando cidadãos globais desde a infância` (sem cor) | `Formando <span className="text-brand-blue">cidadãos globais</span> desde a infância` |
-| Timeline | `Nossa trajetória` (sem cor) | `Nossa <span className="text-brand-green">trajetória</span>` |
-| Equipe | `Nossa equipe` (sem cor) | `Nossa <span className="text-brand-yellow">equipe</span>` |
-
----
-
-### 7. Estrutura (`src/pages/Estrutura.tsx`)
-
-| Seção | Antes | Depois |
-|-------|-------|--------|
-| Visão Geral | `Espaços que inspiram` (sem cor) | `<span className="text-brand-blue">Espaços</span> que inspiram` |
-| Ambientes | `Nossos ambientes` (sem cor) | `Nossos <span className="text-brand-green">ambientes</span>` |
-| Galeria | `Galeria de fotos` (sem cor) | `<span className="text-brand-yellow">Galeria</span> de fotos` |
-| Como Chegar | `Como chegar` (sem cor) | `Como <span className="text-brand-red">chegar</span>` |
-
----
-
-### 8. Contato (`src/pages/Contato.tsx`)
-
-| Seção | Antes | Depois |
-|-------|-------|--------|
-| Hero | `<span className="text-brand-green">visita</span>` e `<span className="text-brand-blue">gratuita</span>` | Já correto |
-| Região | `<span className="text-brand-blue">região</span>` e `<span className="text-brand-green">Santo André</span>` | Já correto |
-
-Nenhuma alteração necessária nesta página.
-
----
-
-### 9. Componentes Compartilhados
-
-**GridDiferenciais** (recebe título via props - já colorido nas chamadas)
-- Sem alteração necessária no componente
-
-**GaleriaPreview** (recebe título via props)
-- Sem alteração necessária no componente
-
-**FAQAccordion** (título simples)
-- Título é passado como string, sem necessidade de cores
-
-**CTASection** (título simples)
-- Headline é passado como string, não recebe cores
-
----
-
-## Resumo de Arquivos a Modificar
-
-| Arquivo | Alterações |
-|---------|------------|
-| `src/pages/Index.tsx` | 1 (remover gradient-brand) |
-| `src/pages/Metodologia.tsx` | 3 (adicionar cores em 3 títulos) |
-| `src/pages/Sobre.tsx` | 3 (adicionar cores em 3 títulos) |
-| `src/pages/Estrutura.tsx` | 4 (adicionar cores em 4 títulos) |
-
-**Total: 11 alterações em 4 arquivos**
-
----
-
-## Distribuição Final das Cores
-
-| Cor | Uso Principal |
-|-----|---------------|
-| **Azul** | bilíngue, futuro, dois idiomas, Grow Up, espaços, cidadãos globais |
-| **Verde** | começo, fluência, trajetória, Santo André, ambientes, bilíngue (comparativo) |
-| **Amarelo** | famílias, integral, imersivo, equipe, galeria, inglês (comparativo) |
-| **Vermelho** | escolhem, vive, excelência, prática, comprovados, chegar |
+| Arquivo | Tipo de Alteração |
+|---------|-------------------|
+| `index.html` | Substituir todos os placeholders por informações reais |
+| `public/og-image.jpg` | Copiar imagem da fachada para usar no compartilhamento |
 
 ---
 
 ## Resultado Esperado
 
-- Nenhum título importante terá texto preto puro - todos usarão cores da marca
-- O degradê será removido, mantendo apenas cores sólidas
-- Visual mais consistente e fiel à identidade do logo Grow Up
-- As 4 cores aparecerão equilibradas em todo o site
-
+Ao compartilhar o link no WhatsApp, Facebook, LinkedIn ou Twitter, aparecerá:
+- **Título**: "Grow Up Escola Bilíngue em Santo André | Educação Bilíngue do Berçário ao Fundamental"
+- **Descrição**: "Seu filho fluente em inglês de forma natural. Escola bilíngue com imersão, turmas reduzidas e período integral. Agende uma visita gratuita!"
+- **Imagem**: Foto da fachada colorida da escola com o playground
