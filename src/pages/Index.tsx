@@ -13,6 +13,16 @@ import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
 import { Globe, Users, Shield, BookOpen, Heart, Sparkles } from 'lucide-react';
 
+// Imagens do Hero
+import fachadaPlayground from '@/assets/escola/fachada-playground.jpg';
+import bercarioSensorial from '@/assets/escola/bercario-sensorial.jpg';
+import salaAtividades from '@/assets/escola/sala-atividades.jpg';
+
+// Imagens dos Cards de Ciclos
+import bercarioSala from '@/assets/escola/bercario-sala-01.jpg';
+import salaInfantil from '@/assets/escola/sala-infantil.jpg';
+import salaFundamental from '@/assets/escola/sala-fundamental-01.jpg';
+
 const ciclos = [
   {
     title: 'Berçário',
@@ -20,6 +30,7 @@ const ciclos = [
     description: 'Cuidado integral com estimulação bilíngue desde os primeiros meses. Ambiente seguro, acolhedor e preparado para o desenvolvimento do seu bebê.',
     href: '/bercario',
     variant: 'bercario' as const,
+    imageSrc: bercarioSala,
   },
   {
     title: 'Educação Infantil',
@@ -27,6 +38,7 @@ const ciclos = [
     description: 'Imersão bilíngue natural através do brincar. Desenvolvimento socioemocional, motor e cognitivo com inglês presente em cada momento.',
     href: '/educacao-infantil',
     variant: 'infantil' as const,
+    imageSrc: salaInfantil,
   },
   {
     title: 'Fundamental I',
@@ -34,6 +46,7 @@ const ciclos = [
     description: 'Currículo completo BNCC + educação bilíngue de excelência. Fluência real em inglês e base sólida para o futuro acadêmico.',
     href: '/fundamental',
     variant: 'fundamental' as const,
+    imageSrc: salaFundamental,
   },
 ];
 
@@ -134,11 +147,11 @@ const Index = () => {
         secondaryCtaText="Conhecer Metodologia"
         secondaryCtaHref="/metodologia"
         images={[
-          { src: '', alt: 'Crianças aprendendo em ambiente bilíngue' },
-          { src: '', alt: 'Atividades lúdicas na Grow Up' },
-          { src: '', alt: 'Professora com alunos em aula bilíngue' },
+          { src: fachadaPlayground, alt: 'Fachada da Grow Up com playground colorido' },
+          { src: bercarioSensorial, alt: 'Sala do berçário com janelas lúdicas' },
+          { src: salaAtividades, alt: 'Sala de atividades com ambiente acolhedor' },
         ]}
-        imageAlt="Crianças aprendendo em ambiente bilíngue na Grow Up"
+        imageAlt="Fachada da Grow Up com playground colorido"
       />
 
       {/* Trust Bar */}

@@ -8,13 +8,21 @@ import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
 import { Shield, Camera, Leaf, Utensils, Wifi, Heart } from 'lucide-react';
 
+// Imagens da escola
+import fachadaPlayground from '@/assets/escola/fachada-playground.jpg';
+import bercarioSala from '@/assets/escola/bercario-sala-01.jpg';
+import salaInfantil from '@/assets/escola/sala-infantil.jpg';
+import salaFundamental from '@/assets/escola/sala-fundamental-01.jpg';
+import refeitorio from '@/assets/escola/refeitorio.jpg';
+import salaAtividades from '@/assets/escola/sala-atividades.jpg';
+
 const ambientes = [
-  { name: 'Salas de Aula', count: '8 fotos', description: 'Espaços amplos e iluminados, mobiliário adequado para cada idade.' },
-  { name: 'Playground', count: '6 fotos', description: 'Área externa com brinquedos seguros e piso emborrachado.' },
-  { name: 'Biblioteca Bilíngue', count: '4 fotos', description: 'Acervo em português e inglês para todas as idades.' },
-  { name: 'Refeitório', count: '4 fotos', description: 'Cozinha própria com cardápio elaborado por nutricionista.' },
-  { name: 'Área Verde', count: '5 fotos', description: 'Contato com a natureza para atividades ao ar livre.' },
-  { name: 'Salas Especiais', count: '6 fotos', description: 'Ateliê de arte, sala de música e laboratório maker.' },
+  { name: 'Salas de Aula', count: '8 fotos', description: 'Espaços amplos e iluminados, mobiliário adequado para cada idade.', imageSrc: salaInfantil },
+  { name: 'Playground', count: '6 fotos', description: 'Área externa com brinquedos seguros e piso emborrachado.', imageSrc: fachadaPlayground },
+  { name: 'Biblioteca Bilíngue', count: '4 fotos', description: 'Acervo em português e inglês para todas as idades.', imageSrc: salaAtividades },
+  { name: 'Refeitório', count: '4 fotos', description: 'Cozinha própria com cardápio elaborado por nutricionista.', imageSrc: refeitorio },
+  { name: 'Berçário', count: '5 fotos', description: 'Ambiente acolhedor para os primeiros anos de vida.', imageSrc: bercarioSala },
+  { name: 'Fundamental', count: '6 fotos', description: 'Salas equipadas para o ensino bilíngue do 1º ao 5º ano.', imageSrc: salaFundamental },
 ];
 
 const seguranca = [
@@ -91,9 +99,11 @@ export default function Estrutura() {
               transition={{ duration: 0.5, delay: 0.2 }}
               className="aspect-video overflow-hidden rounded-2xl bg-muted"
             >
-              <div className="flex h-full w-full items-center justify-center text-muted-foreground">
-                [Imagem aérea ou fachada da escola]
-              </div>
+              <img 
+                src={fachadaPlayground} 
+                alt="Fachada da Grow Up com playground colorido"
+                className="h-full w-full object-cover"
+              />
             </motion.div>
           </div>
         </div>
@@ -125,10 +135,19 @@ export default function Estrutura() {
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 className="group overflow-hidden rounded-xl border bg-card"
               >
-                <div className="aspect-video bg-muted">
-                  <div className="flex h-full w-full items-center justify-center text-muted-foreground">
-                    [Imagem {ambiente.name}]
-                  </div>
+                <div className="aspect-video bg-muted overflow-hidden">
+                  {ambiente.imageSrc ? (
+                    <img 
+                      src={ambiente.imageSrc} 
+                      alt={ambiente.name}
+                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      loading="lazy"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center text-muted-foreground">
+                      [Imagem {ambiente.name}]
+                    </div>
+                  )}
                 </div>
                 <div className="p-5">
                   <h3 className="font-display text-lg font-semibold">{ambiente.name}</h3>

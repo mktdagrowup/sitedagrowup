@@ -12,6 +12,10 @@ import { Helmet } from 'react-helmet-async';
 import { Clock, Heart, Sparkles, Baby, Shield, Music } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
+// Imagens do berçário
+import bercarioSala from '@/assets/escola/bercario-sala-01.jpg';
+import bercarioSensorial from '@/assets/escola/bercario-sensorial.jpg';
+
 const rotinaBercario = [
   { time: '07h00', activity: 'Acolhimento e café da manhã' },
   { time: '08h30', activity: 'Circle Time bilíngue: músicas e histórias' },
@@ -140,9 +144,11 @@ export default function Bercario() {
               transition={{ duration: 0.5, delay: 0.2 }}
               className="aspect-[4/3] overflow-hidden rounded-3xl bg-muted shadow-lg"
             >
-              <div className="flex h-full w-full items-center justify-center text-muted-foreground">
-                [Imagem: bebês em atividade no berçário]
-              </div>
+              <img 
+                src={bercarioSala} 
+                alt="Sala do berçário com bercinhos coloridos e equipamentos sensoriais"
+                className="h-full w-full object-cover"
+              />
             </motion.div>
           </div>
         </div>

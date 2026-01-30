@@ -2,6 +2,17 @@ import { ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import { WaveDivider } from './WaveDivider';
 
+// Imagens da escola
+import fachadaPlayground from '@/assets/escola/fachada-playground.jpg';
+import bercarioSala01 from '@/assets/escola/bercario-sala-01.jpg';
+import bercarioSala02 from '@/assets/escola/bercario-sala-02.jpg';
+import bercarioSensorial from '@/assets/escola/bercario-sensorial.jpg';
+import salaAtividades from '@/assets/escola/sala-atividades.jpg';
+import refeitorio from '@/assets/escola/refeitorio.jpg';
+import salaInfantil from '@/assets/escola/sala-infantil.jpg';
+import salaFundamental01 from '@/assets/escola/sala-fundamental-01.jpg';
+import salaFundamental02 from '@/assets/escola/sala-fundamental-02.jpg';
+
 interface GalleryImage {
   src?: string;
   alt: string;
@@ -9,12 +20,12 @@ interface GalleryImage {
 }
 
 const defaultImages: GalleryImage[] = [
-  { alt: '[Foto Sala de Aula 1]', category: 'salas' },
-  { alt: '[Foto Playground 1]', category: 'playground' },
-  { alt: '[Foto Biblioteca]', category: 'biblioteca' },
-  { alt: '[Foto Sala de Aula 2]', category: 'salas' },
-  { alt: '[Foto Área Externa]', category: 'externa' },
-  { alt: '[Foto Refeitório]', category: 'refeitorio' },
+  { src: fachadaPlayground, alt: 'Fachada da escola com playground colorido', category: 'playground' },
+  { src: salaInfantil, alt: 'Sala de Educação Infantil com mesas grupais', category: 'salas' },
+  { src: bercarioSensorial, alt: 'Sala do berçário com janelas coloridas', category: 'berçário' },
+  { src: refeitorio, alt: 'Refeitório com cadeiras coloridas', category: 'refeitório' },
+  { src: salaFundamental01, alt: 'Sala do Fundamental com lousa e TV', category: 'salas' },
+  { src: salaAtividades, alt: 'Sala de atividades com tapetes lúdicos', category: 'atividades' },
 ];
 
 interface GaleriaPreviewProps {
