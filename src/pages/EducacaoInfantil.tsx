@@ -130,7 +130,7 @@ export default function EducacaoInfantil() {
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
             >
-              <h2 className="heading-section">A <span className="text-brand-blue">base</span> que define o <span className="text-brand-green">futuro</span></h2>
+              <h2 className="heading-section">A <span className="text-brand-red">base</span> que define o <span className="text-brand-green">futuro</span></h2>
               <p className="mt-4 text-muted-foreground leading-relaxed">
                 A Educação Infantil é a fase mais importante para o desenvolvimento. É quando 
                 se formam as bases da linguagem, da socialização, da curiosidade e do amor 

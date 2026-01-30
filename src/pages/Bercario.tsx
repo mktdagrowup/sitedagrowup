@@ -133,7 +133,7 @@ export default function Bercario() {
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
             >
-              <h2 className="heading-section">O melhor <span className="text-brand-green">começo</span> para a vida <span className="text-brand-blue">bilíngue</span></h2>
+              <h2 className="heading-section">O melhor <span className="text-brand-red">começo</span> para a vida <span className="text-brand-blue">bilíngue</span></h2>
               <p className="mt-4 text-muted-foreground leading-relaxed">
                 Nos primeiros anos de vida, o cérebro do bebê está em plena formação e tem uma 
                 capacidade extraordinária de absorver idiomas. Na Grow Up, aproveitamos essa 
