@@ -9,18 +9,18 @@ interface HeroCarouselProps {
   autoPlayInterval?: number;
 }
 
-// Position configs for stacked cards effect
+// Position configs for stacked cards effect - subtle version
 const getPositionConfig = (position: number, isMobile: boolean) => {
   const configs = isMobile
     ? [
-        { rotate: -2, x: 0, y: 0, scale: 1, zIndex: 30, opacity: 1 },
-        { rotate: 3, x: 12, y: -8, scale: 0.93, zIndex: 20, opacity: 0.85 },
-        { rotate: -4, x: -10, y: 12, scale: 0.86, zIndex: 10, opacity: 0.7 },
+        { rotate: -1, x: 0, y: 0, scale: 1, zIndex: 30, opacity: 1 },
+        { rotate: 2, x: 8, y: -5, scale: 0.95, zIndex: 20, opacity: 0.85 },
+        { rotate: -3, x: -6, y: 8, scale: 0.90, zIndex: 10, opacity: 0.7 },
       ]
     : [
-        { rotate: -3, x: 0, y: 0, scale: 1, zIndex: 30, opacity: 1 },
-        { rotate: 5, x: 25, y: -15, scale: 0.92, zIndex: 20, opacity: 0.9 },
-        { rotate: -6, x: -20, y: 20, scale: 0.84, zIndex: 10, opacity: 0.8 },
+        { rotate: -2, x: 0, y: 0, scale: 1, zIndex: 30, opacity: 1 },
+        { rotate: 3, x: 15, y: -10, scale: 0.94, zIndex: 20, opacity: 0.9 },
+        { rotate: -4, x: -12, y: 15, scale: 0.88, zIndex: 10, opacity: 0.8 },
       ];
   return configs[position] || configs[0];
 };
@@ -59,7 +59,7 @@ export function HeroCarousel({ images, autoPlayInterval = 3500 }: HeroCarouselPr
   };
 
   return (
-    <div className="relative w-full h-full">
+    <div className="relative w-full h-full overflow-hidden p-4">
       {/* Images Stack */}
       <div className="relative w-full h-full">
         {displayImages.map((image, index) => {

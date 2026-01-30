@@ -213,9 +213,9 @@ export function Hero({
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="mt-8 lg:mt-0 pb-12"
+              className="mt-8 lg:mt-0 overflow-hidden"
             >
-              <div className="aspect-[4/3]">
+              <div className="aspect-[4/3] p-4">
                 {images && images.length > 0 ? (
                   <HeroCarousel images={images} />
                 ) : imageSrc ? (

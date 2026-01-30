@@ -82,7 +82,7 @@
     
     --card-shadow: 0 4px 24px -8px hsla(217, 91%, 53%, 0.1);
     --card-shadow-hover: 0 12px 32px -8px hsla(217, 91%, 53%, 0.2);
-    --section-padding: clamp(3rem, 8vw, 6rem);
+    --section-padding: clamp(2rem, 5vw, 4rem);
 
     /* === TYPOGRAPHY === */
     --font-display: 'Fredoka', 'Nunito', system-ui, sans-serif;
@@ -186,8 +186,8 @@
 @layer components {
   /* === SECTION SPACING === */
   .section-padding {
-    padding-top: clamp(2rem, 6vw, var(--section-padding));
-    padding-bottom: clamp(2rem, 6vw, var(--section-padding));
+    padding-top: clamp(1.25rem, 4vw, var(--section-padding));
+    padding-bottom: clamp(1.25rem, 4vw, var(--section-padding));
   }
 
   /* === SAFE AREA (iPhone) === */
