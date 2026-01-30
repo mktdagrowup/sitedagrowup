@@ -246,7 +246,7 @@ const Index = () => {
       {/* Metodologia Split Section */}
       <SectionSplit
         badge="Nossa Metodologia"
-        title={<>Bilinguismo <span className="text-brand-yellow">imersivo</span>: seu filho <span className="text-brand-green">vive</span> o inglês</>}
+        title={<>Bilíngue <span className="text-brand-yellow">imersivo</span>: seu filho <span className="text-brand-green">vive</span> o inglês</>}
         description="Na Grow Up, seu filho não estuda inglês como matéria. Ele vive experiências reais no idioma: brinca, aprende ciências, faz arte e interage com colegas em inglês. É assim que a fluência acontece naturalmente, sem decoreba e sem pressão. O resultado? Crianças que pensam e se expressam em dois idiomas com a mesma facilidade."
         ctaText="Conhecer nossa metodologia"
         ctaHref="/metodologia"
