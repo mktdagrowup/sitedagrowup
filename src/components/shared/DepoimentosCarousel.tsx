@@ -112,7 +112,7 @@ export function DepoimentosCarousel({
           </div>
 
           {/* Desktop version - animated slider */}
-          <div className="relative hidden md:block">
+          <div className="relative hidden md:block overflow-hidden">
             <motion.div
               className="flex gap-6"
               animate={{ x: `-${currentIndex * (100 / itemsPerView + 2)}%` }}
@@ -125,7 +125,7 @@ export function DepoimentosCarousel({
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="min-w-[calc(50%-1rem)] lg:min-w-[calc(33.333%-1rem)] flex-shrink-0"
+                  className="w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] flex-shrink-0"
                 >
                   <TestimonialCard testimonial={testimonial} />
                 </motion.div>
@@ -153,7 +153,7 @@ export function DepoimentosCarousel({
 
 function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
   return (
-    <div className="h-full rounded-3xl border bg-card p-5 md:p-6 shadow-card">
+    <div className="h-full rounded-3xl border bg-card p-5 md:p-6 shadow-card overflow-hidden max-w-full">
       {/* Stars - vibrant yellow */}
       <div className="flex gap-1 mb-3 md:mb-4">
         {[...Array(5)].map((_, i) => (
@@ -162,7 +162,7 @@ function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
       </div>
       
       <Quote className="h-6 w-6 md:h-8 md:w-8 text-brand-blue" />
-      <p className="mt-3 md:mt-4 text-sm md:text-base text-foreground leading-relaxed whitespace-normal break-words">
+      <p className="mt-3 md:mt-4 text-sm md:text-base text-foreground leading-relaxed whitespace-normal break-words overflow-hidden">
         "{testimonial.text}"
       </p>
       <div className="mt-4 md:mt-6 flex items-center gap-3">
