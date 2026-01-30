@@ -5,6 +5,7 @@ import { CardCiclo } from '@/components/shared/CardCiclo';
 import { GridDiferenciais } from '@/components/shared/GridDiferenciais';
 import { SectionSplit } from '@/components/shared/SectionSplit';
 import { DepoimentosCarousel } from '@/components/shared/DepoimentosCarousel';
+import { FounderSection } from '@/components/shared/FounderSection';
 import { GaleriaPreview } from '@/components/shared/GaleriaPreview';
 import { FAQAccordion } from '@/components/shared/FAQAccordion';
 import { CTASection } from '@/components/shared/CTASection';
@@ -261,6 +262,9 @@ const Index = () => {
       <DepoimentosCarousel 
         title={<>O que dizem as <span className="text-brand-yellow">famílias</span> Grow Up</>}
       />
+
+      {/* Nossa Visão - Fundadora */}
+      <FounderSection />
 
       {/* Galeria Preview */}
       <WaveDivider color="white" />
