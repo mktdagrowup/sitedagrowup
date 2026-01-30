@@ -13,15 +13,62 @@ import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
 import { Globe, Users, Shield, BookOpen, Heart, Sparkles } from 'lucide-react';
 
-// Imagens do Hero
+// Imagens do Berçário
+import bercarioMotor from '@/assets/escola/bercario-motor.jpg';
+import bercarioPiscina from '@/assets/escola/bercario-piscina-bolinhas.jpg';
+import bercarioPintura from '@/assets/escola/bercario-pintura-grupo.jpg';
+
+// Imagens da Educação Infantil
+import infantilLego from '@/assets/escola/infantil-lego.jpg';
+import infantilArte from '@/assets/escola/infantil-arte.jpg';
+import infantilAreia from '@/assets/escola/infantil-areia.jpg';
+import infantilAmigas from '@/assets/escola/infantil-amigas.jpg';
+
+// Imagens do Fundamental
+import fundamentalMatematica from '@/assets/escola/fundamental-matematica.jpg';
+import salaFundamental from '@/assets/escola/sala-fundamental-01.jpg';
+
+// Imagens da Estrutura
 import fachadaPlayground from '@/assets/escola/fachada-playground.jpg';
-import bercarioSensorial from '@/assets/escola/bercario-sensorial.jpg';
-import salaAtividades from '@/assets/escola/sala-atividades.jpg';
+import refeitorio from '@/assets/escola/refeitorio.jpg';
+import playgroundCavalinhos from '@/assets/escola/playground-cavalinhos.jpg';
 
 // Imagens dos Cards de Ciclos
 import bercarioSala from '@/assets/escola/bercario-sala-01.jpg';
 import salaInfantil from '@/assets/escola/sala-infantil.jpg';
-import salaFundamental from '@/assets/escola/sala-fundamental-01.jpg';
+
+// Pool de todas as imagens para o Hero Carousel (randomizado)
+const allHeroImages = [
+  // Berçário
+  { src: bercarioMotor, alt: 'Bebê em atividade de coordenação motora no berçário' },
+  { src: bercarioPiscina, alt: 'Bebês brincando na piscina de bolinhas' },
+  { src: bercarioPintura, alt: 'Atividade de pintura com bebês' },
+  // Educação Infantil
+  { src: infantilLego, alt: 'Crianças montando LEGO em atividade criativa' },
+  { src: infantilArte, alt: 'Alunos em atividade de arte na sala' },
+  { src: infantilAreia, alt: 'Criança brincando na areia' },
+  { src: infantilAmigas, alt: 'Amigas brincando juntas' },
+  // Fundamental
+  { src: fundamentalMatematica, alt: 'Alunos do fundamental em atividade de matemática' },
+  { src: salaFundamental, alt: 'Sala de aula do Fundamental' },
+  // Estrutura
+  { src: fachadaPlayground, alt: 'Fachada da Grow Up com playground colorido' },
+  { src: refeitorio, alt: 'Refeitório da escola' },
+  { src: playgroundCavalinhos, alt: 'Playground com cavalinhos' },
+];
+
+// Função para embaralhar array (Fisher-Yates)
+const shuffleArray = <T,>(array: T[]): T[] => {
+  const shuffled = [...array];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+};
+
+// Pega 3 imagens aleatórias para o carrossel
+const getRandomHeroImages = () => shuffleArray(allHeroImages).slice(0, 3);
 
 const ciclos = [
   {
@@ -30,7 +77,7 @@ const ciclos = [
     description: 'Cuidado integral com estimulação bilíngue desde os primeiros meses. Ambiente seguro, acolhedor e preparado para o desenvolvimento do seu bebê.',
     href: '/bercario',
     variant: 'bercario' as const,
-    imageSrc: bercarioSala,
+    imageSrc: bercarioPiscina,
   },
   {
     title: 'Educação Infantil',
@@ -38,7 +85,7 @@ const ciclos = [
     description: 'Imersão bilíngue natural através do brincar. Desenvolvimento socioemocional, motor e cognitivo com inglês presente em cada momento.',
     href: '/educacao-infantil',
     variant: 'infantil' as const,
-    imageSrc: salaInfantil,
+    imageSrc: infantilLego,
   },
   {
     title: 'Fundamental I',
@@ -146,12 +193,8 @@ const Index = () => {
         ctaHref="/contato"
         secondaryCtaText="Conhecer Metodologia"
         secondaryCtaHref="/metodologia"
-        images={[
-          { src: fachadaPlayground, alt: 'Fachada da Grow Up com playground colorido' },
-          { src: bercarioSensorial, alt: 'Sala do berçário com janelas lúdicas' },
-          { src: salaAtividades, alt: 'Sala de atividades com ambiente acolhedor' },
-        ]}
-        imageAlt="Fachada da Grow Up com playground colorido"
+        images={getRandomHeroImages()}
+        imageAlt="Imagem da escola Grow Up"
       />
 
       {/* Trust Bar */}
