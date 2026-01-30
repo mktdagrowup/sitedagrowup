@@ -15,6 +15,20 @@ import { Link } from 'react-router-dom';
 // Imagens do berçário
 import bercarioSala from '@/assets/escola/bercario-sala-01.jpg';
 import bercarioSensorial from '@/assets/escola/bercario-sensorial.jpg';
+import bercarioAtividade from '@/assets/escola/bercario-atividade-arte.jpg';
+import criancasAbraco from '@/assets/escola/criancas-abraco.jpg';
+import criancaBrinquedo from '@/assets/escola/crianca-brinquedo.jpg';
+import artePintura from '@/assets/escola/arte-pintura-maos.jpg';
+
+// Imagens para galeria do berçário
+const galeriaBercario = [
+  { src: bercarioAtividade, alt: 'Professora com bebês em atividade de arte', category: 'atividades' },
+  { src: criancasAbraco, alt: 'Crianças se abraçando no playground', category: 'socialização' },
+  { src: criancaBrinquedo, alt: 'Criança feliz brincando no playground', category: 'brincadeiras' },
+  { src: artePintura, alt: 'Criança com mãos pintadas em atividade sensorial', category: 'arte' },
+  { src: bercarioSensorial, alt: 'Sala do berçário com janelas coloridas', category: 'estrutura' },
+  { src: bercarioSala, alt: 'Bercinhos coloridos do berçário', category: 'estrutura' },
+];
 
 const rotinaBercario = [
   { time: '07h00', activity: 'Acolhimento e café da manhã' },
@@ -209,7 +223,7 @@ export default function Bercario() {
 
       {/* Galeria */}
       <WaveDivider color="white" />
-      <GaleriaPreview title="Nosso espaço de Berçário" />
+      <GaleriaPreview title="Nosso espaço de Berçário" images={galeriaBercario} />
 
       {/* Depoimentos Segmentados */}
       <WaveDivider color="blue" />
