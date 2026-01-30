@@ -1,95 +1,106 @@
 
-# Plano: Correção do Layout Hero, Espaçamento e Imagem do Fundamental
+# Plano: Criar Seção "Nossa Visão" na Homepage
 
-## Problemas Identificados
-
-1. **Carrossel do Hero sobreposição incorreta** - As imagens empilhadas estão se sobrepondo de forma desordenada nas páginas de ciclos
-2. **Espaçamento excessivo entre seções** - O site tem aparência amadora com muito espaço vertical entre os blocos
-3. **Card do Fundamental I mostra sala vazia** - Precisa mostrar alunos em atividade
+## Objetivo
+Adicionar uma nova seção na homepage que apresente a visão, missão e valores da escola, junto com um bloco de destaque da mantenedora Cristiane Alves com sua foto e depoimento.
 
 ---
 
-## Solução
+## Estrutura da Seção
 
-### 1. Correção do Carrossel Hero (Ciclos)
+A seção será dividida em duas partes:
 
-**Problema:** O container do carrossel não tem altura definida corretamente e as imagens absolutas não respeitam os limites.
+### Parte 1: Visão, Missão e Valores
+Cards com ícones apresentando:
+- **Missão**: Oferecer educação bilíngue acolhedora que permite às crianças viverem a infância enquanto desenvolvem o desejo real de aprender
+- **Visão**: Ser referência em educação bilíngue humanizada na região do ABC, formando cidadãos globais desde a infância
+- **Valores**: Acolhimento, Excelência, Parceria com as famílias, Respeito à individualidade
 
-**Correções em `HeroCarousel.tsx`:**
-- Adicionar `overflow-hidden` no container principal para evitar que imagens vazem
-- Reduzir a rotação e deslocamento das imagens empilhadas para um efeito mais sutil
-- Garantir que o container pai tenha dimensões bem definidas
-
-**Correções em `Hero.tsx` (variant ciclo):**
-- Adicionar padding extra ao redor do carrossel para acomodar as imagens rotacionadas
-- Envolver o carrossel em um container com overflow controlado
-
-### 2. Redução do Espaçamento Entre Seções
-
-**Problema:** Cada seção tem `section-padding` (até 6rem) + WaveDividers (h-12 a h-20) criando espaço excessivo.
-
-**Correções em `index.css`:**
-- Reduzir `section-padding` de `clamp(2rem, 6vw, 6rem)` para `clamp(1.5rem, 4vw, 4rem)`
-- Reduzir altura dos WaveDividers
-
-**Correções em `WaveDivider.tsx`:**
-- Diminuir altura de `h-12 md:h-16 lg:h-20` para `h-8 md:h-10 lg:h-12`
-
-### 3. Imagem do Card Fundamental I
-
-**Correção em `Index.tsx`:**
-- Trocar `salaFundamental` por `fundamentalArtePintura` ou `fundamentalLeituraMeninos` (alunos em atividade)
-- Atualizar também o pool de imagens do Hero para usar fotos com estudantes
+### Parte 2: Bloco da Mantenedora
+Layout split com:
+- Foto da Cristiane Alves (à esquerda)
+- Depoimento pessoal formatado como citação (à direita)
+- Nome, cargo e assinatura pessoal
 
 ---
 
-## Detalhes Tecnico
+## Posição na Homepage
 
-### Arquivo: `src/components/shared/HeroCarousel.tsx`
+A seção será inserida entre a seção de **Depoimentos** e a **Galeria Preview**, criando um fluxo natural:
+1. Depoimentos das famílias
+2. Nova seção "Nossa Visão" com a fundadora
+3. Galeria da estrutura
 
-```text
-Mudancas:
-- Linha 12-26: Reduzir valores de rotacao, x, y para efeito mais sutil
-  - Desktop: rotate de 5/-6 para 3/-4, x de 25/-20 para 15/-12, y de -15/20 para -10/15
-  - Mobile: rotate de 3/-4 para 2/-3, x de 12/-10 para 8/-6, y de -8/12 para -5/8
-- Linha 62: Adicionar padding interno e overflow-hidden
+---
+
+## Detalhes Tecnicos
+
+### Arquivo: Foto da mantenedora
 ```
-
-### Arquivo: `src/components/shared/Hero.tsx`
-
-```text
-Mudancas:
-- Linha 217-235 (variant ciclo): Adicionar container com overflow-hidden e padding para acomodar rotacao
-```
-
-### Arquivo: `src/components/shared/WaveDivider.tsx`
-
-```text
-Mudancas:
-- Linha 67: Reduzir altura de "h-12 md:h-16 lg:h-20" para "h-6 md:h-8 lg:h-10"
-```
-
-### Arquivo: `src/index.css`
-
-```text
-Mudancas:
-- Linha 85: Reduzir --section-padding de 6rem para 4rem
-- Linha 188-191: Reduzir section-padding de clamp(2rem, 6vw) para clamp(1.25rem, 4vw, 3rem)
+Copiar: user-uploads://Cristiane-Grow-Up_1.webp
+Para: src/assets/escola/cristiane-mantenedora.webp
 ```
 
 ### Arquivo: `src/pages/Index.tsx`
 
-```text
-Mudancas:
-- Linha 29: Importar fundamentalArtePintura em vez de salaFundamental
-- Linha 96: Usar fundamentalArtePintura como imageSrc do card Fundamental I
-- Linha 52-53: Atualizar pool do Hero com imagens de alunos do Fundamental
+**Importar a foto:**
+```typescript
+import cristianeMantenedora from '@/assets/escola/cristiane-mantenedora.webp';
 ```
+
+**Adicionar nova seção após DepoimentosCarousel (aproximadamente linha 265):**
+
+Estrutura da seção:
+1. WaveDivider de transição
+2. Container com background suave (section-green ou section-sky)
+3. Grid com 2 partes:
+   - Esquerda: Foto da Cristiane em formato retrato
+   - Direita: Texto do depoimento estilizado como citação
+
+**Copy da seção:**
+
+Título: "Uma escola idealizada por uma mãe educadora"
+
+Subtítulo/Badge: "Nossa Visão"
+
+Conteúdo do depoimento:
+```
+"Sou a Cris, mãe do Gabriel e do Guilherme! Especialista em educação bilíngue, 
+atuo na área da educação há mais de 20 anos.
+
+Ao me tornar mãe, decidi tornar meu sonho real: proporcionar uma educação acolhedora 
+aos meus filhos, que permitisse que fossem crianças, mas que desenvolvessem o desejo 
+real de aprender. E assim nasceu a Grow Up!
+
+A Grow Up é uma escola acolhedora, com uma proposta pedagógica diferenciada que 
+permite que nossas crianças vivam a infância da melhor forma possível. Uma escola 
+que entende a importância de olhar para cada criança como seres em desenvolvimento, 
+ofertando oportunidades de aprendizados significativas e engajadoras.
+
+Deixo meu convite para nos conhecer e se encantar com nosso espaço, nossa equipe 
+e nossa proposta. Será um prazer recebê-los!"
+```
+
+Assinatura:
+- Nome: Cristiane Alves
+- Cargo: Mantenedora e Fundadora
+
+---
+
+## Design Visual
+
+- Foto da Cristiane em formato retrato com bordas arredondadas e sombra suave
+- Citação com aspas estilizadas (usando pseudo-elementos ou ícone de quote)
+- Cores da marca (verde/azul) nos destaques
+- Background suave diferenciado (section-sky para contraste)
+- Animações de entrada com framer-motion (fade-in e slide)
 
 ---
 
 ## Resultado Esperado
 
-1. **Carrossel:** Imagens empilhadas com efeito elegante sem vazamento ou sobreposicao excessiva
-2. **Espacamento:** Site mais compacto e profissional, sem "buracos" visuais entre secoes
-3. **Card Fundamental:** Mostra foto de alunos em atividade, transmitindo vida e dinamismo
+Uma seção humanizada que:
+1. Apresenta a visão e propósito da escola de forma pessoal
+2. Conecta emocionalmente com os pais através da história da fundadora
+3. Transmite credibilidade (20 anos de experiência, mãe de alunos)
+4. Convida para uma visita presencial
