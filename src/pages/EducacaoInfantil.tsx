@@ -99,6 +99,19 @@ export default function EducacaoInfantil() {
         />
         <meta name="keywords" content="educação infantil bilíngue Santo André, pré-escola bilíngue, maternal bilíngue, jardim bilíngue, escola infantil" />
         <link rel="canonical" href="https://www.growupescola.com.br/educacao-infantil" />
+        
+        {/* Open Graph */}
+        <meta property="og:title" content="Educação Infantil Bilíngue em Santo André | Grow Up" />
+        <meta property="og:description" content="Pré-escola bilíngue com imersão em inglês para crianças de 2 a 5 anos. Turmas reduzidas e aprendizado pelo brincar." />
+        <meta property="og:url" content="https://www.growupescola.com.br/educacao-infantil" />
+        <meta property="og:type" content="website" />
+        <meta property="og:image" content="https://growupescola.lovable.app/og-image.jpg" />
+        
+        {/* Twitter Card */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Educação Infantil Bilíngue em Santo André | Grow Up" />
+        <meta name="twitter:description" content="Pré-escola bilíngue com imersão em inglês para crianças de 2 a 5 anos. Turmas reduzidas e desenvolvimento integral." />
+        <meta name="twitter:image" content="https://growupescola.lovable.app/og-image.jpg" />
       </Helmet>
 
       <Breadcrumbs items={[{ label: 'Educação Infantil' }]} />

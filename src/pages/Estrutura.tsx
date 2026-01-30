@@ -48,13 +48,26 @@ export default function Estrutura() {
   return (
     <Layout>
       <Helmet>
-        <title>Estrutura da Escola | Grow Up Escola Bilíngue em [Cidade]</title>
+        <title>Estrutura da Escola | Grow Up Escola Bilíngue em Santo André</title>
         <meta 
           name="description" 
-          content="Conheça a estrutura da Grow Up: salas amplas, playground seguro, biblioteca bilíngue e ambientes projetados para o desenvolvimento integral. Agende sua visita!" 
+          content="Conheça a estrutura da Grow Up em Santo André: salas amplas, playground seguro, biblioteca bilíngue e ambientes projetados para o desenvolvimento integral." 
         />
-        <meta name="keywords" content="estrutura escola bilíngue, instalações escola infantil, ambiente escolar seguro, escola com playground" />
+        <meta name="keywords" content="estrutura escola bilíngue Santo André, instalações escola infantil, ambiente escolar seguro, escola com playground" />
         <link rel="canonical" href="https://www.growupescola.com.br/estrutura" />
+        
+        {/* Open Graph */}
+        <meta property="og:title" content="Estrutura da Escola | Grow Up Escola Bilíngue" />
+        <meta property="og:description" content="Salas amplas, playground seguro, biblioteca bilíngue e ambientes projetados para o desenvolvimento integral em Santo André." />
+        <meta property="og:url" content="https://www.growupescola.com.br/estrutura" />
+        <meta property="og:type" content="website" />
+        <meta property="og:image" content="https://growupescola.lovable.app/og-image.jpg" />
+        
+        {/* Twitter Card */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Estrutura da Escola | Grow Up Escola Bilíngue" />
+        <meta name="twitter:description" content="Conheça nossa estrutura: salas amplas, playground seguro e biblioteca bilíngue em Santo André." />
+        <meta name="twitter:image" content="https://growupescola.lovable.app/og-image.jpg" />
       </Helmet>
 
       <Breadcrumbs items={[{ label: 'Estrutura' }]} />
