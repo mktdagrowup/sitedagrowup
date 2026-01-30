@@ -4,6 +4,7 @@ import { Menu, X, ChevronDown, Phone, Mail, MapPin } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { useScheduleModal } from '@/contexts/ScheduleModalContext';
+import logoHorizontal from '@/assets/logo-horizontal.png';
 
 const navigation = [
   {
@@ -73,13 +74,12 @@ export function Header() {
           {/* Mobile: 56px height, Desktop: 80px */}
           <div className="flex h-14 lg:h-20 items-center justify-between">
             {/* Logo */}
-            <Link to="/" className="flex items-center gap-2 group">
-              <div className="flex h-9 w-9 lg:h-10 lg:w-10 items-center justify-center rounded-full bg-primary transition-transform group-hover:scale-105">
-                <span className="font-display text-base lg:text-lg font-bold text-primary-foreground">G</span>
-              </div>
-              <span className="font-display text-lg lg:text-xl font-bold text-foreground">
-                Grow Up
-              </span>
+            <Link to="/" className="group">
+              <img 
+                src={logoHorizontal}
+                alt="Grow Up Bilingual School"
+                className="h-8 lg:h-10 w-auto transition-transform group-hover:scale-105"
+              />
             </Link>
 
             {/* Desktop Navigation */}
@@ -189,7 +189,11 @@ export function Header() {
             >
               {/* Drawer Header */}
               <div className="flex h-14 items-center justify-between border-b px-4">
-                <span className="font-display text-lg font-bold">Menu</span>
+                <img 
+                  src={logoHorizontal}
+                  alt="Grow Up"
+                  className="h-7 w-auto"
+                />
                 <button
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="flex h-10 w-10 items-center justify-center rounded-xl hover:bg-secondary active:scale-95"
