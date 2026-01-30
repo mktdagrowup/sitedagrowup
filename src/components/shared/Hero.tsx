@@ -213,17 +213,21 @@ export function Hero({
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="mt-8 lg:mt-0"
+              className="mt-8 lg:mt-0 pb-12"
             >
-              <div className="aspect-[4/3] overflow-hidden rounded-3xl bg-muted shadow-xl">
-                {imageSrc ? (
-                  <img
-                    src={imageSrc}
-                    alt={imageAlt}
-                    className="h-full w-full object-cover"
-                  />
+              <div className="aspect-[4/3]">
+                {images && images.length > 0 ? (
+                  <HeroCarousel images={images} />
+                ) : imageSrc ? (
+                  <div className="w-full h-full rounded-3xl overflow-hidden shadow-xl bg-muted">
+                    <img
+                      src={imageSrc}
+                      alt={imageAlt}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
                 ) : (
-                  <div className="flex h-full w-full items-center justify-center text-muted-foreground">
+                  <div className="flex h-full w-full items-center justify-center text-muted-foreground rounded-3xl bg-muted">
                     [Imagem do Ciclo]
                   </div>
                 )}
