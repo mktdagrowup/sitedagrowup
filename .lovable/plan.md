@@ -1,178 +1,153 @@
 
-# Plano: Aplicação dos Logos da Grow Up
+# Plano: Ajustes de Layout e Atualizacao do Rodape
 
-## Objetivo
-Substituir os logos placeholder (círculo "G" + texto) pelos logos oficiais da escola em todos os pontos de contato visual do site.
+## Problemas Identificados
 
----
-
-## Logos Recebidos
-
-| Arquivo | Tipo | Uso Recomendado |
-|---------|------|-----------------|
-| `IMG_8076.png` | Horizontal completo | Header (desktop) |
-| `IMG_8074.png` | Vertical/Quadrado | Footer, Drawer, OG image |
+1. **Espaco excessivo entre Header e Hero**: O layout tem `pt-14 lg:pt-20` no main, mas o Hero inicia sem conteudo imediato
+2. **Logo no Footer fora de padrao**: O logo vertical adicionado nao ficou harmonioso
+3. **Espacos em branco no Footer**: Grid de 4 colunas deixando espacos vazios
+4. **Links de redes sociais incorretos**: YouTube errado, falta dominio correto
+5. **CNPJ placeholder**: Precisa ser atualizado para 28.078.993/0001-33
 
 ---
 
-## Locais de Aplicação
+## Alteracoes Planejadas
 
-### 1. Header Desktop
-- **Arquivo:** `IMG_8076.png`
-- **Altura:** 40-44px
-- **Comportamento:** Link para home, hover com scale sutil
+### 1. Layout.tsx - Remover Espaco Extra
 
-### 2. Header Mobile
-- **Arquivo:** `IMG_8076.png` (menor)
-- **Altura:** 32-36px
-- **Mesmo logo horizontal, proporcionalmente reduzido**
+Reduzir o padding-top do main para que o Hero comece mais proximo do header:
 
-### 3. Footer
-- **Arquivo:** `IMG_8074.png`
-- **Altura:** 80-100px
-- **Exibido na coluna da marca (substituindo o placeholder atual)**
-
-### 4. Mobile Drawer
-- **Arquivo:** `IMG_8074.png` ou recorte do icone
-- **Altura:** 48px
-- **No cabecalho do drawer em vez de "Menu"**
-
-### 5. Favicon e PWA
-- **Criar:** Recorte do simbolo (maos coloridas)
-- **Tamanhos:** 16x16, 32x32, 180x180, 192x192, 512x512
-- **Substituir** o favicon atual
+| Arquivo | Alteracao |
+|---------|-----------|
+| `src/components/layout/Layout.tsx` | Remover `pt-14 lg:pt-20` do main (Hero ja tem seu proprio espacamento) |
 
 ---
 
-## Estrutura de Arquivos
+### 2. Footer.tsx - Reestruturacao Completa
 
-Os logos serao salvos em `src/assets/` para melhor bundling:
+**Remocoes:**
+- Remover o logo vertical (fora de padrao)
+- Remover o YouTube das redes sociais
+
+**Atualizacoes:**
+- Redes sociais: `instagram.com/growupescola` e `fb.com/growupescola`
+- CNPJ: `28.078.993/0001-33`
+
+**Nova Estrutura (3 colunas no desktop):**
 
 ```text
-src/assets/
-├── logo-horizontal.png   (IMG_8076.png - para Header)
-├── logo-vertical.png     (IMG_8074.png - para Footer/Drawer)
-└── logo-icon.png         (Recorte futuro - para favicon)
+┌────────────────────────────────────────────────────────────┐
+│                       FOOTER                               │
+├──────────────────┬──────────────────┬─────────────────────┤
+│ CONTATO          │ NAVEGACAO        │ HORARIOS            │
+│                  │                  │                     │
+│ Endereco         │ Ciclos:          │ Segunda a Sexta     │
+│ Telefone         │ - Bercario       │ 6h30 as 19h         │
+│ Email            │ - Ed. Infantil   │                     │
+│                  │ - Fundamental    │ Legal:              │
+│ [IG] [FB]        │                  │ - Privacidade       │
+│                  │ Institucional:   │ - Termos            │
+│                  │ - Metodologia    │                     │
+│                  │ - Estrutura...   │                     │
+└──────────────────┴──────────────────┴─────────────────────┘
+│ © 2025 Grow Up Escola Bilingue     CNPJ: 28.078...        │
+└────────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## Alteracoes por Arquivo
+## Detalhes Tecnicos
 
-### `src/components/layout/Header.tsx`
+### Layout.tsx (linha 17)
 
-**Antes (linhas 76-83):**
+**Antes:**
 ```tsx
-<Link to="/" className="flex items-center gap-2 group">
-  <div className="flex h-9 w-9 lg:h-10 lg:w-10 items-center justify-center rounded-full bg-primary">
-    <span className="font-display text-base lg:text-lg font-bold text-primary-foreground">G</span>
-  </div>
-  <span className="font-display text-lg lg:text-xl font-bold text-foreground">
-    Grow Up
-  </span>
-</Link>
+<main className="flex-1 pt-14 lg:pt-20 pb-24 md:pb-0">
 ```
 
 **Depois:**
 ```tsx
-<Link to="/" className="group">
-  <img 
-    src={logoHorizontal}
-    alt="Grow Up Bilingual School"
-    className="h-8 lg:h-10 w-auto transition-transform group-hover:scale-105"
-  />
-</Link>
+<main className="flex-1 pb-24 md:pb-0">
 ```
+
+*Nota: O espacamento do header fixo sera tratado pelo Hero (que ja tem padding interno)*
 
 ---
 
-### `src/components/layout/Footer.tsx`
+### Footer.tsx - Alteracoes
 
-**Antes (linhas 40-47):**
+**1. Remover import e uso do logo:**
 ```tsx
-<Link to="/" className="flex items-center gap-2 group">
-  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary">
-    <span className="font-display text-lg font-bold text-primary-foreground">G</span>
-  </div>
-  <span className="font-display text-xl font-bold text-foreground">
-    Grow Up
-  </span>
-</Link>
+// Remover: import logoVertical from '@/assets/logo-vertical.png';
+// Remover: <Link to="/">...<img src={logoVertical} />...</Link>
 ```
 
-**Depois:**
+**2. Atualizar socialLinks:**
 ```tsx
-<Link to="/" className="block group">
-  <img 
-    src={logoVertical}
-    alt="Grow Up Bilingual School"
-    className="h-20 w-auto transition-transform group-hover:scale-105"
-  />
-</Link>
+const socialLinks = [
+  { name: 'Instagram', href: 'https://instagram.com/growupescola', icon: Instagram },
+  { name: 'Facebook', href: 'https://facebook.com/growupescola', icon: Facebook },
+  // Remover YouTube
+];
 ```
 
----
-
-### `src/components/layout/Header.tsx` (Drawer Mobile)
-
-**Antes (linha 192):**
+**3. Simplificar grid para 3 colunas:**
 ```tsx
-<span className="font-display text-lg font-bold">Menu</span>
+<div className="grid gap-8 md:grid-cols-3">
 ```
 
-**Depois:**
+**4. Primeira coluna - Contato direto (sem logo):**
 ```tsx
-<img 
-  src={logoHorizontal}
-  alt="Grow Up"
-  className="h-7 w-auto"
-/>
+<div>
+  <h3>Contato</h3>
+  <div>Endereco...</div>
+  <div>Telefone...</div>
+  <div>Email...</div>
+  <div>Redes sociais...</div>
+</div>
+```
+
+**5. Segunda coluna - Ciclos + Institucional juntos:**
+```tsx
+<div>
+  <h3>Ciclos</h3>
+  <ul>...</ul>
+  <h3 className="mt-6">Institucional</h3>
+  <ul>...</ul>
+</div>
+```
+
+**6. Terceira coluna - Horarios + Legal:**
+```tsx
+<div>
+  <h3>Horarios</h3>
+  <p>...</p>
+  <h3 className="mt-6">Legal</h3>
+  <ul>...</ul>
+</div>
+```
+
+**7. Atualizar CNPJ no bottom bar:**
+```tsx
+<p>CNPJ: 28.078.993/0001-33 | Autorizacao SEE/SP</p>
 ```
 
 ---
 
-## Resultado Visual Esperado
+## Arquivos a Modificar
 
-### Header Desktop
-```text
-┌────────────────────────────────────────────────────────┐
-│ [Bilingual School 🖐️ grow up]   Nav...   [Agendar]    │
-└────────────────────────────────────────────────────────┘
-```
-
-### Header Mobile
-```text
-┌──────────────────────────┐
-│ [BS 🖐️ grow up]      ☰  │
-└──────────────────────────┘
-```
-
-### Footer
-```text
-┌─────────────────────────────────────────┐
-│   Bilingual School                      │
-│       🖐️🖐️                             │
-│    grow up                              │
-│                                         │
-│   Descricao...                          │
-└─────────────────────────────────────────┘
-```
+| Arquivo | Alteracoes |
+|---------|-----------|
+| `src/components/layout/Layout.tsx` | Remover padding-top do main |
+| `src/components/layout/Footer.tsx` | Remover logo, atualizar redes sociais, CNPJ, simplificar grid |
 
 ---
 
-## Ordem de Implementacao
+## Resultado Esperado
 
-1. Copiar `IMG_8076.png` para `src/assets/logo-horizontal.png`
-2. Copiar `IMG_8074.png` para `src/assets/logo-vertical.png`
-3. Atualizar `Header.tsx` com import do logo horizontal
-4. Atualizar `Footer.tsx` com import do logo vertical
-5. Atualizar drawer mobile no Header
-
----
-
-## Observacoes
-
-- Os logos tem fundo transparente, funcionarao bem sobre qualquer cor
-- O logo horizontal e ideal para header pois mantem boa legibilidade em altura reduzida
-- O logo vertical funciona melhor no footer onde ha mais espaco vertical
-- Futuramente podemos criar versoes para favicon (so o icone das maos)
+- Hero comeca imediatamente apos o header (sem gap extra)
+- Footer mais limpo com 3 colunas equilibradas
+- Sem logo no footer (mais clean)
+- Redes sociais corretas (Instagram + Facebook)
+- CNPJ oficial visivel
+- Endereco, telefone e email mantidos no footer
