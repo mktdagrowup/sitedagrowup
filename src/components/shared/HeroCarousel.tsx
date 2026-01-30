@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState, useEffect, useMemo } from 'react';
+import { motion } from 'framer-motion';
 
 interface HeroCarouselProps {
   images: {
@@ -25,9 +25,12 @@ const getPositionConfig = (position: number, isMobile: boolean) => {
   return configs[position] || configs[0];
 };
 
-export function HeroCarousel({ images, autoPlayInterval = 4000 }: HeroCarouselProps) {
+export function HeroCarousel({ images, autoPlayInterval = 3500 }: HeroCarouselProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
+
+  // Memoize images to avoid re-renders
+  const displayImages = useMemo(() => images, [images]);
 
   // Check for mobile
   useEffect(() => {
@@ -37,13 +40,13 @@ export function HeroCarousel({ images, autoPlayInterval = 4000 }: HeroCarouselPr
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
-  // Autoplay
+  // Autoplay - rotação contínua
   useEffect(() => {
     const timer = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % images.length);
+      setActiveIndex((prev) => (prev + 1) % displayImages.length);
     }, autoPlayInterval);
     return () => clearInterval(timer);
-  }, [autoPlayInterval, images.length]);
+  }, [autoPlayInterval, displayImages.length]);
 
   // Check for reduced motion preference
   const prefersReducedMotion = typeof window !== 'undefined' 
@@ -59,7 +62,7 @@ export function HeroCarousel({ images, autoPlayInterval = 4000 }: HeroCarouselPr
     <div className="relative w-full h-full">
       {/* Images Stack */}
       <div className="relative w-full h-full">
-        {images.map((image, index) => {
+        {displayImages.map((image, index) => {
           const relativePos = getRelativePosition(index);
           const config = getPositionConfig(relativePos, isMobile);
           
@@ -124,7 +127,7 @@ export function HeroCarousel({ images, autoPlayInterval = 4000 }: HeroCarouselPr
 
       {/* Dot indicators */}
       <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 flex gap-2 z-40">
-        {images.map((_, index) => (
+        {displayImages.map((_, index) => (
           <button
             key={index}
             onClick={() => setActiveIndex(index)}
