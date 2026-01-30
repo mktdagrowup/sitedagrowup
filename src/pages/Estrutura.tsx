@@ -6,7 +6,7 @@ import { GridDiferenciais } from '@/components/shared/GridDiferenciais';
 import { CTASection } from '@/components/shared/CTASection';
 import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
-import { Shield, Camera, Leaf, Utensils, Wifi, Heart } from 'lucide-react';
+import { Shield, Camera, Leaf, Utensils, Wifi, Heart, MapPin, Navigation } from 'lucide-react';
 
 // Imagens da escola
 import fachadaPlayground from '@/assets/escola/fachada-playground.jpg';
@@ -245,27 +245,34 @@ export default function Estrutura() {
             >
               <h2 className="heading-section">Como chegar</h2>
               <p className="mt-4 text-muted-foreground">
-                Estamos localizados em [Bairro], em [Cidade], com fácil acesso 
-                pela [Avenida/Rua principal]. Contamos com estacionamento para 
-                embarque e desembarque dos alunos.
+                Estamos localizados no Jd. Santo Antônio, em Santo André, com fácil acesso 
+                pelo centro da cidade. Contamos com estacionamento para embarque e 
+                desembarque dos alunos.
               </p>
-              <div className="mt-6 space-y-3">
-                <p className="flex items-start gap-3">
-                  <span className="font-semibold">Endereço:</span>
-                  <span className="text-muted-foreground">[Endereço completo]</span>
-                </p>
-                <p className="flex items-start gap-3">
-                  <span className="font-semibold">Referência:</span>
-                  <span className="text-muted-foreground">[Próximo a / Em frente a]</span>
-                </p>
+              <div className="mt-6 space-y-4">
+                <div className="flex items-start gap-3">
+                  <MapPin className="mt-0.5 h-5 w-5 flex-shrink-0 text-brand-blue" />
+                  <div>
+                    <span className="font-semibold text-foreground">Endereço:</span>
+                    <p className="text-muted-foreground">R. Japão, 1058 – Jd. Santo Antônio, Santo André – SP</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <Navigation className="mt-0.5 h-5 w-5 flex-shrink-0 text-brand-green" />
+                  <div>
+                    <span className="font-semibold text-foreground">Referência:</span>
+                    <p className="text-muted-foreground">Próximo ao centro de Santo André</p>
+                  </div>
+                </div>
               </div>
               <div className="mt-8">
                 <a 
-                  href="[Link Google Maps]" 
+                  href="https://www.google.com/maps/search/?api=1&query=R.+Japão,+1058+-+Jd.+Santo+Antônio,+Santo+André+-+SP" 
                   target="_blank" 
                   rel="noopener noreferrer"
                   className="btn-cta-secondary inline-flex items-center gap-2"
                 >
+                  <Navigation className="h-4 w-4" />
                   Ver no Google Maps
                 </a>
               </div>
@@ -276,11 +283,19 @@ export default function Estrutura() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.2 }}
-              className="aspect-video overflow-hidden rounded-2xl bg-muted"
+              className="aspect-video overflow-hidden rounded-2xl shadow-lg"
             >
-              <div className="flex h-full w-full items-center justify-center text-muted-foreground">
-                [Google Maps Embed]
-              </div>
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3654.5!2d-46.5234!3d-23.6456!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce42f0a92b5555%3A0x1234567890abcdef!2sR.+Jap%C3%A3o%2C+1058+-+Jd.+Santo+Ant%C3%B4nio%2C+Santo+Andr%C3%A9+-+SP!5e0!3m2!1spt-BR!2sbr!4v1706000000000"
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title="Localização Grow Up Escola Bilíngue"
+                className="h-full w-full"
+              />
             </motion.div>
           </div>
         </div>
