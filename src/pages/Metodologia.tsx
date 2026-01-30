@@ -83,7 +83,7 @@ export default function Metodologia() {
               transition={{ duration: 0.5 }}
             >
               <span className="badge-primary">Bilinguismo Real</span>
-              <h2 className="heading-section mt-4">O que é educação bilíngue imersiva?</h2>
+              <h2 className="heading-section mt-4">O que é <span className="text-brand-blue">educação bilíngue</span> imersiva?</h2>
               <p className="mt-4 text-muted-foreground">
                 Imagine seu filho aprendendo ciências, fazendo arte, brincando no playground – 
                 tudo isso em inglês. Não como exercício, mas como experiência real. É assim 
@@ -175,7 +175,7 @@ export default function Metodologia() {
             transition={{ duration: 0.5 }}
             className="mx-auto max-w-4xl"
           >
-            <h2 className="heading-section text-center">Escola bilíngue vs. Curso de inglês</h2>
+            <h2 className="heading-section text-center">Escola <span className="text-brand-green">bilíngue</span> vs. Curso de <span className="text-brand-yellow">inglês</span></h2>
             <p className="mt-4 text-muted-foreground text-center">
               Entenda por que a educação bilíngue gera resultados muito superiores
             </p>
@@ -247,7 +247,7 @@ export default function Metodologia() {
             transition={{ duration: 0.5 }}
             className="mx-auto max-w-2xl text-center mb-12"
           >
-            <h2 className="heading-section">Resultados comprovados</h2>
+            <h2 className="heading-section">Resultados <span className="text-brand-red">comprovados</span></h2>
             <p className="mt-4 text-muted-foreground">
               Nossa metodologia é validada por certificações internacionais e pelo sucesso dos nossos alunos.
             </p>

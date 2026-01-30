@@ -75,7 +75,7 @@ export default function Estrutura() {
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
             >
-              <h2 className="heading-section">Espaços que inspiram</h2>
+              <h2 className="heading-section"><span className="text-brand-blue">Espaços</span> que inspiram</h2>
               <p className="mt-4 text-muted-foreground">
                 Com mais de [X] m² de área construída em [Bairro], a Grow Up oferece 
                 infraestrutura completa para crianças do berçário ao Fundamental I. 
@@ -119,7 +119,7 @@ export default function Estrutura() {
             transition={{ duration: 0.5 }}
             className="mx-auto max-w-2xl text-center mb-12"
           >
-            <h2 className="heading-section">Nossos ambientes</h2>
+            <h2 className="heading-section">Nossos <span className="text-brand-green">ambientes</span></h2>
             <p className="mt-4 text-muted-foreground">
               Cada espaço projetado para estimular aprendizado, criatividade e bem-estar.
             </p>
@@ -169,7 +169,7 @@ export default function Estrutura() {
             transition={{ duration: 0.5 }}
             className="mb-8"
           >
-            <h2 className="heading-section text-center">Galeria de fotos</h2>
+            <h2 className="heading-section text-center"><span className="text-brand-yellow">Galeria</span> de fotos</h2>
             <p className="mt-4 text-muted-foreground text-center">
               Navegue pelos nossos espaços e imagine seu filho aqui
             </p>
@@ -243,7 +243,7 @@ export default function Estrutura() {
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
             >
-              <h2 className="heading-section">Como chegar</h2>
+              <h2 className="heading-section">Como <span className="text-brand-red">chegar</span></h2>
               <p className="mt-4 text-muted-foreground">
                 Estamos localizados no Jd. Santo Antônio, em Santo André, com fácil acesso 
                 pelo centro da cidade. Contamos com estacionamento para embarque e 
