@@ -12,6 +12,24 @@ import { Helmet } from 'react-helmet-async';
 import { Clock, Palette, Music, BookOpen, Users, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
+// Imagens da Educação Infantil
+import infantilLego from '@/assets/escola/infantil-lego.jpg';
+import infantilArte from '@/assets/escola/infantil-arte.jpg';
+import infantilLeituraMeninas from '@/assets/escola/infantil-leitura-meninas.jpg';
+import infantilLeituraMeninos from '@/assets/escola/infantil-leitura-meninos.jpg';
+import infantilAreia from '@/assets/escola/infantil-areia.jpg';
+import infantilAmigas from '@/assets/escola/infantil-amigas.jpg';
+
+// Galeria da Educação Infantil
+const galeriaInfantil = [
+  { src: infantilLego, alt: 'Crianças montando LEGO em atividade criativa', category: 'criatividade' },
+  { src: infantilArte, alt: 'Alunos em atividade de arte na sala', category: 'arte' },
+  { src: infantilLeituraMeninas, alt: 'Alunas lendo juntas no pátio', category: 'leitura' },
+  { src: infantilLeituraMeninos, alt: 'Alunos lendo livro juntos', category: 'leitura' },
+  { src: infantilAreia, alt: 'Criança brincando na areia feliz', category: 'brincadeiras' },
+  { src: infantilAmigas, alt: 'Amigas brincando juntas', category: 'socialização' },
+];
+
 const rotinaInfantil = [
   { time: '07h00', activity: 'Acolhimento e café da manhã' },
   { time: '08h00', activity: 'Circle Time: good morning songs e calendar' },
@@ -142,9 +160,11 @@ export default function EducacaoInfantil() {
               transition={{ duration: 0.5, delay: 0.2 }}
               className="aspect-[4/3] overflow-hidden rounded-3xl bg-muted shadow-lg"
             >
-              <div className="flex h-full w-full items-center justify-center text-muted-foreground">
-                [Imagem: crianças em atividade na Ed. Infantil]
-              </div>
+              <img 
+                src={infantilLego} 
+                alt="Crianças montando LEGO em atividade criativa"
+                className="h-full w-full object-cover"
+              />
             </motion.div>
           </div>
         </div>
@@ -203,7 +223,7 @@ export default function EducacaoInfantil() {
       />
 
       <WaveDivider color="white" />
-      <GaleriaPreview title="Nossos espaços de Educação Infantil" />
+      <GaleriaPreview title="Nossos espaços de Educação Infantil" images={galeriaInfantil} />
 
       <WaveDivider color="blue" />
       <DepoimentosCarousel title="Famílias da Educação Infantil" />
