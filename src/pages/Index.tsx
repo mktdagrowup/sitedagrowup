@@ -38,6 +38,9 @@ import playgroundCavalinhos from '@/assets/escola/playground-cavalinhos.jpg';
 import bercarioSala from '@/assets/escola/bercario-sala-01.jpg';
 import salaInfantil from '@/assets/escola/sala-infantil.jpg';
 
+// Imagem da Metodologia
+import metodologiaApresentacao from '@/assets/escola/metodologia-apresentacao.jpg';
+
 // Pool de todas as imagens para o Hero Carousel (randomizado)
 const allHeroImages = [
   // Berçário
@@ -247,7 +250,8 @@ const Index = () => {
         description="Na Grow Up, seu filho não estuda inglês como matéria. Ele vive experiências reais no idioma: brinca, aprende ciências, faz arte e interage com colegas em inglês. É assim que a fluência acontece naturalmente, sem decoreba e sem pressão. O resultado? Crianças que pensam e se expressam em dois idiomas com a mesma facilidade."
         ctaText="Conhecer nossa metodologia"
         ctaHref="/metodologia"
-        imageAlt="Professora ensinando em inglês na Grow Up"
+        imageSrc={metodologiaApresentacao}
+        imageAlt="Aluna apresentando trabalho sobre René Descartes no World Maths Day"
         bgColor="green"
         showWaves
       />
