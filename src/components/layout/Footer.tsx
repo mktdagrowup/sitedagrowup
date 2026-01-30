@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Instagram, Facebook, Youtube, Mail, Phone, MapPin } from 'lucide-react';
 import { WaveDivider } from '@/components/shared/WaveDivider';
+import logoVertical from '@/assets/logo-vertical.png';
 
 const footerLinks = {
   ciclos: [
@@ -37,13 +38,12 @@ export function Footer() {
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
             {/* Brand & Contact */}
             <div className="lg:col-span-1">
-              <Link to="/" className="flex items-center gap-2 group">
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary transition-transform group-hover:scale-105">
-                  <span className="font-display text-lg font-bold text-primary-foreground">G</span>
-                </div>
-                <span className="font-display text-xl font-bold text-foreground">
-                  Grow Up
-                </span>
+              <Link to="/" className="block group">
+                <img 
+                  src={logoVertical}
+                  alt="Grow Up Bilingual School"
+                  className="h-20 w-auto transition-transform group-hover:scale-105"
+                />
               </Link>
               <p className="mt-4 text-sm text-muted-foreground">
                 Escola bilíngue com imersão em inglês do berçário ao Fundamental I. Formando cidadãos globais desde os primeiros anos.
