@@ -1,272 +1,246 @@
 
-# Plano: Hero com Carrossel de 3 Imagens Flutuantes
+# Plano: Popup Agendar Visita + Integracao Resend
 
-## Objetivo
-Criar um efeito visual premium no Hero com 3 imagens em carrossel flutuante, transmitindo profissionalismo e confianca. As imagens terao movimento sutil e rotacao automatica, criando dinamismo sem pesar a performance.
+## Visao Geral
+
+Transformar o botao "Agendar Visita" em um popup flutuante com formulario simplificado, integrado ao Resend para enviar e-mails de confirmacao para o lead e notificacao para o comercial da escola.
 
 ---
 
-## Conceito Visual
+## O Que Sera Criado
 
-O Hero tera 3 imagens sobrepostas em camadas, com efeito de "cartas empilhadas" flutuantes que rotacionam automaticamente:
+### 1. Modal/Dialog de Agendamento
+- Popup flutuante elegante com o formulario
+- Abre ao clicar em "Agendar Visita" (Header, BottomActionBar, Drawer)
+- Animacao suave de entrada/saida
+- Campos simplificados (formulario unico, sem steps)
+
+### 2. Edge Function para Envio de E-mails
+- Funcao `send-lead-emails` no Supabase
+- Envia 2 e-mails via Resend:
+  - **Para o Lead**: Confirmacao de que recebemos a solicitacao
+  - **Para o Comercial**: Notificacao com dados do lead
+
+### 3. Contexto Global do Modal
+- React Context para controlar abertura/fechamento do modal de qualquer lugar do site
+
+---
+
+## Campos do Formulario
+
+| Campo | Tipo | Obrigatorio |
+|-------|------|-------------|
+| Nome completo | text | Sim |
+| Telefone/WhatsApp | tel | Sim |
+| E-mail | email | Sim |
+| Idade da crianca | select | Sim |
+| Periodo de interesse | select | Sim |
+
+Opcoes de Idade:
+- Bercario (0-2 anos)
+- Infantil 1-4 (2-5 anos)
+- Fundamental 1o-5o ano (6-10 anos)
+
+Opcoes de Periodo:
+- Manha (8h - 12h)
+- Tarde (14h - 17h)
+- Integral (7h - 19h)
+
+---
+
+## Fluxo de Funcionamento
 
 ```text
-Desktop:
-                                    ╭─────────────────╮
-                                   │                  │  ← Imagem 3 (fundo)
-                                   │  ╭────────────╮  │
-                                   │ │              │ │  ← Imagem 2 (meio)
-                                   │ │ ╭─────────╮ │ │
-         Headline                  │ │ │ ATIVA   │ │ │  ← Imagem 1 (frente)
-         Subheadline               │ │ └─────────┘ │ │
-         [CTAs]                    │ └────────────┘  │
-                                   └─────────────────╯
-
-Mobile:
-       ╭────────────╮
-       │            │  ← Stack vertical
-       │  ╭──────╮  │     com 3 cards
-       │ │ ATIVA │ │
-       │ └──────┘  │
-       └────────────╯
-       
-       Headline
-       Subheadline
+Usuario clica "Agendar Visita"
+          │
+          ▼
+    ┌─────────────────┐
+    │  Modal abre     │
+    │  com formulario │
+    └────────┬────────┘
+             │
+             ▼
+    Usuario preenche dados
+             │
+             ▼
+    Clica "Enviar Solicitacao"
+             │
+             ▼
+    ┌─────────────────────────────┐
+    │  Edge Function chamada     │
+    │  (send-lead-emails)        │
+    └────────────┬────────────────┘
+                 │
+         ┌───────┴───────┐
+         ▼               ▼
+    ┌─────────┐    ┌──────────────┐
+    │ E-mail  │    │ E-mail para  │
+    │ ao Lead │    │ Comercial    │
+    └─────────┘    └──────────────┘
+         │               │
+         └───────┬───────┘
+                 ▼
+    ┌─────────────────────────────┐
+    │ Modal mostra SUCESSO        │
+    │ + Botao "Falar no WhatsApp" │
+    └─────────────────────────────┘
 ```
 
 ---
 
-## Componente: `HeroCarousel`
+## Arquivos a Criar
 
-### Novo Arquivo: `src/components/shared/HeroCarousel.tsx`
+| Arquivo | Descricao |
+|---------|-----------|
+| `src/components/shared/ScheduleVisitModal.tsx` | Componente do Modal com formulario |
+| `src/contexts/ScheduleModalContext.tsx` | Context para controle global do modal |
+| `supabase/functions/send-lead-emails/index.ts` | Edge function para envio de e-mails |
+| `supabase/config.toml` | Configuracao da edge function |
 
-**Props:**
+---
+
+## Arquivos a Modificar
+
+| Arquivo | Alteracoes |
+|---------|------------|
+| `src/App.tsx` | Adicionar Provider do Context + Modal global |
+| `src/components/layout/Header.tsx` | Botao abre modal (nao navega para /contato) |
+| `src/components/shared/BottomActionBar.tsx` | Botao abre modal |
+
+---
+
+## Detalhes Tecnicos
+
+### 1. ScheduleVisitModal.tsx
+
 ```typescript
-interface HeroCarouselProps {
-  images: {
-    src: string;
-    alt: string;
-  }[];
-  autoPlayInterval?: number; // default 4000ms
+// Props e estado
+interface LeadFormData {
+  name: string;
+  phone: string;
+  email: string;
+  childAge: string;
+  preferredPeriod: string;
+}
+
+// Usa Dialog do Radix UI (ja instalado)
+// Validacao com estados locais
+// Chamada a edge function via fetch
+// Estados: formulario | enviando | sucesso | erro
+```
+
+### 2. ScheduleModalContext.tsx
+
+```typescript
+interface ScheduleModalContextType {
+  isOpen: boolean;
+  openModal: () => void;
+  closeModal: () => void;
+}
+
+// Provider envolve toda a App
+// Hook useScheduleModal() para usar em qualquer componente
+```
+
+### 3. Edge Function send-lead-emails
+
+```typescript
+// Recebe: { name, phone, email, childAge, preferredPeriod }
+// Usa Resend SDK
+// Envia 2 e-mails paralelos:
+
+// 1. E-mail para o Lead
+{
+  from: "Grow Up Escola <noreply@growupescola.com.br>",
+  to: [email],
+  subject: "Recebemos sua solicitacao de visita!",
+  html: `
+    <h1>Ola, ${name}!</h1>
+    <p>Recebemos seu interesse em conhecer a Grow Up.</p>
+    <p>Nossa equipe entrara em contato em breve pelo WhatsApp.</p>
+    ...
+  `
+}
+
+// 2. E-mail para o Comercial
+{
+  from: "Site Grow Up <noreply@growupescola.com.br>",
+  to: ["contato@growupescola.com.br"],
+  subject: "🎯 Novo Lead - Agendar Visita",
+  html: `
+    <h1>Novo interesse em visita!</h1>
+    <p><strong>Nome:</strong> ${name}</p>
+    <p><strong>Telefone:</strong> ${phone}</p>
+    <p><strong>E-mail:</strong> ${email}</p>
+    <p><strong>Idade da crianca:</strong> ${childAge}</p>
+    <p><strong>Periodo:</strong> ${preferredPeriod}</p>
+    <p><a href="https://wa.me/55${phone}">Entrar em contato via WhatsApp</a></p>
+  `
 }
 ```
 
-**Comportamento:**
-1. **Autoplay**: Rotacao automatica a cada 4 segundos
-2. **Animacao flutuante**: Cada imagem flutua suavemente (translate Y)
-3. **Stack visual**: Imagens empilhadas com rotacao e escala decrescente
-4. **Transicao suave**: Fade + scale ao trocar imagem ativa
+---
 
-### Estrutura Visual das Imagens
+## Configuracao Necessaria
 
-```typescript
-// Cada imagem tem posicionamento diferente
-const imagePositions = [
-  { rotate: -3, x: 0, y: 0, scale: 1, zIndex: 3 },      // Frente (ativa)
-  { rotate: 4, x: 20, y: -10, scale: 0.92, zIndex: 2 }, // Meio
-  { rotate: -6, x: -15, y: 15, scale: 0.85, zIndex: 1 }, // Fundo
-];
-```
+### RESEND_API_KEY
 
-### Animacao Flutuante com Framer Motion
+1. Voce precisara criar uma conta no Resend (https://resend.com)
+2. Criar uma API Key em https://resend.com/api-keys
+3. Validar o dominio growupescola.com.br em https://resend.com/domains
+4. Adicionar a secret `RESEND_API_KEY` no projeto
 
-```typescript
-// Cada imagem flutua independentemente
-const floatAnimation = {
-  animate: {
-    y: [0, -8, 0],
-    rotate: [baseRotate, baseRotate + 1, baseRotate],
-  },
-  transition: {
-    duration: 4 + index * 0.5, // Duracao escalonada
-    repeat: Infinity,
-    ease: "easeInOut",
-  },
-};
-```
+**Importante**: Enquanto o dominio nao estiver validado, os e-mails so podem ser enviados de `onboarding@resend.dev` para enderecos de teste.
 
 ---
 
-## Atualizacoes no Hero.tsx
-
-### Alteracoes:
-
-1. **Nova prop `images`**: Array de 3 imagens
-2. **Substituir imagem unica** por `<HeroCarousel />` no variant="home"
-3. **Mobile**: Manter carrossel mas menor
-4. **Desktop**: Composicao empilhada com decoracoes
-
-### Hero Props Atualizadas:
-
-```typescript
-interface HeroProps {
-  // ... existentes ...
-  imageSrc?: string;           // Mantido para compatibilidade
-  images?: Array<{             // NOVO - para carrossel
-    src: string;
-    alt: string;
-  }>;
-}
-```
-
----
-
-## Implementacao Detalhada
-
-### 1. Stack de Imagens (Desktop)
+## Design do Modal
 
 ```text
-Container (relative)
-├── Imagem 3 (z-10) → rotate(-6deg), scale(0.85), translate
-├── Imagem 2 (z-20) → rotate(4deg), scale(0.92), translate  
-├── Imagem 1 (z-30) → rotate(-3deg), scale(1) ← ATIVA
-├── Decoracoes coloridas (blobs)
-└── Indicadores (opcional)
+╭─────────────────────────────────────────────╮
+│                      [X]                    │
+│                                             │
+│     📅  Agende sua visita gratuita         │
+│     Preencha os dados abaixo               │
+│                                             │
+│  ┌─────────────────────────────────────┐   │
+│  │ Nome completo                       │   │
+│  └─────────────────────────────────────┘   │
+│                                             │
+│  ┌─────────────────────────────────────┐   │
+│  │ Telefone/WhatsApp                   │   │
+│  └─────────────────────────────────────┘   │
+│                                             │
+│  ┌─────────────────────────────────────┐   │
+│  │ E-mail                              │   │
+│  └─────────────────────────────────────┘   │
+│                                             │
+│  ┌─────────────────────────────────────┐   │
+│  │ Idade da crianca       ▼            │   │
+│  └─────────────────────────────────────┘   │
+│                                             │
+│  ┌─────────────────────────────────────┐   │
+│  │ Periodo de interesse   ▼            │   │
+│  └─────────────────────────────────────┘   │
+│                                             │
+│  ╭─────────────────────────────────────╮   │
+│  │      🔴 Enviar Solicitacao          │   │
+│  ╰─────────────────────────────────────╯   │
+│                                             │
+╰─────────────────────────────────────────────╯
 ```
-
-### 2. Autoplay Logic
-
-```typescript
-useEffect(() => {
-  const timer = setInterval(() => {
-    setActiveIndex((prev) => (prev + 1) % images.length);
-  }, 4000);
-  return () => clearInterval(timer);
-}, []);
-```
-
-### 3. Animacao de Troca
-
-Quando activeIndex muda:
-- Imagem atual: fade-out + scale down + rotate para posicao de fundo
-- Nova imagem ativa: fade-in + scale up + rotate para frente
-- Demais: reposicionam suavemente
-
----
-
-## Estilos e Efeitos
-
-### Cards das Imagens
-
-```css
-.hero-image-card {
-  @apply rounded-3xl overflow-hidden shadow-2xl;
-  @apply border-4 border-white/50;
-  @apply backdrop-blur-sm;
-  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.hero-image-card:hover {
-  @apply scale-105;
-}
-```
-
-### Decoracoes de Fundo (Mantidas)
-
-- Blob amarelo inferior esquerdo
-- Blob azul superior direito  
-- Blob verde pequeno lateral
-
-### Indicadores (Opcional)
-
-```text
-  ● ○ ○   ← Dots indicando imagem ativa
-```
-
----
-
-## Mobile Considerations
-
-1. **Stack menor**: Escala reduzida para caber na tela
-2. **Rotacao sutil**: Menos angulo para nao parecer "torto"
-3. **Autoplay mantido**: Mesmo comportamento
-4. **Aspect ratio**: 4:5 em mobile, 4:3 em desktop
-
----
-
-## Arquivos a Criar/Modificar
-
-| Arquivo | Acao | Descricao |
-|---------|------|-----------|
-| `src/components/shared/HeroCarousel.tsx` | **CRIAR** | Novo componente de carrossel flutuante |
-| `src/components/shared/Hero.tsx` | Modificar | Integrar HeroCarousel no variant="home" |
-| `src/pages/Index.tsx` | Modificar | Passar array de 3 imagens |
-
----
-
-## Codigo do HeroCarousel (Resumo)
-
-```typescript
-export function HeroCarousel({ images, autoPlayInterval = 4000 }: HeroCarouselProps) {
-  const [activeIndex, setActiveIndex] = useState(0);
-
-  // Autoplay
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % images.length);
-    }, autoPlayInterval);
-    return () => clearInterval(timer);
-  }, [autoPlayInterval, images.length]);
-
-  return (
-    <div className="relative w-full h-full">
-      {images.map((image, index) => {
-        const position = getPosition(index, activeIndex, images.length);
-        return (
-          <motion.div
-            key={index}
-            animate={{
-              ...position,
-              y: [0, -8, 0], // Float
-            }}
-            className="absolute inset-0 rounded-3xl overflow-hidden shadow-2xl"
-          >
-            <img src={image.src} alt={image.alt} className="w-full h-full object-cover" />
-          </motion.div>
-        );
-      })}
-      
-      {/* Decoracoes coloridas */}
-      <div className="absolute -bottom-6 -left-6 h-24 w-24 rounded-3xl bg-brand-yellow/40" />
-      <div className="absolute -right-4 -top-4 h-16 w-16 rounded-full bg-brand-blue/30" />
-    </div>
-  );
-}
-```
-
----
-
-## Resultado Esperado
-
-**Antes**: Uma imagem estatica ou placeholder
-
-**Depois**: 
-- 3 imagens empilhadas com efeito de "cartas"
-- Rotacao automatica suave (4s cada)
-- Flutuacao continua (breathing effect)
-- Bordas arredondadas + sombras premium
-- Decoracoes coloridas da marca
-- Transicoes elegantes entre imagens
-
----
-
-## Performance
-
-- Uso de `will-change: transform` para GPU acceleration
-- Lazy loading nas imagens 2 e 3
-- Imagem 1 com `loading="eager"` (LCP)
-- Animacoes via transform (nao layout properties)
-- `prefers-reduced-motion` respeitado
 
 ---
 
 ## Criterios de Aceite
 
-- [ ] 3 imagens em stack flutuante no Hero
-- [ ] Autoplay a cada 4 segundos
-- [ ] Animacao de flutuacao continua
-- [ ] Transicoes suaves entre imagens
-- [ ] Funciona em mobile (stack menor)
-- [ ] Decoracoes coloridas mantidas
-- [ ] Performance suave (60fps)
-- [ ] Compativel com reduced-motion
+- [ ] Modal abre ao clicar "Agendar Visita" em qualquer lugar do site
+- [ ] Formulario com 5 campos: nome, telefone, e-mail, idade, periodo
+- [ ] Validacao de campos antes de enviar
+- [ ] Loading state durante envio
+- [ ] Mensagem de sucesso apos envio
+- [ ] Botao "Falar no WhatsApp" apos sucesso
+- [ ] E-mail de confirmacao enviado ao lead
+- [ ] E-mail de notificacao enviado ao comercial
+- [ ] Modal fecha ao clicar fora ou no X
+- [ ] Animacoes suaves de entrada/saida
