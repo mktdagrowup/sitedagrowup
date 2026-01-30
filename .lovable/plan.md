@@ -1,246 +1,178 @@
 
-# Plano: Popup Agendar Visita + Integracao Resend
+# Plano: Aplicação dos Logos da Grow Up
 
-## Visao Geral
-
-Transformar o botao "Agendar Visita" em um popup flutuante com formulario simplificado, integrado ao Resend para enviar e-mails de confirmacao para o lead e notificacao para o comercial da escola.
-
----
-
-## O Que Sera Criado
-
-### 1. Modal/Dialog de Agendamento
-- Popup flutuante elegante com o formulario
-- Abre ao clicar em "Agendar Visita" (Header, BottomActionBar, Drawer)
-- Animacao suave de entrada/saida
-- Campos simplificados (formulario unico, sem steps)
-
-### 2. Edge Function para Envio de E-mails
-- Funcao `send-lead-emails` no Supabase
-- Envia 2 e-mails via Resend:
-  - **Para o Lead**: Confirmacao de que recebemos a solicitacao
-  - **Para o Comercial**: Notificacao com dados do lead
-
-### 3. Contexto Global do Modal
-- React Context para controlar abertura/fechamento do modal de qualquer lugar do site
+## Objetivo
+Substituir os logos placeholder (círculo "G" + texto) pelos logos oficiais da escola em todos os pontos de contato visual do site.
 
 ---
 
-## Campos do Formulario
+## Logos Recebidos
 
-| Campo | Tipo | Obrigatorio |
-|-------|------|-------------|
-| Nome completo | text | Sim |
-| Telefone/WhatsApp | tel | Sim |
-| E-mail | email | Sim |
-| Idade da crianca | select | Sim |
-| Periodo de interesse | select | Sim |
-
-Opcoes de Idade:
-- Bercario (0-2 anos)
-- Infantil 1-4 (2-5 anos)
-- Fundamental 1o-5o ano (6-10 anos)
-
-Opcoes de Periodo:
-- Manha (8h - 12h)
-- Tarde (14h - 17h)
-- Integral (7h - 19h)
+| Arquivo | Tipo | Uso Recomendado |
+|---------|------|-----------------|
+| `IMG_8076.png` | Horizontal completo | Header (desktop) |
+| `IMG_8074.png` | Vertical/Quadrado | Footer, Drawer, OG image |
 
 ---
 
-## Fluxo de Funcionamento
+## Locais de Aplicação
+
+### 1. Header Desktop
+- **Arquivo:** `IMG_8076.png`
+- **Altura:** 40-44px
+- **Comportamento:** Link para home, hover com scale sutil
+
+### 2. Header Mobile
+- **Arquivo:** `IMG_8076.png` (menor)
+- **Altura:** 32-36px
+- **Mesmo logo horizontal, proporcionalmente reduzido**
+
+### 3. Footer
+- **Arquivo:** `IMG_8074.png`
+- **Altura:** 80-100px
+- **Exibido na coluna da marca (substituindo o placeholder atual)**
+
+### 4. Mobile Drawer
+- **Arquivo:** `IMG_8074.png` ou recorte do icone
+- **Altura:** 48px
+- **No cabecalho do drawer em vez de "Menu"**
+
+### 5. Favicon e PWA
+- **Criar:** Recorte do simbolo (maos coloridas)
+- **Tamanhos:** 16x16, 32x32, 180x180, 192x192, 512x512
+- **Substituir** o favicon atual
+
+---
+
+## Estrutura de Arquivos
+
+Os logos serao salvos em `src/assets/` para melhor bundling:
 
 ```text
-Usuario clica "Agendar Visita"
-          │
-          ▼
-    ┌─────────────────┐
-    │  Modal abre     │
-    │  com formulario │
-    └────────┬────────┘
-             │
-             ▼
-    Usuario preenche dados
-             │
-             ▼
-    Clica "Enviar Solicitacao"
-             │
-             ▼
-    ┌─────────────────────────────┐
-    │  Edge Function chamada     │
-    │  (send-lead-emails)        │
-    └────────────┬────────────────┘
-                 │
-         ┌───────┴───────┐
-         ▼               ▼
-    ┌─────────┐    ┌──────────────┐
-    │ E-mail  │    │ E-mail para  │
-    │ ao Lead │    │ Comercial    │
-    └─────────┘    └──────────────┘
-         │               │
-         └───────┬───────┘
-                 ▼
-    ┌─────────────────────────────┐
-    │ Modal mostra SUCESSO        │
-    │ + Botao "Falar no WhatsApp" │
-    └─────────────────────────────┘
+src/assets/
+├── logo-horizontal.png   (IMG_8076.png - para Header)
+├── logo-vertical.png     (IMG_8074.png - para Footer/Drawer)
+└── logo-icon.png         (Recorte futuro - para favicon)
 ```
 
 ---
 
-## Arquivos a Criar
+## Alteracoes por Arquivo
 
-| Arquivo | Descricao |
-|---------|-----------|
-| `src/components/shared/ScheduleVisitModal.tsx` | Componente do Modal com formulario |
-| `src/contexts/ScheduleModalContext.tsx` | Context para controle global do modal |
-| `supabase/functions/send-lead-emails/index.ts` | Edge function para envio de e-mails |
-| `supabase/config.toml` | Configuracao da edge function |
+### `src/components/layout/Header.tsx`
 
----
-
-## Arquivos a Modificar
-
-| Arquivo | Alteracoes |
-|---------|------------|
-| `src/App.tsx` | Adicionar Provider do Context + Modal global |
-| `src/components/layout/Header.tsx` | Botao abre modal (nao navega para /contato) |
-| `src/components/shared/BottomActionBar.tsx` | Botao abre modal |
-
----
-
-## Detalhes Tecnicos
-
-### 1. ScheduleVisitModal.tsx
-
-```typescript
-// Props e estado
-interface LeadFormData {
-  name: string;
-  phone: string;
-  email: string;
-  childAge: string;
-  preferredPeriod: string;
-}
-
-// Usa Dialog do Radix UI (ja instalado)
-// Validacao com estados locais
-// Chamada a edge function via fetch
-// Estados: formulario | enviando | sucesso | erro
+**Antes (linhas 76-83):**
+```tsx
+<Link to="/" className="flex items-center gap-2 group">
+  <div className="flex h-9 w-9 lg:h-10 lg:w-10 items-center justify-center rounded-full bg-primary">
+    <span className="font-display text-base lg:text-lg font-bold text-primary-foreground">G</span>
+  </div>
+  <span className="font-display text-lg lg:text-xl font-bold text-foreground">
+    Grow Up
+  </span>
+</Link>
 ```
 
-### 2. ScheduleModalContext.tsx
-
-```typescript
-interface ScheduleModalContextType {
-  isOpen: boolean;
-  openModal: () => void;
-  closeModal: () => void;
-}
-
-// Provider envolve toda a App
-// Hook useScheduleModal() para usar em qualquer componente
-```
-
-### 3. Edge Function send-lead-emails
-
-```typescript
-// Recebe: { name, phone, email, childAge, preferredPeriod }
-// Usa Resend SDK
-// Envia 2 e-mails paralelos:
-
-// 1. E-mail para o Lead
-{
-  from: "Grow Up Escola <noreply@growupescola.com.br>",
-  to: [email],
-  subject: "Recebemos sua solicitacao de visita!",
-  html: `
-    <h1>Ola, ${name}!</h1>
-    <p>Recebemos seu interesse em conhecer a Grow Up.</p>
-    <p>Nossa equipe entrara em contato em breve pelo WhatsApp.</p>
-    ...
-  `
-}
-
-// 2. E-mail para o Comercial
-{
-  from: "Site Grow Up <noreply@growupescola.com.br>",
-  to: ["contato@growupescola.com.br"],
-  subject: "🎯 Novo Lead - Agendar Visita",
-  html: `
-    <h1>Novo interesse em visita!</h1>
-    <p><strong>Nome:</strong> ${name}</p>
-    <p><strong>Telefone:</strong> ${phone}</p>
-    <p><strong>E-mail:</strong> ${email}</p>
-    <p><strong>Idade da crianca:</strong> ${childAge}</p>
-    <p><strong>Periodo:</strong> ${preferredPeriod}</p>
-    <p><a href="https://wa.me/55${phone}">Entrar em contato via WhatsApp</a></p>
-  `
-}
+**Depois:**
+```tsx
+<Link to="/" className="group">
+  <img 
+    src={logoHorizontal}
+    alt="Grow Up Bilingual School"
+    className="h-8 lg:h-10 w-auto transition-transform group-hover:scale-105"
+  />
+</Link>
 ```
 
 ---
 
-## Configuracao Necessaria
+### `src/components/layout/Footer.tsx`
 
-### RESEND_API_KEY
+**Antes (linhas 40-47):**
+```tsx
+<Link to="/" className="flex items-center gap-2 group">
+  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary">
+    <span className="font-display text-lg font-bold text-primary-foreground">G</span>
+  </div>
+  <span className="font-display text-xl font-bold text-foreground">
+    Grow Up
+  </span>
+</Link>
+```
 
-1. Voce precisara criar uma conta no Resend (https://resend.com)
-2. Criar uma API Key em https://resend.com/api-keys
-3. Validar o dominio growupescola.com.br em https://resend.com/domains
-4. Adicionar a secret `RESEND_API_KEY` no projeto
-
-**Importante**: Enquanto o dominio nao estiver validado, os e-mails so podem ser enviados de `onboarding@resend.dev` para enderecos de teste.
+**Depois:**
+```tsx
+<Link to="/" className="block group">
+  <img 
+    src={logoVertical}
+    alt="Grow Up Bilingual School"
+    className="h-20 w-auto transition-transform group-hover:scale-105"
+  />
+</Link>
+```
 
 ---
 
-## Design do Modal
+### `src/components/layout/Header.tsx` (Drawer Mobile)
 
+**Antes (linha 192):**
+```tsx
+<span className="font-display text-lg font-bold">Menu</span>
+```
+
+**Depois:**
+```tsx
+<img 
+  src={logoHorizontal}
+  alt="Grow Up"
+  className="h-7 w-auto"
+/>
+```
+
+---
+
+## Resultado Visual Esperado
+
+### Header Desktop
 ```text
-╭─────────────────────────────────────────────╮
-│                      [X]                    │
-│                                             │
-│     📅  Agende sua visita gratuita         │
-│     Preencha os dados abaixo               │
-│                                             │
-│  ┌─────────────────────────────────────┐   │
-│  │ Nome completo                       │   │
-│  └─────────────────────────────────────┘   │
-│                                             │
-│  ┌─────────────────────────────────────┐   │
-│  │ Telefone/WhatsApp                   │   │
-│  └─────────────────────────────────────┘   │
-│                                             │
-│  ┌─────────────────────────────────────┐   │
-│  │ E-mail                              │   │
-│  └─────────────────────────────────────┘   │
-│                                             │
-│  ┌─────────────────────────────────────┐   │
-│  │ Idade da crianca       ▼            │   │
-│  └─────────────────────────────────────┘   │
-│                                             │
-│  ┌─────────────────────────────────────┐   │
-│  │ Periodo de interesse   ▼            │   │
-│  └─────────────────────────────────────┘   │
-│                                             │
-│  ╭─────────────────────────────────────╮   │
-│  │      🔴 Enviar Solicitacao          │   │
-│  ╰─────────────────────────────────────╯   │
-│                                             │
-╰─────────────────────────────────────────────╯
+┌────────────────────────────────────────────────────────┐
+│ [Bilingual School 🖐️ grow up]   Nav...   [Agendar]    │
+└────────────────────────────────────────────────────────┘
+```
+
+### Header Mobile
+```text
+┌──────────────────────────┐
+│ [BS 🖐️ grow up]      ☰  │
+└──────────────────────────┘
+```
+
+### Footer
+```text
+┌─────────────────────────────────────────┐
+│   Bilingual School                      │
+│       🖐️🖐️                             │
+│    grow up                              │
+│                                         │
+│   Descricao...                          │
+└─────────────────────────────────────────┘
 ```
 
 ---
 
-## Criterios de Aceite
+## Ordem de Implementacao
 
-- [ ] Modal abre ao clicar "Agendar Visita" em qualquer lugar do site
-- [ ] Formulario com 5 campos: nome, telefone, e-mail, idade, periodo
-- [ ] Validacao de campos antes de enviar
-- [ ] Loading state durante envio
-- [ ] Mensagem de sucesso apos envio
-- [ ] Botao "Falar no WhatsApp" apos sucesso
-- [ ] E-mail de confirmacao enviado ao lead
-- [ ] E-mail de notificacao enviado ao comercial
-- [ ] Modal fecha ao clicar fora ou no X
-- [ ] Animacoes suaves de entrada/saida
+1. Copiar `IMG_8076.png` para `src/assets/logo-horizontal.png`
+2. Copiar `IMG_8074.png` para `src/assets/logo-vertical.png`
+3. Atualizar `Header.tsx` com import do logo horizontal
+4. Atualizar `Footer.tsx` com import do logo vertical
+5. Atualizar drawer mobile no Header
+
+---
+
+## Observacoes
+
+- Os logos tem fundo transparente, funcionarao bem sobre qualquer cor
+- O logo horizontal e ideal para header pois mantem boa legibilidade em altura reduzida
+- O logo vertical funciona melhor no footer onde ha mais espaco vertical
+- Futuramente podemos criar versoes para favicon (so o icone das maos)
