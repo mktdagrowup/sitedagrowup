@@ -183,6 +183,19 @@ const Index = () => {
         <meta name="description" content="Escola bilíngue em Santo André com imersão em inglês do berçário ao 5º ano. Turmas reduzidas, período integral e metodologia que gera fluência real. Agende sua visita!" />
         <meta name="keywords" content="escola bilíngue Santo André, educação bilíngue, berçário bilíngue, educação infantil bilíngue, fundamental bilíngue, matrículas abertas" />
         <link rel="canonical" href="https://www.growupescola.com.br/" />
+        
+        {/* Open Graph */}
+        <meta property="og:title" content="Grow Up Escola Bilíngue em Santo André | Berçário ao Fundamental" />
+        <meta property="og:description" content="Seu filho fluente em inglês de forma natural. Escola bilíngue com imersão, turmas reduzidas e período integral." />
+        <meta property="og:url" content="https://www.growupescola.com.br/" />
+        <meta property="og:type" content="website" />
+        <meta property="og:image" content="https://growupescola.lovable.app/og-image.jpg" />
+        
+        {/* Twitter Card */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Grow Up Escola Bilíngue em Santo André" />
+        <meta name="twitter:description" content="Educação bilíngue com imersão em inglês do berçário ao 5º ano. Turmas reduzidas e fluência real." />
+        <meta name="twitter:image" content="https://growupescola.lovable.app/og-image.jpg" />
       </Helmet>
 
       {/* Hero Section */}

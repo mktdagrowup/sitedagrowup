@@ -86,6 +86,19 @@ export default function Contato() {
         />
         <meta name="keywords" content="agendar visita escola bilíngue, tour escola Santo André, matrícula escola bilíngue, contato grow up" />
         <link rel="canonical" href="https://www.growupescola.com.br/contato" />
+        
+        {/* Open Graph */}
+        <meta property="og:title" content="Agendar Visita Gratuita | Grow Up Escola Bilíngue" />
+        <meta property="og:description" content="Agende uma visita gratuita e conheça a Grow Up pessoalmente. Estrutura completa, metodologia bilíngue e vagas abertas em Santo André." />
+        <meta property="og:url" content="https://www.growupescola.com.br/contato" />
+        <meta property="og:type" content="website" />
+        <meta property="og:image" content="https://growupescola.lovable.app/og-image.jpg" />
+        
+        {/* Twitter Card */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Agendar Visita Gratuita | Grow Up Escola Bilíngue" />
+        <meta name="twitter:description" content="Visita gratuita à Grow Up. Conheça nossa metodologia bilíngue e estrutura em Santo André." />
+        <meta name="twitter:image" content="https://growupescola.lovable.app/og-image.jpg" />
       </Helmet>
 
       <Breadcrumbs items={[{ label: 'Agendar Visita' }]} />

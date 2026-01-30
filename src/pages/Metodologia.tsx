@@ -62,6 +62,19 @@ export default function Metodologia() {
         />
         <meta name="keywords" content="metodologia bilíngue, imersão em inglês, educação bilíngue imersiva, como funciona escola bilíngue" />
         <link rel="canonical" href="https://www.growupescola.com.br/metodologia" />
+        
+        {/* Open Graph */}
+        <meta property="og:title" content="Metodologia Bilíngue Imersiva | Grow Up" />
+        <meta property="og:description" content="Entenda como funciona a imersão bilíngue. Seu filho aprende inglês naturalmente, sem tradução, desenvolvendo fluência real." />
+        <meta property="og:url" content="https://www.growupescola.com.br/metodologia" />
+        <meta property="og:type" content="website" />
+        <meta property="og:image" content="https://growupescola.lovable.app/og-image.jpg" />
+        
+        {/* Twitter Card */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Metodologia Bilíngue Imersiva | Grow Up" />
+        <meta name="twitter:description" content="Imersão bilíngue: seu filho aprende inglês naturalmente, sem tradução, desenvolvendo fluência real." />
+        <meta name="twitter:image" content="https://growupescola.lovable.app/og-image.jpg" />
       </Helmet>
 
       <Breadcrumbs items={[{ label: 'Metodologia' }]} />

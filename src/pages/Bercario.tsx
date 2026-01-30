@@ -102,6 +102,19 @@ export default function Bercario() {
         />
         <meta name="keywords" content="berçário bilíngue Santo André, berçário em Santo André, creche bilíngue, maternal bilíngue, baby class" />
         <link rel="canonical" href="https://www.growupescola.com.br/bercario" />
+        
+        {/* Open Graph */}
+        <meta property="og:title" content="Berçário Bilíngue em Santo André | Grow Up" />
+        <meta property="og:description" content="Berçário com imersão em inglês para bebês de 4 meses a 2 anos. Cuidado individualizado, estimulação sensorial e equipe especializada." />
+        <meta property="og:url" content="https://www.growupescola.com.br/bercario" />
+        <meta property="og:type" content="website" />
+        <meta property="og:image" content="https://growupescola.lovable.app/og-image.jpg" />
+        
+        {/* Twitter Card */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Berçário Bilíngue em Santo André | Grow Up" />
+        <meta name="twitter:description" content="Berçário com imersão em inglês para bebês de 4 meses a 2 anos. Cuidado individualizado e equipe especializada." />
+        <meta name="twitter:image" content="https://growupescola.lovable.app/og-image.jpg" />
       </Helmet>
 
       <Breadcrumbs items={[{ label: 'Berçário' }]} />

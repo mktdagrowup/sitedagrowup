@@ -33,13 +33,26 @@ export default function Sobre() {
   return (
     <Layout>
       <Helmet>
-        <title>Sobre a Grow Up | Escola Bilíngue em [Cidade]</title>
+        <title>Sobre a Grow Up | Escola Bilíngue em Santo André</title>
         <meta 
           name="description" 
-          content="Conheça a história da Grow Up Escola Bilíngue, nossa missão, valores e a equipe apaixonada por educação que cuida do seu filho em [Cidade]." 
+          content="Conheça a história da Grow Up Escola Bilíngue, nossa missão, valores e a equipe apaixonada por educação que cuida do seu filho em Santo André." 
         />
-        <meta name="keywords" content="sobre grow up escola, história escola bilíngue, equipe pedagógica, missão escola" />
+        <meta name="keywords" content="sobre grow up escola, história escola bilíngue, equipe pedagógica, missão escola Santo André" />
         <link rel="canonical" href="https://www.growupescola.com.br/sobre" />
+        
+        {/* Open Graph */}
+        <meta property="og:title" content="Sobre a Grow Up | Escola Bilíngue em Santo André" />
+        <meta property="og:description" content="Conheça nossa história, missão e a equipe apaixonada por educação bilíngue que cuida do seu filho." />
+        <meta property="og:url" content="https://www.growupescola.com.br/sobre" />
+        <meta property="og:type" content="website" />
+        <meta property="og:image" content="https://growupescola.lovable.app/og-image.jpg" />
+        
+        {/* Twitter Card */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Sobre a Grow Up | Escola Bilíngue em Santo André" />
+        <meta name="twitter:description" content="Conheça nossa história, missão e equipe apaixonada por educação bilíngue." />
+        <meta name="twitter:image" content="https://growupescola.lovable.app/og-image.jpg" />
       </Helmet>
 
       <Breadcrumbs items={[{ label: 'Sobre' }]} />
