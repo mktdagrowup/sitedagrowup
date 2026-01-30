@@ -83,7 +83,7 @@ export function SectionSplit({
                   <img
                     src={imageSrc}
                     alt={imageAlt}
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover object-top"
                     loading="lazy"
                   />
                 ) : (
