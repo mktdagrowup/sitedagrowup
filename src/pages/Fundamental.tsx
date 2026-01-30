@@ -13,15 +13,31 @@ import { BookOpen, Globe, Brain, Trophy, Target, Users } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 // Imagens do Fundamental
-import fundamentalMatematica from '@/assets/escola/fundamental-matematica.jpg';
-import salaFundamental01 from '@/assets/escola/sala-fundamental-01.jpg';
-import salaFundamental02 from '@/assets/escola/sala-fundamental-02.jpg';
+import fundamentalArtePintura from '@/assets/escola/fundamental-arte-pintura.jpg';
+import fundamentalLeituraMeninas from '@/assets/escola/fundamental-leitura-meninas.jpg';
+import fundamentalLeituraMeninos from '@/assets/escola/fundamental-leitura-meninos.jpg';
+import fundamentalAreia from '@/assets/escola/fundamental-areia.jpg';
+import fundamentalAmigas from '@/assets/escola/fundamental-amigas.jpg';
+import fundamentalAmigosRecreio from '@/assets/escola/fundamental-amigos-recreio.jpg';
+import fundamentalProjetoLeitura from '@/assets/escola/fundamental-projeto-leitura.jpg';
+import fundamentalFutsal from '@/assets/escola/fundamental-futsal.jpg';
+import fundamentalCiencias from '@/assets/escola/fundamental-ciencias.jpg';
 
 // Imagens para o Hero Carousel do Fundamental
 const heroFundamentalImages = [
-  { src: fundamentalMatematica, alt: 'Alunos do fundamental em atividade de matemática' },
-  { src: salaFundamental01, alt: 'Sala de aula do Fundamental' },
-  { src: salaFundamental02, alt: 'Ambiente de aprendizado do Fundamental' },
+  { src: fundamentalArtePintura, alt: 'Alunos do fundamental em atividade de arte e pintura' },
+  { src: fundamentalLeituraMeninos, alt: 'Alunos lendo livro juntos no pátio' },
+  { src: fundamentalFutsal, alt: 'Time de futsal da escola com professor' },
+];
+
+// Galeria do Fundamental
+const galeriaFundamental = [
+  { src: fundamentalArtePintura, alt: 'Alunos em atividade de arte e pintura', category: 'arte' },
+  { src: fundamentalLeituraMeninas, alt: 'Alunas lendo juntas', category: 'leitura' },
+  { src: fundamentalLeituraMeninos, alt: 'Alunos lendo livro juntos', category: 'leitura' },
+  { src: fundamentalCiencias, alt: 'Aluna em experimento de ciências', category: 'ciências' },
+  { src: fundamentalProjetoLeitura, alt: 'Turma em projeto de leitura ao ar livre', category: 'projetos' },
+  { src: fundamentalFutsal, alt: 'Time de futsal da escola', category: 'esportes' },
 ];
 
 const diferenciaisFundamental = [
@@ -148,9 +164,11 @@ export default function Fundamental() {
               transition={{ duration: 0.5, delay: 0.2 }}
               className="aspect-[4/3] overflow-hidden rounded-3xl bg-muted shadow-lg"
             >
-              <div className="flex h-full w-full items-center justify-center text-muted-foreground">
-                [Imagem: alunos do Fundamental em atividade]
-              </div>
+              <img 
+                src={fundamentalCiencias} 
+                alt="Aluna em experimento de ciências com professor"
+                className="h-full w-full object-cover"
+              />
             </motion.div>
           </div>
         </div>
@@ -244,7 +262,7 @@ export default function Fundamental() {
       </section>
 
       <WaveDivider color="white" />
-      <GaleriaPreview title="Nossos espaços do Fundamental" />
+      <GaleriaPreview title="Nossos espaços do Fundamental" images={galeriaFundamental} />
 
       <WaveDivider color="blue" />
       <DepoimentosCarousel title="Famílias do Fundamental I" />
