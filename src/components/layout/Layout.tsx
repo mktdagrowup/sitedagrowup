@@ -14,7 +14,7 @@ export function Layout({ children }: LayoutProps) {
       <Header />
       {/* pt-14 mobile (56px header), pt-20 desktop (80px header) */}
       {/* pb-24 mobile for BottomActionBar, pb-0 desktop */}
-      <main className="flex-1 pt-14 lg:pt-20 pb-24 md:pb-0">
+      <main className="flex-1 pb-24 md:pb-0">
         {children}
       </main>
       <Footer />
