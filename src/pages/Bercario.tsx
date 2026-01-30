@@ -23,6 +23,15 @@ import bercarioEspelho from '@/assets/escola/bercario-espelho.jpg';
 import bercarioAtividadeColetiva from '@/assets/escola/bercario-atividade-coletiva.jpg';
 import bercarioProfessora from '@/assets/escola/bercario-professora.jpg';
 import bercarioAranha from '@/assets/escola/bercario-aranha.jpg';
+import bercarioMotor from '@/assets/escola/bercario-motor.jpg';
+import bercarioPinturaGrupo from '@/assets/escola/bercario-pintura-grupo.jpg';
+
+// Imagens para o Hero Carousel do Berçário
+const heroBercarioImages = [
+  { src: bercarioPiscinaBolinhas, alt: 'Bebê brincando na piscina de bolinhas coloridas' },
+  { src: bercarioMotor, alt: 'Bebê em atividade de coordenação motora' },
+  { src: bercarioPinturaGrupo, alt: 'Bebês em atividade de pintura em grupo' },
+];
 
 // Galeria do berçário - bebês em atividades reais
 const galeriaBercario = [
@@ -108,6 +117,7 @@ export default function Bercario() {
         subheadline="Ambiente seguro e acolhedor onde seu bebê recebe estimulação bilíngue natural, cuidado individualizado e atenção de uma equipe especializada em primeira infância."
         ctaText="Agendar Visita ao Berçário"
         ctaHref="/contato"
+        images={heroBercarioImages}
         imageAlt="Bebês em ambiente acolhedor do berçário bilíngue Grow Up"
         accentColor="green"
       />

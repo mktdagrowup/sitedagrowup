@@ -12,6 +12,18 @@ import { Helmet } from 'react-helmet-async';
 import { BookOpen, Globe, Brain, Trophy, Target, Users } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
+// Imagens do Fundamental
+import fundamentalMatematica from '@/assets/escola/fundamental-matematica.jpg';
+import salaFundamental01 from '@/assets/escola/sala-fundamental-01.jpg';
+import salaFundamental02 from '@/assets/escola/sala-fundamental-02.jpg';
+
+// Imagens para o Hero Carousel do Fundamental
+const heroFundamentalImages = [
+  { src: fundamentalMatematica, alt: 'Alunos do fundamental em atividade de matemática' },
+  { src: salaFundamental01, alt: 'Sala de aula do Fundamental' },
+  { src: salaFundamental02, alt: 'Ambiente de aprendizado do Fundamental' },
+];
+
 const diferenciaisFundamental = [
   { icon: Globe, title: 'Fluência bilíngue real', description: 'Ao final do 5º ano, seu filho terá fluência para conversar, ler e escrever em inglês com naturalidade.' },
   { icon: BookOpen, title: 'Currículo BNCC + internacional', description: 'Todo o conteúdo exigido pelo MEC, integrado com metodologias de ensino bilíngue reconhecidas mundialmente.' },
@@ -81,6 +93,7 @@ export default function Fundamental() {
         subheadline="Currículo completo alinhado à BNCC, integrado com metodologia bilíngue que desenvolve fluência real em inglês e prepara seu filho para o futuro."
         ctaText="Agendar Visita"
         ctaHref="/contato"
+        images={heroFundamentalImages}
         imageAlt="Alunos do Fundamental I em sala de aula bilíngue Grow Up"
         accentColor="blue"
       />

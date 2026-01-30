@@ -19,6 +19,14 @@ import infantilLeituraMeninas from '@/assets/escola/infantil-leitura-meninas.jpg
 import infantilLeituraMeninos from '@/assets/escola/infantil-leitura-meninos.jpg';
 import infantilAreia from '@/assets/escola/infantil-areia.jpg';
 import infantilAmigas from '@/assets/escola/infantil-amigas.jpg';
+import infantilArteExterna from '@/assets/escola/infantil-arte-externa.jpg';
+
+// Imagens para o Hero Carousel da Educação Infantil
+const heroInfantilImages = [
+  { src: infantilLego, alt: 'Crianças montando LEGO em atividade criativa' },
+  { src: infantilArte, alt: 'Alunos em atividade de arte na sala' },
+  { src: infantilAmigas, alt: 'Amigas brincando juntas' },
+];
 
 // Galeria da Educação Infantil
 const galeriaInfantil = [
@@ -106,6 +114,7 @@ export default function EducacaoInfantil() {
         subheadline="Seu filho aprende inglês naturalmente enquanto desenvolve habilidades sociais, emocionais e cognitivas através do brincar, da arte e da descoberta."
         ctaText="Agendar Visita"
         ctaHref="/contato"
+        images={heroInfantilImages}
         imageAlt="Crianças em atividade na Educação Infantil bilíngue Grow Up"
         accentColor="sky"
       />
