@@ -1,87 +1,146 @@
 
-# Plano: Adicionar Vermelho na Tipografia
+
+# Plano: Padronizar Cores da Marca nos Títulos
 
 ## Contexto
-O vermelho é uma das cores principais do logo da Grow Up (uma das mãos é vermelha), mas atualmente essa cor **não está sendo utilizada em nenhum título** do site. As outras três cores da marca (azul, verde e amarelo) já estão aplicadas nos headings, mas o vermelho está ausente, diminuindo a energia visual e a conexão com a identidade da marca.
-
-## Estratégia de Aplicação
-Adicionar `text-brand-red` em palavras-chave estratégicas que transmitam:
-- **Energia e ação**: palavras que indicam movimento, crescimento, transformação
-- **Destaque principal**: palavras importantes que merecem chamar atenção
-- **Equilíbrio visual**: distribuir o vermelho de forma harmoniosa pelo site
+O usuário quer que **todos os títulos** usem exclusivamente as 4 cores do logo Grow Up: vermelho, verde, azul e amarelo. Além disso, o degradê (`gradient-brand`) em "dois idiomas" deve ser removido e substituído por uma cor sólida da marca.
 
 ---
 
-## Alterações por Página
+## Alterações por Arquivo
 
 ### 1. Homepage (`src/pages/Index.tsx`)
 
-| Seção | Título Atual | Nova Versão |
-|-------|--------------|-------------|
-| Hero | `<span className="text-brand-blue">futuro</span>` | Manter |
-| Ciclos | `Educação <span className="text-brand-blue">bilíngue</span> para <span className="text-brand-green">cada fase</span>` | `Educação <span className="text-brand-blue">bilíngue</span> para <span className="text-brand-red">cada fase</span>` |
-| Diferenciais | `Por que famílias <span className="text-brand-green">escolhem</span> a <span className="text-brand-blue">Grow Up</span>` | `Por que famílias <span className="text-brand-red">escolhem</span> a <span className="text-brand-blue">Grow Up</span>` |
-| Depoimentos | `O que dizem as <span className="text-brand-yellow">famílias</span> Grow Up` | Manter amarelo |
+| Seção | Antes | Depois |
+|-------|-------|--------|
+| Hero | `<span className="gradient-brand">dois idiomas</span>` | `<span className="text-brand-yellow">dois idiomas</span>` |
+
+O degradê será removido e substituído por amarelo, mantendo harmonia com o azul de "futuro".
+
+---
 
 ### 2. Berçário (`src/pages/Bercario.tsx`)
 
-| Seção | Título Atual | Nova Versão |
-|-------|--------------|-------------|
-| Proposta | `O melhor <span className="text-brand-green">começo</span>` | `O melhor <span className="text-brand-red">começo</span>` |
-| Rotina | `Um dia no <span className="text-brand-green">Berçário</span>` | Manter verde (identidade do ciclo) |
+| Seção | Antes | Depois |
+|-------|-------|--------|
+| Hero | Título ok, mas verificar consistência | Manter as cores existentes (verde, amarelo) |
+| Proposta | `<span className="text-brand-red">começo</span>` e `<span className="text-brand-blue">bilíngue</span>` | Já correto |
+| Rotina | `<span className="text-brand-green">Berçário</span>` | Já correto |
+
+Nenhuma alteração necessária nesta página.
+
+---
 
 ### 3. Educação Infantil (`src/pages/EducacaoInfantil.tsx`)
 
-| Seção | Título Atual | Nova Versão |
-|-------|--------------|-------------|
-| Proposta | `A <span className="text-brand-blue">base</span> que define o <span className="text-brand-green">futuro</span>` | `A <span className="text-brand-red">base</span> que define o <span className="text-brand-green">futuro</span>` |
+| Seção | Antes | Depois |
+|-------|-------|--------|
+| Proposta | `<span className="text-brand-red">base</span>` e `<span className="text-brand-green">futuro</span>` | Já correto |
+| Rotina | `<span className="text-brand-yellow">Educação Infantil</span>` | Já correto |
+
+Nenhuma alteração necessária nesta página.
+
+---
 
 ### 4. Fundamental (`src/pages/Fundamental.tsx`)
 
-| Seção | Título Atual | Nova Versão |
-|-------|--------------|-------------|
-| Proposta | `<span className="text-brand-yellow">Excelência</span> acadêmica em <span className="text-brand-blue">dois idiomas</span>` | `<span className="text-brand-red">Excelência</span> acadêmica em <span className="text-brand-blue">dois idiomas</span>` |
+| Seção | Antes | Depois |
+|-------|-------|--------|
+| Hero | Cores ok (azul, verde) | Manter |
+| Proposta | `<span className="text-brand-red">Excelência</span>` e `<span className="text-brand-blue">dois idiomas</span>` | Já correto |
+| Grade Curricular | `<span className="text-brand-blue">bilíngue</span>` | Já correto |
+
+Nenhuma alteração necessária nesta página.
+
+---
 
 ### 5. Metodologia (`src/pages/Metodologia.tsx`)
 
-| Seção | Título Atual | Nova Versão |
-|-------|--------------|-------------|
-| Como funciona | `Como funciona na prática?` | `Como funciona na <span className="text-brand-red">prática</span>?` |
-
-### 6. Componente SectionSplit (`src/components/shared/SectionSplit.tsx`)
-
-A seção de metodologia na home usa:
-- `Bilíngue <span className="text-brand-yellow">imersivo</span>: seu filho <span className="text-brand-green">vive</span> o inglês`
-
-Nova versão:
-- `Bilíngue <span className="text-brand-yellow">imersivo</span>: seu filho <span className="text-brand-red">vive</span> o inglês`
+| Seção | Antes | Depois |
+|-------|-------|--------|
+| Bilinguismo | `O que é educação bilíngue imersiva?` (sem cor) | `O que é <span className="text-brand-blue">educação bilíngue</span> imersiva?` |
+| Como funciona | `<span className="text-brand-red">prática</span>` | Já correto |
+| Comparativo | `Escola bilíngue vs. Curso de inglês` (sem cor) | `Escola <span className="text-brand-green">bilíngue</span> vs. Curso de <span className="text-brand-yellow">inglês</span>` |
+| Resultados | `Resultados comprovados` (sem cor) | `Resultados <span className="text-brand-red">comprovados</span>` |
 
 ---
 
-## Resumo da Distribuição de Cores nos Títulos
+### 6. Sobre (`src/pages/Sobre.tsx`)
 
-| Cor | Palavras-chave |
-|-----|----------------|
-| **Azul** | bilíngue, futuro, Grow Up, dois idiomas |
-| **Verde** | fase, fluência, Berçário (ciclo), futuro, base |
-| **Amarelo** | famílias, integral, imersivo, Educação Infantil |
-| **Vermelho (NOVO)** | começo, escolhem, vive, excelência, prática, base |
+| Seção | Antes | Depois |
+|-------|-------|--------|
+| Missão | `Formando cidadãos globais desde a infância` (sem cor) | `Formando <span className="text-brand-blue">cidadãos globais</span> desde a infância` |
+| Timeline | `Nossa trajetória` (sem cor) | `Nossa <span className="text-brand-green">trajetória</span>` |
+| Equipe | `Nossa equipe` (sem cor) | `Nossa <span className="text-brand-yellow">equipe</span>` |
 
 ---
 
-## Arquivos a Modificar
+### 7. Estrutura (`src/pages/Estrutura.tsx`)
 
-1. `src/pages/Index.tsx` - 2 alterações
-2. `src/pages/Bercario.tsx` - 1 alteração
-3. `src/pages/EducacaoInfantil.tsx` - 1 alteração
-4. `src/pages/Fundamental.tsx` - 1 alteração
-5. `src/pages/Metodologia.tsx` - 1 alteração
+| Seção | Antes | Depois |
+|-------|-------|--------|
+| Visão Geral | `Espaços que inspiram` (sem cor) | `<span className="text-brand-blue">Espaços</span> que inspiram` |
+| Ambientes | `Nossos ambientes` (sem cor) | `Nossos <span className="text-brand-green">ambientes</span>` |
+| Galeria | `Galeria de fotos` (sem cor) | `<span className="text-brand-yellow">Galeria</span> de fotos` |
+| Como Chegar | `Como chegar` (sem cor) | `Como <span className="text-brand-red">chegar</span>` |
+
+---
+
+### 8. Contato (`src/pages/Contato.tsx`)
+
+| Seção | Antes | Depois |
+|-------|-------|--------|
+| Hero | `<span className="text-brand-green">visita</span>` e `<span className="text-brand-blue">gratuita</span>` | Já correto |
+| Região | `<span className="text-brand-blue">região</span>` e `<span className="text-brand-green">Santo André</span>` | Já correto |
+
+Nenhuma alteração necessária nesta página.
+
+---
+
+### 9. Componentes Compartilhados
+
+**GridDiferenciais** (recebe título via props - já colorido nas chamadas)
+- Sem alteração necessária no componente
+
+**GaleriaPreview** (recebe título via props)
+- Sem alteração necessária no componente
+
+**FAQAccordion** (título simples)
+- Título é passado como string, sem necessidade de cores
+
+**CTASection** (título simples)
+- Headline é passado como string, não recebe cores
+
+---
+
+## Resumo de Arquivos a Modificar
+
+| Arquivo | Alterações |
+|---------|------------|
+| `src/pages/Index.tsx` | 1 (remover gradient-brand) |
+| `src/pages/Metodologia.tsx` | 3 (adicionar cores em 3 títulos) |
+| `src/pages/Sobre.tsx` | 3 (adicionar cores em 3 títulos) |
+| `src/pages/Estrutura.tsx` | 4 (adicionar cores em 4 títulos) |
+
+**Total: 11 alterações em 4 arquivos**
+
+---
+
+## Distribuição Final das Cores
+
+| Cor | Uso Principal |
+|-----|---------------|
+| **Azul** | bilíngue, futuro, dois idiomas, Grow Up, espaços, cidadãos globais |
+| **Verde** | começo, fluência, trajetória, Santo André, ambientes, bilíngue (comparativo) |
+| **Amarelo** | famílias, integral, imersivo, equipe, galeria, inglês (comparativo) |
+| **Vermelho** | escolhem, vive, excelência, prática, comprovados, chegar |
 
 ---
 
 ## Resultado Esperado
 
-- O vermelho aparece de forma equilibrada em todas as páginas principais
-- A identidade visual fica mais fiel ao logo com as 4 cores presentes
-- O site ganha mais "vida" e energia com o vermelho estrategicamente posicionado
-- O contraste visual aumenta, tornando os títulos mais dinâmicos
+- Nenhum título importante terá texto preto puro - todos usarão cores da marca
+- O degradê será removido, mantendo apenas cores sólidas
+- Visual mais consistente e fiel à identidade do logo Grow Up
+- As 4 cores aparecerão equilibradas em todo o site
+
