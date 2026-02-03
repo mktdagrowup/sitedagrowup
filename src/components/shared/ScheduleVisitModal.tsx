@@ -44,9 +44,10 @@ const childAgeOptions = [
 ];
 
 const periodOptions = [
-  { value: 'manha', label: 'Manhã (8h - 12h)' },
-  { value: 'tarde', label: 'Tarde (14h - 17h)' },
-  { value: 'integral', label: 'Integral (7h - 19h)' },
+  { value: 'manha', label: 'Manhã (7h às 12h30)' },
+  { value: 'tarde', label: 'Tarde (13h às 18h)' },
+  { value: 'semi-integral', label: 'Semi-integral (7h às 15h30)' },
+  { value: 'integral', label: 'Integral (7h às 19h)' },
 ];
 
 const whatsappNumber = '5511939466440';

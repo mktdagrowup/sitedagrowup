@@ -216,9 +216,10 @@ export function MultiStepForm({ onSubmit }: MultiStepFormProps) {
                 }`}
               >
                 <option value="">Selecione...</option>
-                <option value="manha">Manhã (8h - 12h)</option>
-                <option value="tarde">Tarde (14h - 17h)</option>
-                <option value="qualquer">Qualquer horário</option>
+                <option value="manha">Manhã (7h às 12h30)</option>
+                <option value="tarde">Tarde (13h às 18h)</option>
+                <option value="semi-integral">Semi-integral (7h às 15h30)</option>
+                <option value="integral">Integral (7h às 19h)</option>
               </select>
               {errors.preferredTime && (
                 <p className="mt-1 text-sm text-destructive">{errors.preferredTime}</p>
