@@ -4,9 +4,12 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { ArrowRight, ArrowLeft, Check, Loader2 } from 'lucide-react';
+import { supabase } from '@/integrations/supabase/client';
+import { toast } from '@/components/ui/use-toast';
 
 interface FormData {
   name: string;
+  email: string;
   whatsapp: string;
   childAge: string;
   preferredTime: string;
@@ -16,12 +19,39 @@ interface MultiStepFormProps {
   onSubmit?: (data: FormData) => void;
 }
 
+const getChildAgeLabel = (value: string): string => {
+  const options: Record<string, string> = {
+    'bercario': 'Berçário (0-2 anos)',
+    'infantil-1': 'Infantil 1 (2-3 anos)',
+    'infantil-2': 'Infantil 2 (3-4 anos)',
+    'infantil-3': 'Infantil 3 (4-5 anos)',
+    'infantil-4': 'Infantil 4 (5-6 anos)',
+    '1-ano': '1º Ano (6-7 anos)',
+    '2-ano': '2º Ano (7-8 anos)',
+    '3-ano': '3º Ano (8-9 anos)',
+    '4-ano': '4º Ano (9-10 anos)',
+    '5-ano': '5º Ano (10-11 anos)',
+  };
+  return options[value] || value;
+};
+
+const getPreferredTimeLabel = (value: string): string => {
+  const options: Record<string, string> = {
+    'manha': 'Manhã (7h às 12h30)',
+    'tarde': 'Tarde (13h às 18h)',
+    'semi-integral': 'Semi-integral (7h às 15h30)',
+    'integral': 'Integral (7h às 19h)',
+  };
+  return options[value] || value;
+};
+
 export function MultiStepForm({ onSubmit }: MultiStepFormProps) {
   const [step, setStep] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [formData, setFormData] = useState<FormData>({
     name: '',
+    email: '',
     whatsapp: '',
     childAge: '',
     preferredTime: '',
@@ -32,6 +62,11 @@ export function MultiStepForm({ onSubmit }: MultiStepFormProps) {
     const newErrors: Partial<FormData> = {};
     if (!formData.name.trim()) {
       newErrors.name = 'Nome é obrigatório';
+    }
+    if (!formData.email.trim()) {
+      newErrors.email = 'E-mail é obrigatório';
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+      newErrors.email = 'E-mail inválido';
     }
     if (!formData.whatsapp.trim()) {
       newErrors.whatsapp = 'WhatsApp é obrigatório';
@@ -63,10 +98,32 @@ export function MultiStepForm({ onSubmit }: MultiStepFormProps) {
   const handleSubmit = async () => {
     if (validateStep2()) {
       setIsSubmitting(true);
-      await new Promise((resolve) => setTimeout(resolve, 1500));
-      setIsSubmitting(false);
-      setIsSuccess(true);
-      onSubmit?.(formData);
+
+      try {
+        const { error } = await supabase.functions.invoke('send-lead-emails', {
+          body: {
+            name: formData.name.trim(),
+            phone: formData.whatsapp.replace(/\D/g, ''),
+            email: formData.email.trim().toLowerCase(),
+            childAge: getChildAgeLabel(formData.childAge),
+            preferredPeriod: getPreferredTimeLabel(formData.preferredTime),
+          },
+        });
+
+        if (error) throw error;
+
+        setIsSuccess(true);
+        onSubmit?.(formData);
+      } catch (error) {
+        console.error('Erro ao enviar:', error);
+        toast({
+          title: 'Erro ao enviar',
+          description: 'Ocorreu um problema ao enviar sua solicitação. Tente novamente.',
+          variant: 'destructive',
+        });
+      } finally {
+        setIsSubmitting(false);
+      }
     }
   };
 
@@ -146,6 +203,21 @@ export function MultiStepForm({ onSubmit }: MultiStepFormProps) {
               />
               {errors.name && (
                 <p className="mt-1 text-sm text-destructive">{errors.name}</p>
+              )}
+            </div>
+
+            <div>
+              <Label htmlFor="email" className="text-foreground font-medium">Seu e-mail</Label>
+              <Input
+                id="email"
+                type="email"
+                placeholder="seuemail@exemplo.com"
+                value={formData.email}
+                onChange={(e) => handleInputChange('email', e.target.value)}
+                className={`mt-2 rounded-xl h-14 text-base ${errors.email ? 'border-destructive' : ''}`}
+              />
+              {errors.email && (
+                <p className="mt-1 text-sm text-destructive">{errors.email}</p>
               )}
             </div>
 

@@ -51,7 +51,7 @@ const handler = async (req: Request): Promise<Response> => {
     const [leadEmailResult, commercialEmailResult] = await Promise.all([
       // Email to Lead
       resend.emails.send({
-        from: "Grow Up Escola <onboarding@resend.dev>",
+        from: "Grow Up Escola <naoresponda@growupescola.com.br>",
         to: [email],
         subject: "Recebemos sua solicitação de visita! 📅",
         html: `
@@ -109,7 +109,7 @@ const handler = async (req: Request): Promise<Response> => {
 
       // Email to Commercial Team
       resend.emails.send({
-        from: "Site Grow Up <onboarding@resend.dev>",
+        from: "Site Grow Up <site@growupescola.com.br>",
         to: ["contato@growupescola.com.br"],
         subject: `🎯 Novo Lead - ${name}`,
         html: `
