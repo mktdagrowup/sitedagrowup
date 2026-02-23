@@ -20,9 +20,15 @@ import infantilLeituraMeninos from '@/assets/escola/infantil-leitura-meninos.jpg
 import infantilAreia from '@/assets/escola/infantil-areia.jpg';
 import infantilAmigas from '@/assets/escola/infantil-amigas.jpg';
 import infantilArteExterna from '@/assets/escola/infantil-arte-externa.jpg';
+import infantilLeituraEstante from '@/assets/escola/infantil-leitura-estante.jpg';
+import infantilPinturaBalao from '@/assets/escola/infantil-pintura-balao.jpg';
+import infantilPonteCordas from '@/assets/escola/infantil-ponte-cordas.jpg';
+import infantilBlocosMadeira from '@/assets/escola/infantil-blocos-madeira.jpg';
+import infantilLetraGrama from '@/assets/escola/infantil-letra-grama.jpg';
 
 // Imagens para o Hero Carousel da Educação Infantil
 const heroInfantilImages = [
+  { src: infantilLeituraEstante, alt: 'Crianças lendo livros na estante circular' },
   { src: infantilLego, alt: 'Crianças montando LEGO em atividade criativa' },
   { src: infantilArte, alt: 'Alunos em atividade de arte na sala' },
   { src: infantilAmigas, alt: 'Amigas brincando juntas' },
@@ -30,12 +36,12 @@ const heroInfantilImages = [
 
 // Galeria da Educação Infantil
 const galeriaInfantil = [
+  { src: infantilLeituraEstante, alt: 'Crianças lendo livros na estante circular', category: 'leitura' },
   { src: infantilLego, alt: 'Crianças montando LEGO em atividade criativa', category: 'criatividade' },
-  { src: infantilArte, alt: 'Alunos em atividade de arte na sala', category: 'arte' },
-  { src: infantilLeituraMeninas, alt: 'Alunas lendo juntas no pátio', category: 'leitura' },
-  { src: infantilLeituraMeninos, alt: 'Alunos lendo livro juntos', category: 'leitura' },
-  { src: infantilAreia, alt: 'Criança brincando na areia feliz', category: 'brincadeiras' },
-  { src: infantilAmigas, alt: 'Amigas brincando juntas', category: 'socialização' },
+  { src: infantilPinturaBalao, alt: 'Criança com balão e tinta roxa em atividade de arte', category: 'arte' },
+  { src: infantilPonteCordas, alt: 'Crianças na ponte de cordas do playground', category: 'playground' },
+  { src: infantilBlocosMadeira, alt: 'Crianças com blocos de madeira e livro', category: 'projetos' },
+  { src: infantilLetraGrama, alt: 'Crianças formando letra S na grama', category: 'convivência' },
 ];
 
 const rotinaInfantil = [

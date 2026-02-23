@@ -35,6 +35,11 @@ import fachadaPlayground from '@/assets/escola/fachada-playground.jpg';
 import refeitorio from '@/assets/escola/refeitorio.jpg';
 import playgroundCavalinhos from '@/assets/escola/playground-cavalinhos.jpg';
 
+// Novas imagens
+import bercarioBebeTapete from '@/assets/escola/bercario-bebe-tapete.jpg';
+import infantilLetraGrama from '@/assets/escola/infantil-letra-grama.jpg';
+import infantilPlaygroundEscorregador from '@/assets/escola/infantil-playground-escorregador.jpg';
+
 // Imagens dos Cards de Ciclos
 import bercarioSala from '@/assets/escola/bercario-sala-01.jpg';
 import salaInfantil from '@/assets/escola/sala-infantil.jpg';
@@ -46,6 +51,9 @@ import metodologiaApresentacao from '@/assets/escola/metodologia-apresentacao.jp
 const allHeroImages = [
 // Berçário
 {
+  src: bercarioBebeTapete,
+  alt: 'Bebê sorrindo no tapete verde do berçário'
+}, {
   src: bercarioMotor,
   alt: 'Bebê em atividade de coordenação motora no berçário'
 }, {
@@ -57,14 +65,17 @@ const allHeroImages = [
 },
 // Educação Infantil
 {
+  src: infantilLetraGrama,
+  alt: 'Crianças formando letra S na grama'
+}, {
+  src: infantilPlaygroundEscorregador,
+  alt: 'Crianças brincando no playground'
+}, {
   src: infantilLego,
   alt: 'Crianças montando LEGO em atividade criativa'
 }, {
   src: infantilArte,
   alt: 'Alunos em atividade de arte na sala'
-}, {
-  src: infantilAreia,
-  alt: 'Criança brincando na areia'
 }, {
   src: infantilAmigas,
   alt: 'Amigas brincando juntas'
