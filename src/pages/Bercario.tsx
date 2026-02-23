@@ -25,9 +25,12 @@ import bercarioProfessora from '@/assets/escola/bercario-professora.jpg';
 import bercarioAranha from '@/assets/escola/bercario-aranha.jpg';
 import bercarioMotor from '@/assets/escola/bercario-motor.jpg';
 import bercarioPinturaGrupo from '@/assets/escola/bercario-pintura-grupo.jpg';
+import bercarioBebeTapete from '@/assets/escola/bercario-bebe-tapete.jpg';
+import bercarioBrincadeiraChao from '@/assets/escola/bercario-brincadeira-chao.jpg';
 
 // Imagens para o Hero Carousel do Berçário
 const heroBercarioImages = [
+  { src: bercarioBebeTapete, alt: 'Bebê sorrindo no tapete verde do berçário' },
   { src: bercarioPiscinaBolinhas, alt: 'Bebê brincando na piscina de bolinhas coloridas' },
   { src: bercarioMotor, alt: 'Bebê em atividade de coordenação motora' },
   { src: bercarioPinturaGrupo, alt: 'Bebês em atividade de pintura em grupo' },
@@ -35,12 +38,12 @@ const heroBercarioImages = [
 
 // Galeria do berçário - bebês em atividades reais
 const galeriaBercario = [
+  { src: bercarioBebeTapete, alt: 'Bebê sorrindo no tapete verde do berçário', category: 'acolhimento' },
   { src: bercarioPiscinaBolinhas, alt: 'Bebê brincando na piscina de bolinhas coloridas', category: 'brincadeiras' },
   { src: bercarioAtividadeColetiva, alt: 'Bebês em atividade de pintura coletiva', category: 'atividades' },
+  { src: bercarioBrincadeiraChao, alt: 'Crianças pequenas brincando sentadas no chão', category: 'brincadeiras' },
   { src: bercarioPinturaAzul, alt: 'Bebê em atividade sensorial com tinta', category: 'sensorial' },
   { src: bercarioEspelho, alt: 'Bebê explorando espelho com colegas', category: 'exploração' },
-  { src: bercarioAranha, alt: 'Bebê em atividade de coordenação motora', category: 'motor' },
-  { src: bercarioProfessora, alt: 'Professora auxiliando bebê em atividade de pintura', category: 'cuidado' },
 ];
 
 const rotinaBercario = [

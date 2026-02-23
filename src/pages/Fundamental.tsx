@@ -22,9 +22,12 @@ import fundamentalAmigosRecreio from '@/assets/escola/fundamental-amigos-recreio
 import fundamentalProjetoLeitura from '@/assets/escola/fundamental-projeto-leitura.jpg';
 import fundamentalFutsal from '@/assets/escola/fundamental-futsal.jpg';
 import fundamentalCiencias from '@/assets/escola/fundamental-ciencias.jpg';
+import fundamentalMeninaPintura from '@/assets/escola/fundamental-menina-pintura.jpg';
+import fundamentalAreiaAzul from '@/assets/escola/fundamental-areia-azul.jpg';
 
 // Imagens para o Hero Carousel do Fundamental
 const heroFundamentalImages = [
+  { src: fundamentalMeninaPintura, alt: 'Menina com rosto pintado sorrindo no recreio' },
   { src: fundamentalArtePintura, alt: 'Alunos do fundamental em atividade de arte e pintura' },
   { src: fundamentalLeituraMeninos, alt: 'Alunos lendo livro juntos no pátio' },
   { src: fundamentalFutsal, alt: 'Time de futsal da escola com professor' },
@@ -32,11 +35,11 @@ const heroFundamentalImages = [
 
 // Galeria do Fundamental
 const galeriaFundamental = [
+  { src: fundamentalMeninaPintura, alt: 'Menina com rosto pintado sorrindo', category: 'recreio' },
   { src: fundamentalArtePintura, alt: 'Alunos em atividade de arte e pintura', category: 'arte' },
   { src: fundamentalLeituraMeninas, alt: 'Alunas lendo juntas', category: 'leitura' },
-  { src: fundamentalLeituraMeninos, alt: 'Alunos lendo livro juntos', category: 'leitura' },
   { src: fundamentalCiencias, alt: 'Aluna em experimento de ciências', category: 'ciências' },
-  { src: fundamentalProjetoLeitura, alt: 'Turma em projeto de leitura ao ar livre', category: 'projetos' },
+  { src: fundamentalAreiaAzul, alt: 'Criança brincando na areia', category: 'playground' },
   { src: fundamentalFutsal, alt: 'Time de futsal da escola', category: 'esportes' },
 ];
 
