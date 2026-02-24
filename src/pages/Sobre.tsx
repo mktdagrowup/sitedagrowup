@@ -7,6 +7,7 @@ import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
 import { Heart, Target, Eye, Users } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import institucionalAluna from '@/assets/escola/institucional-aluna-sorrindo.jpg';
 
 const valores = [
   { icon: Heart, title: 'Acolhimento', description: 'Cada criança é única e merece ser vista, ouvida e respeitada em seu tempo e individualidade.' },
@@ -105,9 +106,12 @@ export default function Sobre() {
               transition={{ duration: 0.5, delay: 0.2 }}
               className="aspect-[4/3] overflow-hidden rounded-2xl bg-muted"
             >
-              <div className="flex h-full w-full items-center justify-center text-muted-foreground">
-                [Imagem institucional - fundadores ou momento marcante]
-              </div>
+              <img 
+                src={institucionalAluna} 
+                alt="Aluna da Grow Up sorrindo com rosto pintado durante atividade escolar"
+                className="h-full w-full object-cover"
+                loading="lazy"
+              />
             </motion.div>
           </div>
         </div>
