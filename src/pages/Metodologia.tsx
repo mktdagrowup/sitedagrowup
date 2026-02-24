@@ -250,38 +250,6 @@ export default function Metodologia() {
         </div>
       </section>
 
-      {/* Resultados / Certificações */}
-      <section className="section-padding bg-secondary/20">
-        <div className="container-custom">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="mx-auto max-w-2xl text-center mb-12"
-          >
-            <h2 className="heading-section">Resultados <span className="text-brand-red">comprovados</span></h2>
-            <p className="mt-4 text-muted-foreground">
-              Nossa metodologia é validada por certificações internacionais e pelo sucesso dos nossos alunos.
-            </p>
-          </motion.div>
-
-          <div className="flex flex-wrap items-center justify-center gap-8">
-            {['Cambridge Assessment', 'Parceiro Metodológico', 'Certificação X', 'Parceria Y'].map((partner, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="flex h-20 w-48 items-center justify-center rounded-lg bg-card border text-sm text-muted-foreground"
-              >
-                [Logo {partner}]
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       <FAQAccordion
         title="Dúvidas sobre a metodologia"
