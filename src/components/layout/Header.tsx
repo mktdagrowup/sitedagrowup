@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, ChevronDown, Phone, Mail, MapPin } from 'lucide-react';
+import { Menu, X, ChevronDown, Phone, Mail, MapPin, Home } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { useScheduleModal } from '@/contexts/ScheduleModalContext';
@@ -74,13 +74,24 @@ export function Header() {
           {/* Mobile: 56px height, Desktop: 80px */}
           <div className="flex h-14 lg:h-20 items-center justify-between">
             {/* Logo */}
-            <Link to="/" className="group">
-              <img 
-                src={logoHorizontal}
-                alt="Grow Up Bilingual School"
-                className="h-8 lg:h-10 w-auto transition-transform group-hover:scale-105"
-              />
-            </Link>
+            <div className="flex items-center gap-2">
+              <Link to="/" className="group">
+                <img 
+                  src={logoHorizontal}
+                  alt="Grow Up Bilingual School"
+                  className="h-8 lg:h-10 w-auto transition-transform group-hover:scale-105"
+                />
+              </Link>
+              {location.pathname !== '/' && (
+                <Link
+                  to="/"
+                  className="flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+                  aria-label="Voltar ao início"
+                >
+                  <Home className="h-4 w-4" />
+                </Link>
+              )}
+            </div>
 
             {/* Desktop Navigation */}
             <div className="hidden items-center gap-1 lg:flex">

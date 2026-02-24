@@ -1,5 +1,5 @@
 import { Layout } from '@/components/layout/Layout';
-import { Breadcrumbs } from '@/components/shared/Breadcrumbs';
+
 import { CTASection } from '@/components/shared/CTASection';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
@@ -78,10 +78,8 @@ export default function Blog() {
         <link rel="canonical" href="https://www.growupescola.com.br/blog" />
       </Helmet>
 
-      <Breadcrumbs items={[{ label: 'Blog' }]} />
-
       {/* Hero Blog */}
-      <section className="section-padding bg-secondary/30">
+      <section className="pt-28 pb-8 lg:pb-12 bg-secondary/30">
         <div className="container-custom">
           <motion.div
             initial={{ opacity: 0, y: 20 }}

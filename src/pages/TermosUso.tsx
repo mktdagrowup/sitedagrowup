@@ -1,5 +1,5 @@
 import { Layout } from '@/components/layout/Layout';
-import { Breadcrumbs } from '@/components/shared/Breadcrumbs';
+
 import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
 
@@ -15,9 +15,7 @@ export default function TermosUso() {
         <link rel="canonical" href="https://www.growupescola.com.br/termos-de-uso" />
       </Helmet>
 
-      <Breadcrumbs items={[{ label: 'Termos de Uso' }]} />
-
-      <section className="section-padding bg-background">
+      <section className="pt-28 pb-8 lg:pb-12 bg-background">
         <div className="container-custom">
           <motion.div
             initial={{ opacity: 0, y: 20 }}

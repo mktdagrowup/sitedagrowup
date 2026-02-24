@@ -1,6 +1,6 @@
 import { Layout } from '@/components/layout/Layout';
 import { Hero } from '@/components/shared/Hero';
-import { Breadcrumbs } from '@/components/shared/Breadcrumbs';
+
 import { GridDiferenciais } from '@/components/shared/GridDiferenciais';
 import { DepoimentosCarousel } from '@/components/shared/DepoimentosCarousel';
 import { FAQAccordion } from '@/components/shared/FAQAccordion';
@@ -112,7 +112,7 @@ export default function Fundamental() {
         <meta name="twitter:image" content="https://growupescola.lovable.app/og-image.jpg" />
       </Helmet>
 
-      <Breadcrumbs items={[{ label: 'Fundamental I' }]} />
+      
 
       <Hero
         variant="ciclo"
