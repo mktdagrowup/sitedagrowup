@@ -245,7 +245,7 @@ export default function Bercario() {
 
       {/* Galeria */}
       <WaveDivider color="white" />
-      <GaleriaPreview title="Nosso espaço de Berçário" images={galeriaBercario} />
+      <GaleriaPreview title="Nosso espaço de Berçário" images={galeriaBercario} uniformGrid />
 
       {/* Depoimentos Segmentados */}
       <WaveDivider color="blue" />

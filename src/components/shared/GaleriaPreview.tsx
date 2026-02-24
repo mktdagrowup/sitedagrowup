@@ -37,12 +37,14 @@ interface GaleriaPreviewProps {
   title?: string | ReactNode;
   images?: GalleryImage[];
   showWaves?: boolean;
+  uniformGrid?: boolean;
 }
 
 export function GaleriaPreview({
   title = 'Nossa Estrutura',
   images = defaultImages,
   showWaves = false,
+  uniformGrid = false,
 }: GaleriaPreviewProps) {
   return (
     <>
@@ -72,7 +74,7 @@ export function GaleriaPreview({
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 whileHover={{ scale: 1.02 }}
                 className={`group overflow-hidden rounded-2xl bg-muted ${
-                  index === 0 ? 'md:col-span-2 md:row-span-2' : ''
+                  !uniformGrid && index === 0 ? 'md:col-span-2 md:row-span-2' : ''
                 }`}
               >
                 <div className={`relative ${index === 0 ? 'aspect-square md:aspect-[4/3]' : 'aspect-square'}`}>
