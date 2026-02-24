@@ -50,10 +50,11 @@ export default function Sobre() {
         variant="page"
         headline={<>Sobre a <span className="text-brand-blue">Grow Up</span></>}
         subheadline="Uma escola que nasceu do sonho de oferecer educação bilíngue de excelência, com acolhimento e respeito à infância."
+        ctaText=""
       />
 
       {/* Manifesto / Missão */}
-      <section className="section-padding bg-background">
+      <section className="py-12 lg:py-16 bg-background">
         <div className="container-custom">
           <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
             <motion.div
