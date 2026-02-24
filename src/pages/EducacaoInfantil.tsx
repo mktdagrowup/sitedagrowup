@@ -9,7 +9,7 @@ import { GaleriaPreview } from '@/components/shared/GaleriaPreview';
 import { WaveDivider } from '@/components/shared/WaveDivider';
 import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
-import { Clock, Palette, Music, BookOpen, Users, Sparkles } from 'lucide-react';
+import { Palette, Music, BookOpen, Users, Sparkles, Clock } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 // Imagens da Educação Infantil
@@ -44,18 +44,15 @@ const galeriaInfantil = [
   { src: infantilLetraGrama, alt: 'Crianças formando letra S na grama', category: 'convivência' },
 ];
 
-const rotinaInfantil = [
-  { time: '07h00', activity: 'Acolhimento e café da manhã' },
-  { time: '08h00', activity: 'Circle Time: good morning songs e calendar' },
-  { time: '08h30', activity: 'Atividades pedagógicas bilíngues' },
-  { time: '10h00', activity: 'Lanche e recreio no playground' },
-  { time: '10h30', activity: 'Artes, música ou movimento' },
-  { time: '11h30', activity: 'Higiene e preparação para o almoço' },
-  { time: '12h00', activity: 'Almoço' },
-  { time: '13h00', activity: 'Quiet time / descanso' },
-  { time: '14h30', activity: 'Atividades complementares e projetos' },
-  { time: '16h00', activity: 'Lanche da tarde e atividades livres' },
-  { time: '17h00', activity: 'Preparação e despedida' },
+const momentosInfantil = [
+  { emoji: '🌅', title: 'Acolhimento', description: 'Recepção calorosa e café da manhã para começar o dia com energia.' },
+  { emoji: '🎵', title: 'Circle Time Bilíngue', description: 'Good morning songs, calendar e interações em inglês e português.' },
+  { emoji: '📚', title: 'Atividades Pedagógicas', description: 'Projetos bilíngues com leitura, escrita e raciocínio lógico.' },
+  { emoji: '🎨', title: 'Arte e Expressão', description: 'Ateliê de artes, pintura, desenho e atividades criativas.' },
+  { emoji: '🤸', title: 'Movimento e Playground', description: 'Brincadeiras ao ar livre, esportes e coordenação motora.' },
+  { emoji: '🎶', title: 'Musicalização', description: 'Aulas de música com repertório em português e inglês.' },
+  { emoji: '🍽️', title: 'Alimentação Saudável', description: 'Refeições balanceadas com cardápio elaborado por nutricionista.' },
+  { emoji: '🧩', title: 'Projetos e Descobertas', description: 'Atividades complementares, LEGO, experimentos e exploração livre.' },
 ];
 
 const diferenciaisInfantil = [
@@ -209,35 +206,29 @@ export default function EducacaoInfantil() {
             transition={{ duration: 0.5 }}
             className="mx-auto max-w-2xl text-center mb-12"
           >
-            <h2 className="heading-section">Um dia na <span className="text-brand-yellow">Educação Infantil</span></h2>
+            <h2 className="heading-section">Momentos da <span className="text-brand-yellow">Educação Infantil</span></h2>
             <p className="mt-4 text-muted-foreground">
-              Rotina equilibrada entre atividades dirigidas, brincadeiras livres e momentos de descanso. 
-              O inglês está presente naturalmente ao longo do dia.
+              Cada momento é pensado para estimular o desenvolvimento integral, 
+              com o inglês presente naturalmente ao longo do dia.
             </p>
           </motion.div>
 
-          <div className="mx-auto max-w-2xl">
-            <div className="relative">
-              <div className="absolute left-4 top-0 bottom-0 w-px bg-support-sky/30" />
-              {rotinaInfantil.map((item, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.05 }}
-                  className="relative flex gap-6 pb-5 last:pb-0"
-                >
-                  <div className="relative z-10 flex h-8 w-8 items-center justify-center rounded-full bg-support-sky text-xs font-medium text-white">
-                    <Clock className="h-4 w-4" />
-                  </div>
-                  <div className="flex-1 pt-1">
-                    <span className="text-sm font-bold text-support-sky">{item.time}</span>
-                    <p className="mt-1 text-foreground">{item.activity}</p>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
+            {momentosInfantil.map((item, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: index * 0.05 }}
+                whileHover={{ scale: 1.03 }}
+                className="rounded-2xl bg-card p-6 shadow-sm hover:shadow-md transition-shadow"
+              >
+                <span className="text-3xl">{item.emoji}</span>
+                <h3 className="mt-3 font-semibold text-foreground">{item.title}</h3>
+                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{item.description}</p>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
@@ -251,7 +242,7 @@ export default function EducacaoInfantil() {
       />
 
       <WaveDivider color="white" />
-      <GaleriaPreview title="Nossos espaços de Educação Infantil" images={galeriaInfantil} />
+      <GaleriaPreview title="Nossos espaços de Educação Infantil" images={galeriaInfantil} uniformGrid />
 
       <WaveDivider color="blue" />
       <DepoimentosCarousel title="Famílias da Educação Infantil" />
