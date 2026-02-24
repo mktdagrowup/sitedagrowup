@@ -91,17 +91,17 @@ export default function Estrutura() {
             >
               <h2 className="heading-section"><span className="text-brand-blue">Espaços</span> que <span className="text-brand-yellow">inspiram</span></h2>
               <p className="mt-4 text-muted-foreground">
-                Com mais de [X] m² de área construída em [Bairro], a Grow Up oferece 
+                Localizada no Jd. Santo Antônio, em Santo André, a Grow Up oferece 
                 infraestrutura completa para crianças do berçário ao Fundamental I. 
                 Cada espaço foi pensado para a faixa etária que o utiliza.
               </p>
               <p className="mt-4 text-muted-foreground">
                 Salas amplas e bem iluminadas, playground com piso de segurança, 
-                área verde para contato com a natureza, biblioteca bilíngue com 
-                acervo diversificado e espaços especiais para arte, música e tecnologia.
+                biblioteca bilíngue com acervo diversificado e espaços dedicados 
+                para arte, música e tecnologia.
               </p>
               <p className="mt-4 text-muted-foreground">
-                A segurança é prioridade: monitoramento por câmeras, acesso biométrico, 
+                Segurança é prioridade: monitoramento por câmeras, acesso biométrico, 
                 equipe treinada e protocolos rigorosos em todas as atividades.
               </p>
             </motion.div>
