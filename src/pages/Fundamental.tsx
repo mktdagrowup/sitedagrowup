@@ -278,7 +278,7 @@ export default function Fundamental() {
       </section>
 
       <WaveDivider color="white" />
-      <GaleriaPreview title="Nossos espaços do Fundamental" images={galeriaFundamental} />
+      <GaleriaPreview title="Nossos espaços do Fundamental" images={galeriaFundamental} uniformGrid />
 
       <WaveDivider color="blue" />
       <DepoimentosCarousel title="Famílias do Fundamental I" />
