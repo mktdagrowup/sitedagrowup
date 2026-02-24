@@ -8,6 +8,7 @@ import { Helmet } from 'react-helmet-async';
 import { Heart, Target, Eye, Users } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import institucionalAluna from '@/assets/escola/institucional-aluna-sorrindo.jpg';
+import { InteractiveTimeline } from '@/components/shared/InteractiveTimeline';
 
 const valores = [
   { icon: Heart, title: 'Acolhimento', description: 'Cada criança é única e merece ser vista, ouvida e respeitada em seu tempo e individualidade.' },
@@ -21,13 +22,6 @@ const equipe = [
   { name: '[Nome Coord. Pedagógica]', role: 'Coordenação Pedagógica', description: 'Responsável pelo acompanhamento pedagógico e desenvolvimento curricular em português.' },
   { name: '[Nome Coord. Bilíngue]', role: 'Coordenação Bilíngue', description: 'Especialista em metodologias de imersão e responsável pela qualidade do programa em inglês.' },
   { name: '[Nome Psicóloga/Orientadora]', role: 'Orientação Educacional', description: 'Acompanhamento socioemocional dos alunos e apoio às famílias no processo de desenvolvimento.' },
-];
-
-const timeline = [
-  { year: '[Ano de Fundação]', title: 'Fundação da Grow Up', description: 'Nascemos com a missão de oferecer educação bilíngue de qualidade em [Cidade].' },
-  { year: '[Ano + 2]', title: 'Expansão da estrutura', description: 'Ampliação do espaço físico para atender a crescente demanda das famílias.' },
-  { year: '[Ano + 4]', title: 'Parceria Cambridge', description: 'Nos tornamos centro preparatório para certificações internacionais Cambridge.' },
-  { year: 'Hoje', title: '[Número] famílias confiam em nós', description: 'Consolidados como referência em educação bilíngue na região de [Cidade].' },
 ];
 
 export default function Sobre() {
@@ -117,46 +111,7 @@ export default function Sobre() {
         </div>
       </section>
 
-      {/* História / Timeline */}
-      <section className="section-padding bg-secondary/20">
-        <div className="container-custom">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="mx-auto max-w-2xl text-center mb-12"
-          >
-            <h2 className="heading-section">Nossa <span className="text-brand-green">trajetória</span></h2>
-            <p className="mt-4 text-muted-foreground">
-              [Tempo de escola] anos de história dedicados à educação bilíngue em [Cidade]
-            </p>
-          </motion.div>
-
-          <div className="mx-auto max-w-3xl">
-            {timeline.map((item, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="relative flex gap-8 pb-12 last:pb-0"
-              >
-                <div className="relative flex flex-col items-center">
-                  <div className="h-4 w-4 rounded-full bg-primary" />
-                  {index < timeline.length - 1 && <div className="flex-1 w-px bg-border mt-2" />}
-                </div>
-                <div className="flex-1 -mt-1">
-                  <span className="text-sm font-semibold text-primary">{item.year}</span>
-                  <h3 className="mt-1 font-display text-xl font-semibold">{item.title}</h3>
-                  <p className="mt-2 text-muted-foreground">{item.description}</p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <InteractiveTimeline />
 
       {/* Valores */}
       <GridDiferenciais
