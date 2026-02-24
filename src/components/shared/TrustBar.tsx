@@ -5,7 +5,7 @@ import { WaveDivider } from './WaveDivider';
 const trustItems = [
   {
     icon: Calendar,
-    number: '10+',
+    number: '20+',
     label: 'Anos de experiência',
     pillColor: 'trust-pill-blue',
     numberColor: 'trust-number-blue',

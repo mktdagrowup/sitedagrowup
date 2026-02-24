@@ -109,7 +109,7 @@ export function Hero({
                 {headline}
               </h1>
               {subheadline && (
-                <p className="mt-4 lg:mt-6 text-base lg:text-xl text-muted-foreground leading-relaxed line-clamp-3 lg:line-clamp-none">
+                <p className="mt-4 lg:mt-6 text-base lg:text-xl text-muted-foreground leading-relaxed">
                   {subheadline}
                 </p>
               )}
