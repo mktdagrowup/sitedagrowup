@@ -266,7 +266,7 @@ const Index = () => {
 
       {/* Galeria Preview */}
       <WaveDivider color="white" />
-      <GaleriaPreview title={<>Conheça nossos <span className="text-brand-blue">espaços</span></>} />
+      <GaleriaPreview title={<>Conheça nossos <span className="text-brand-blue">espaços</span></>} uniformGrid />
 
       {/* Escola Bilíngue em [Cidade] - SEO Local */}
       <WaveDivider color="yellow" />
