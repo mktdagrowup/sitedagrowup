@@ -77,7 +77,7 @@ export function GaleriaPreview({
                   !uniformGrid && index === 0 ? 'md:col-span-2 md:row-span-2' : ''
                 }`}
               >
-                <div className={`relative ${index === 0 ? 'aspect-square md:aspect-[4/3]' : 'aspect-square'}`}>
+                <div className={`relative ${!uniformGrid && index === 0 ? 'aspect-square md:aspect-[4/3]' : 'aspect-square'}`}>
                   {image.src ? (
                     <img
                       src={image.src}
