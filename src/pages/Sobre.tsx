@@ -48,7 +48,7 @@ export default function Sobre() {
 
       <Hero
         variant="page"
-        headline="Sobre a Grow Up"
+        headline={<>Sobre a <span className="text-brand-blue">Grow Up</span></>}
         subheadline="Uma escola que nasceu do sonho de oferecer educação bilíngue de excelência, com acolhimento e respeito à infância."
       />
 
