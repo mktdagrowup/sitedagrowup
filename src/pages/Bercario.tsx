@@ -9,7 +9,7 @@ import { GaleriaPreview } from '@/components/shared/GaleriaPreview';
 import { WaveDivider } from '@/components/shared/WaveDivider';
 import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
-import { Clock, Heart, Sparkles, Baby, Shield, Music } from 'lucide-react';
+import { Heart, Sparkles, Baby, Shield, Music, Clock } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 // Imagens do berçário - estrutura
@@ -46,16 +46,15 @@ const galeriaBercario = [
   { src: bercarioEspelho, alt: 'Bebê explorando espelho com colegas', category: 'exploração' },
 ];
 
-const rotinaBercario = [
-  { time: '07h00', activity: 'Acolhimento e café da manhã' },
-  { time: '08h30', activity: 'Circle Time bilíngue: músicas e histórias' },
-  { time: '09h30', activity: 'Atividades sensoriais e estimulação motora' },
-  { time: '10h30', activity: 'Lanche da manhã' },
-  { time: '11h00', activity: 'Exploração livre e brincadeiras dirigidas' },
-  { time: '12h00', activity: 'Almoço' },
-  { time: '13h00', activity: 'Soninho com música ambiente' },
-  { time: '15h00', activity: 'Lanche da tarde e atividades leves' },
-  { time: '16h00', activity: 'Música, arte sensorial e despedida' },
+const momentosBercario = [
+  { emoji: '🌅', title: 'Acolhimento', description: 'Recepção carinhosa e café da manhã nutritivo para começar o dia com segurança.' },
+  { emoji: '🎵', title: 'Circle Time Bilíngue', description: 'Músicas, histórias e interações em inglês e português de forma lúdica.' },
+  { emoji: '🎨', title: 'Estimulação Sensorial', description: 'Texturas, cores e materiais que despertam a curiosidade e os sentidos.' },
+  { emoji: '🤸', title: 'Coordenação Motora', description: 'Brincadeiras que desenvolvem equilíbrio, força e habilidades motoras.' },
+  { emoji: '🍽️', title: 'Alimentação Balanceada', description: 'Refeições nutritivas com cardápio elaborado por nutricionista.' },
+  { emoji: '😴', title: 'Descanso', description: 'Momento de soninho com música ambiente, respeitando o ritmo de cada bebê.' },
+  { emoji: '🧩', title: 'Exploração Livre', description: 'Brincadeiras dirigidas e livres que estimulam a autonomia e a descoberta.' },
+  { emoji: '🎶', title: 'Música e Arte', description: 'Atividades artísticas e musicais que desenvolvem expressão e criatividade.' },
 ];
 
 const diferenciaisBercario = [
@@ -211,33 +210,26 @@ export default function Bercario() {
           >
             <h2 className="heading-section">Um dia no <span className="text-brand-green">Berçário</span> Grow Up</h2>
             <p className="mt-4 text-muted-foreground">
-              Rotina estruturada com flexibilidade para respeitar o ritmo de cada bebê. 
-              Alimentação, sono e estímulos acontecem de forma natural e acolhedora.
+              Momentos equilibrados entre estímulos, brincadeiras e descanso, sempre respeitando o ritmo de cada bebê.
             </p>
           </motion.div>
 
-          <div className="mx-auto max-w-2xl">
-            <div className="relative">
-              <div className="absolute left-4 top-0 bottom-0 w-px bg-success/30" />
-              {rotinaBercario.map((item, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.05 }}
-                  className="relative flex gap-6 pb-6 last:pb-0"
-                >
-                  <div className="relative z-10 flex h-8 w-8 items-center justify-center rounded-full bg-success text-xs font-medium text-success-foreground">
-                    <Clock className="h-4 w-4" />
-                  </div>
-                  <div className="flex-1 pt-1">
-                    <span className="text-sm font-bold text-success">{item.time}</span>
-                    <p className="mt-1 text-foreground">{item.activity}</p>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {momentosBercario.map((item, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: index * 0.05 }}
+                whileHover={{ y: -4 }}
+                className="rounded-2xl border bg-card p-6 shadow-card"
+              >
+                <span className="text-3xl">{item.emoji}</span>
+                <h3 className="mt-3 font-display text-lg font-semibold">{item.title}</h3>
+                <p className="mt-2 text-sm text-muted-foreground">{item.description}</p>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
