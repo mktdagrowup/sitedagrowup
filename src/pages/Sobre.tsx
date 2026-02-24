@@ -17,12 +17,6 @@ const valores = [
   { icon: Users, title: 'Parceria', description: 'Escola e família juntas pelo mesmo objetivo: o desenvolvimento pleno de cada criança.' },
 ];
 
-const equipe = [
-  { name: '[Nome da Diretora]', role: 'Diretora Geral', description: 'Pedagoga com especialização em educação bilíngue e mais de [X] anos de experiência em gestão escolar.' },
-  { name: '[Nome Coord. Pedagógica]', role: 'Coordenação Pedagógica', description: 'Responsável pelo acompanhamento pedagógico e desenvolvimento curricular em português.' },
-  { name: '[Nome Coord. Bilíngue]', role: 'Coordenação Bilíngue', description: 'Especialista em metodologias de imersão e responsável pela qualidade do programa em inglês.' },
-  { name: '[Nome Psicóloga/Orientadora]', role: 'Orientação Educacional', description: 'Acompanhamento socioemocional dos alunos e apoio às famílias no processo de desenvolvimento.' },
-];
 
 export default function Sobre() {
   return (
@@ -121,56 +115,6 @@ export default function Sobre() {
         columns={4}
       />
 
-      {/* Equipe */}
-      <section className="section-padding bg-secondary/20">
-        <div className="container-custom">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="mx-auto max-w-2xl text-center mb-12"
-          >
-            <h2 className="heading-section">Nossa <span className="text-brand-yellow">equipe</span></h2>
-            <p className="mt-4 text-muted-foreground">
-              Profissionais apaixonados por educação e comprometidos com o desenvolvimento do seu filho
-            </p>
-          </motion.div>
-
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-            {equipe.map((member, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="text-center"
-              >
-                <div className="mx-auto aspect-square w-32 overflow-hidden rounded-full bg-muted">
-                  <div className="flex h-full w-full items-center justify-center text-muted-foreground text-sm">
-                    [Foto]
-                  </div>
-                </div>
-                <h3 className="mt-4 font-display text-lg font-semibold">{member.name}</h3>
-                <p className="text-sm font-medium text-primary">{member.role}</p>
-                <p className="mt-2 text-sm text-muted-foreground">{member.description}</p>
-              </motion.div>
-            ))}
-          </div>
-
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-            className="mt-12 text-center text-muted-foreground"
-          >
-            Além da equipe de gestão, contamos com mais de [X] professores formados em pedagogia 
-            e educação bilíngue, auxiliares de sala, nutricionista, psicóloga e equipe de apoio.
-          </motion.p>
-        </div>
-      </section>
 
       <CTASection 
         variant="dark"
