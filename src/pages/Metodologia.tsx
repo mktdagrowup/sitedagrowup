@@ -2,12 +2,12 @@ import { Layout } from '@/components/layout/Layout';
 import { Hero } from '@/components/shared/Hero';
 
 import { GridDiferenciais } from '@/components/shared/GridDiferenciais';
-import { CTASection } from '@/components/shared/CTASection';
+
 import { FAQAccordion } from '@/components/shared/FAQAccordion';
 import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
 import { Globe, Brain, Heart, Sparkles, BookOpen, Users } from 'lucide-react';
-import { Link } from 'react-router-dom';
+
 
 const pilares = [
   { icon: Globe, title: 'Imersão Natural', description: 'Seu filho não traduz: ele pensa em inglês. A imersão cria conexões neurais diretas com o segundo idioma, como acontece com a língua materna.' },
@@ -81,8 +81,9 @@ export default function Metodologia() {
 
       <Hero
         variant="page"
-        headline="Metodologia Bilíngue Imersiva"
+        headline={<>Metodologia <span className="text-brand-blue">Bilíngue</span> <span className="text-brand-green">Imersiva</span></>}
         subheadline="Na Grow Up, seu filho não estuda inglês como matéria. Ele vive experiências reais no idioma, desenvolvendo fluência natural e duradoura."
+        ctaText=""
       />
 
       {/* O que é Imersão */}
@@ -96,7 +97,7 @@ export default function Metodologia() {
               transition={{ duration: 0.5 }}
             >
               <span className="badge-primary">Bilinguismo Real</span>
-              <h2 className="heading-section mt-4">O que é <span className="text-brand-blue">educação bilíngue</span> imersiva?</h2>
+              <h2 className="heading-section mt-4">O que é <span className="text-brand-blue">educação bilíngue</span> <span className="text-brand-green">imersiva</span>?</h2>
               <p className="mt-4 text-muted-foreground">
                 Imagine seu filho aprendendo ciências, fazendo arte, brincando no playground – 
                 tudo isso em inglês. Não como exercício, mas como experiência real. É assim 
@@ -112,11 +113,6 @@ export default function Metodologia() {
                 ao 5º ano. E os resultados estão nos nossos alunos, nas certificações internacionais 
                 e no feedback das famílias.
               </p>
-              <div className="mt-8">
-                <Link to="/contato" className="btn-cta-primary inline-flex items-center gap-2">
-                  Agendar Visita
-                </Link>
-              </div>
             </motion.div>
 
             <motion.div
@@ -152,7 +148,7 @@ export default function Metodologia() {
             transition={{ duration: 0.5 }}
             className="mx-auto max-w-2xl text-center mb-12"
           >
-            <h2 className="heading-section">Como funciona na <span className="text-brand-red">prática</span>?</h2>
+            <h2 className="heading-section">Como <span className="text-brand-yellow">funciona</span> na <span className="text-brand-red">prática</span>?</h2>
             <p className="mt-4 text-muted-foreground">
               A imersão bilíngue não acontece por mágica. É resultado de ambiente, equipe e currículo 
               cuidadosamente integrados.
@@ -188,7 +184,7 @@ export default function Metodologia() {
             transition={{ duration: 0.5 }}
             className="mx-auto max-w-4xl"
           >
-            <h2 className="heading-section text-center">Escola <span className="text-brand-green">bilíngue</span> vs. Curso de <span className="text-brand-yellow">inglês</span></h2>
+            <h2 className="heading-section text-center">Escola <span className="text-brand-green">bilíngue</span> vs. Curso de <span className="text-brand-red">inglês</span></h2>
             <p className="mt-4 text-muted-foreground text-center">
               Entenda por que a educação bilíngue gera resultados muito superiores
             </p>
@@ -257,12 +253,6 @@ export default function Metodologia() {
         items={faqMetodologia}
       />
 
-      <CTASection 
-        variant="dark"
-        headline="Quer ver a imersão bilíngue acontecendo?"
-        subheadline="Agende uma visita e observe uma aula real. Nada melhor do que ver com seus próprios olhos como seu filho pode aprender inglês naturalmente."
-        ctaText="Agendar Visita"
-      />
     </Layout>
   );
 }

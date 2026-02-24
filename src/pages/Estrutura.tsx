@@ -3,7 +3,7 @@ import { Layout } from '@/components/layout/Layout';
 import { Hero } from '@/components/shared/Hero';
 
 import { GridDiferenciais } from '@/components/shared/GridDiferenciais';
-import { CTASection } from '@/components/shared/CTASection';
+
 import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
 import { Shield, Camera, Leaf, Utensils, Wifi, Heart, MapPin, Navigation } from 'lucide-react';
@@ -74,8 +74,9 @@ export default function Estrutura() {
 
       <Hero
         variant="page"
-        headline="Estrutura pensada para o desenvolvimento"
+        headline={<><span className="text-brand-blue">Estrutura</span> pensada para o <span className="text-brand-green">desenvolvimento</span></>}
         subheadline="Cada ambiente da Grow Up foi projetado para estimular a aprendizagem bilíngue, garantir segurança e proporcionar bem-estar aos nossos alunos."
+        ctaText=""
       />
 
       {/* Visão Geral */}
@@ -88,7 +89,7 @@ export default function Estrutura() {
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
             >
-              <h2 className="heading-section"><span className="text-brand-blue">Espaços</span> que inspiram</h2>
+              <h2 className="heading-section"><span className="text-brand-blue">Espaços</span> que <span className="text-brand-yellow">inspiram</span></h2>
               <p className="mt-4 text-muted-foreground">
                 Com mais de [X] m² de área construída em [Bairro], a Grow Up oferece 
                 infraestrutura completa para crianças do berçário ao Fundamental I. 
@@ -182,7 +183,7 @@ export default function Estrutura() {
             transition={{ duration: 0.5 }}
             className="mb-8"
           >
-            <h2 className="heading-section text-center"><span className="text-brand-yellow">Galeria</span> de fotos</h2>
+            <h2 className="heading-section text-center"><span className="text-brand-yellow">Galeria</span> de <span className="text-brand-blue">fotos</span></h2>
             <p className="mt-4 text-muted-foreground text-center">
               Navegue pelos nossos espaços e imagine seu filho aqui
             </p>
@@ -256,7 +257,7 @@ export default function Estrutura() {
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
             >
-              <h2 className="heading-section">Como <span className="text-brand-red">chegar</span></h2>
+              <h2 className="heading-section"><span className="text-brand-red">Como</span> <span className="text-brand-blue">chegar</span></h2>
               <p className="mt-4 text-muted-foreground">
                 Estamos localizados no Jd. Santo Antônio, em Santo André, com fácil acesso 
                 pelo centro da cidade. Contamos com estacionamento para embarque e 
@@ -314,11 +315,6 @@ export default function Estrutura() {
         </div>
       </section>
 
-      <CTASection 
-        headline="Quer conhecer nossa estrutura pessoalmente?"
-        subheadline="Agende uma visita guiada e veja de perto cada ambiente da Grow Up. Sua família é muito bem-vinda!"
-        ctaText="Agendar Visita"
-      />
     </Layout>
   );
 }
