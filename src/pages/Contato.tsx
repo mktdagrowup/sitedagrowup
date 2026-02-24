@@ -1,5 +1,5 @@
 import { Layout } from '@/components/layout/Layout';
-import { Breadcrumbs } from '@/components/shared/Breadcrumbs';
+
 import { MultiStepForm } from '@/components/shared/MultiStepForm';
 import { FAQAccordion } from '@/components/shared/FAQAccordion';
 import { WaveDivider } from '@/components/shared/WaveDivider';
@@ -101,10 +101,8 @@ export default function Contato() {
         <meta name="twitter:image" content="https://growupescola.lovable.app/og-image.jpg" />
       </Helmet>
 
-      <Breadcrumbs items={[{ label: 'Agendar Visita' }]} />
-
       {/* Hero com Form */}
-      <section className="relative section-padding hero-gradient overflow-hidden">
+      <section className="relative pt-28 pb-8 lg:pb-12 hero-gradient overflow-hidden">
         <FloatingBlobs variant="hero" />
         <div className="container-custom relative z-10 pt-8">
           <div className="grid gap-12 lg:grid-cols-2 lg:items-start">

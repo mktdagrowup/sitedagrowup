@@ -1,6 +1,6 @@
 import { Layout } from '@/components/layout/Layout';
 import { Hero } from '@/components/shared/Hero';
-import { Breadcrumbs } from '@/components/shared/Breadcrumbs';
+
 import { GridDiferenciais } from '@/components/shared/GridDiferenciais';
 import { CTASection } from '@/components/shared/CTASection';
 import { motion } from 'framer-motion';
@@ -44,7 +44,7 @@ export default function Sobre() {
         <meta name="twitter:image" content="https://growupescola.lovable.app/og-image.jpg" />
       </Helmet>
 
-      <Breadcrumbs items={[{ label: 'Sobre' }]} />
+      
 
       <Hero
         variant="page"
