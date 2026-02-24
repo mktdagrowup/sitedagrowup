@@ -13,7 +13,7 @@ const trustItems = [
   },
   {
     icon: Users,
-    number: '500+',
+    number: '150+',
     label: 'Famílias atendidas',
     pillColor: 'trust-pill-green',
     numberColor: 'trust-number-green',
