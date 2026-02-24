@@ -14,7 +14,7 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
   return (
     <nav
       aria-label="Breadcrumb"
-      className="container-custom py-4"
+      className="container-custom pt-18 lg:pt-24 pb-2"
     >
       <ol className="flex flex-wrap items-center gap-2 text-sm">
         <li>
