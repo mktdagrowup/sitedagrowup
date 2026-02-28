@@ -73,7 +73,7 @@ export default function Sobre() {
               </p>
               <p className="mt-4 text-muted-foreground">
                 Nossa missão é oferecer educação bilíngue de excelência em um ambiente 
-                acolhedor, onde cada criança se sente segura para explorar, perguntar, 
+                acolhedor, onde cada criança se sinta segura para explorar, perguntar, 
                 errar e crescer. Acreditamos que bilinguismo e desenvolvimento 
                 socioemocional caminham juntos.
               </p>

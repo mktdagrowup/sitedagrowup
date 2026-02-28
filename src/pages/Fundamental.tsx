@@ -45,18 +45,28 @@ const galeriaFundamental = [
 
 const diferenciaisFundamental = [
   { icon: Globe, title: 'Fluência bilíngue real', description: 'Ao final do 5º ano, seu filho terá fluência para conversar, ler e escrever em inglês com naturalidade.' },
-  { icon: BookOpen, title: 'Currículo BNCC + internacional', description: 'Todo o conteúdo exigido pelo MEC, integrado com metodologias de ensino bilíngue reconhecidas mundialmente.' },
+  { icon: BookOpen, title: 'Currículo BNCC + bilíngue', description: 'Todo o conteúdo exigido pelo MEC, integrado com metodologias de ensino bilíngue reconhecidas mundialmente.' },
   { icon: Brain, title: 'Pensamento crítico', description: 'Metodologias ativas que desenvolvem raciocínio lógico, resolução de problemas e autonomia no aprendizado.' },
   { icon: Trophy, title: 'Preparação Cambridge', description: 'Preparamos os alunos para certificações internacionais Cambridge, reconhecidas no mundo todo.' },
   { icon: Target, title: 'Acompanhamento individualizado', description: 'Relatórios detalhados, reuniões com famílias e intervenções personalizadas quando necessário.' },
   { icon: Users, title: 'Turmas de até 20 alunos', description: 'Grupos equilibrados que permitem atenção individual sem perder a riqueza da convivência social.' },
 ];
 
-const gradeAreas = [
-  { area: 'Linguagens', description: 'Português, Inglês, Arte e Educação Física integrados', english: '90%' },
-  { area: 'Matemática', description: 'Raciocínio lógico com problemas em inglês', english: '70%' },
-  { area: 'Ciências da Natureza', description: 'Experimentos e projetos bilíngues', english: '80%' },
-  { area: 'Ciências Humanas', description: 'História, Geografia e cidadania global', english: '70%' },
+const gradePortugues = [
+  'Língua Portuguesa',
+  'Matemática (parte)',
+  'História',
+  'Geografia',
+  'Ensino Religioso',
+];
+
+const gradeIngles = [
+  'Science',
+  'Math (parte)',
+  'English Language Arts',
+  'Social Studies',
+  'Arts',
+  'Physical Education',
 ];
 
 const faqFundamental = [
@@ -66,11 +76,11 @@ const faqFundamental = [
   },
   {
     question: 'Meu filho veio de outra escola (não bilíngue). Ele consegue acompanhar?',
-    answer: 'Sim! Temos programa de adaptação para alunos novos com reforço de nivelamento. Em poucos meses, a criança se adapta ao ritmo bilíngue. Avaliamos cada caso individualmente.',
+    answer: 'Aceitamos crianças não bilíngues apenas até o 2º ano. A partir do 3º ano, somente se já vier de um contexto bilíngue. Avaliamos cada caso individualmente para garantir a melhor adaptação.',
   },
   {
     question: 'Vocês preparam para certificações de inglês?',
-    answer: 'Sim. A partir do 3º ano, iniciamos a preparação para os exames Cambridge (Starters, Movers, Flyers). As provas são opcionais, mas muito recomendadas para comprovar o nível de fluência.',
+    answer: 'Sim. A preparação acontece naturalmente desde o 1º ano, pois nossos materiais já "conversam" com os conteúdos da prova. A partir do 3º ano, intensificamos essa preparação para os exames Cambridge (Starters, Movers, Flyers). As provas são opcionais, mas muito recomendadas.',
   },
   {
     question: 'Como é a transição para o Fundamental II?',
@@ -82,7 +92,7 @@ const faqFundamental = [
   },
   {
     question: 'Como funcionam as avaliações?',
-    answer: 'Usamos avaliação contínua, com provas, projetos, trabalhos e observação diária. O boletim trimestral traz notas e relatório descritivo sobre o desenvolvimento em cada área.',
+    answer: 'Usamos avaliação contínua, com provas, projetos, trabalhos e observação diária. O boletim bimestral traz notas e relatório descritivo sobre o desenvolvimento em cada área.',
   },
 ];
 
@@ -207,23 +217,42 @@ export default function Fundamental() {
             </p>
           </motion.div>
 
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {gradeAreas.map((item, index) => (
-              <motion.div
-                key={item.area}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                whileHover={{ y: -4 }}
-                className="rounded-3xl border bg-card p-6 text-center shadow-card"
-              >
-                <h3 className="font-display text-lg font-bold">{item.area}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{item.description}</p>
-                <p className="mt-4 text-3xl font-bold text-primary">{item.english}</p>
-                <p className="text-xs text-muted-foreground">do conteúdo em inglês</p>
-              </motion.div>
-            ))}
+          <div className="grid gap-6 md:grid-cols-2">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="rounded-3xl border bg-card p-8 shadow-card"
+            >
+              <h3 className="font-display text-xl font-bold text-brand-red mb-4">📕 Grade em Português</h3>
+              <ul className="space-y-3">
+                {gradePortugues.map((materia) => (
+                  <li key={materia} className="flex items-center gap-3">
+                    <span className="h-2 w-2 rounded-full bg-brand-red flex-shrink-0" />
+                    <span className="text-foreground">{materia}</span>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="rounded-3xl border bg-card p-8 shadow-card"
+            >
+              <h3 className="font-display text-xl font-bold text-brand-blue mb-4">📘 Grade em Inglês</h3>
+              <ul className="space-y-3">
+                {gradeIngles.map((materia) => (
+                  <li key={materia} className="flex items-center gap-3">
+                    <span className="h-2 w-2 rounded-full bg-brand-blue flex-shrink-0" />
+                    <span className="text-foreground">{materia}</span>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
           </div>
         </div>
       </section>
