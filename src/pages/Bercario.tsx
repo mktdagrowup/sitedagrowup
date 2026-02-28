@@ -48,7 +48,7 @@ const galeriaBercario = [
 
 const momentosBercario = [
   { emoji: '🌅', title: 'Acolhimento', description: 'Recepção carinhosa e café da manhã nutritivo para começar o dia com segurança.' },
-  { emoji: '🎵', title: 'Circle Time Bilíngue', description: 'Músicas, histórias e interações em inglês e português de forma lúdica.' },
+  { emoji: '🎵', title: 'Circle Time', description: 'Músicas, histórias e interações em inglês de forma lúdica.' },
   { emoji: '🎨', title: 'Estimulação Sensorial', description: 'Texturas, cores e materiais que despertam a curiosidade e os sentidos.' },
   { emoji: '🤸', title: 'Coordenação Motora', description: 'Brincadeiras que desenvolvem equilíbrio, força e habilidades motoras.' },
   { emoji: '🍽️', title: 'Alimentação Balanceada', description: 'Refeições nutritivas com cardápio elaborado por nutricionista.' },
@@ -61,9 +61,9 @@ const diferenciaisBercario = [
   { icon: Baby, title: 'Proporção cuidador/bebê ideal', description: 'Máximo de 4 bebês por educador, garantindo atenção integral e cuidado individualizado para cada criança.' },
   { icon: Heart, title: 'Adaptação acolhedora', description: 'Processo gradual e respeitoso, com participação ativa da família. Cada bebê tem seu tempo, e nós respeitamos.' },
   { icon: Sparkles, title: 'Estimulação bilíngue desde cedo', description: 'Músicas, histórias e comandos em inglês desde os primeiros meses. O cérebro do bebê absorve naturalmente.' },
-  { icon: Shield, title: 'Ambiente 100% seguro', description: 'Espaço projetado para bebês: piso emborrachado, móveis sem quinas, monitoramento constante e higienização rigorosa.' },
+  { icon: Shield, title: 'Ambiente 100% seguro', description: 'Espaço projetado para bebês: piso laminado, móveis sem quinas, monitoramento constante e higienização rigorosa.' },
   { icon: Music, title: 'Musicalização e movimento', description: 'Estímulos sensoriais que desenvolvem coordenação, ritmo e linguagem de forma lúdica e prazerosa.' },
-  { icon: Clock, title: 'Comunicação em tempo real', description: 'Relatório diário com fotos, alimentação, sono e atividades. Você acompanha cada momento do seu bebê.' },
+  { icon: Clock, title: 'Acompanhamento semanal', description: 'Fotos semanais, resumo de atividades às sextas e acesso online às câmeras. Você acompanha o dia a dia do seu bebê.' },
 ];
 
 const faqBercario = [
@@ -81,7 +81,7 @@ const faqBercario = [
   },
   {
     question: 'Como é feita a comunicação com os pais?',
-    answer: 'Enviamos relatório diário via aplicativo com informações sobre alimentação, sono, evacuações e atividades, além de fotos dos momentos especiais. Reuniões individuais acontecem periodicamente.',
+    answer: 'Enviamos fotos semanais e um resumo das atividades às sextas-feiras. Os pais também têm acesso online às câmeras da escola para acompanhar em tempo real. Reuniões individuais acontecem periodicamente.',
   },
   {
     question: 'Posso amamentar meu bebê na escola?',
@@ -170,7 +170,7 @@ export default function Bercario() {
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="mt-1.5 h-2 w-2 rounded-full bg-brand-green flex-shrink-0" />
-                  <span>Comunicação diária com fotos e relatórios</span>
+                  <span>Fotos semanais e resumo de atividades às sextas</span>
                 </li>
               </ul>
               <div className="mt-8">

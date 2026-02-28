@@ -123,7 +123,7 @@ const ciclos = [{
   variant: 'bercario' as const,
   imageSrc: bercarioPiscina
 }, {
-  title: 'Educação Infantil',
+  title: 'Kids',
   ageRange: '2 a 5 anos',
   description: 'Imersão bilíngue natural através do brincar. Desenvolvimento socioemocional, motor e cognitivo com inglês presente em cada momento.',
   href: '/educacao-infantil',
@@ -164,7 +164,7 @@ const diferenciais = [{
 }];
 const faqItems = [{
   question: 'Como funciona o bilinguismo na Grow Up?',
-  answer: 'Utilizamos o método de imersão natural: parte do dia acontece em português e parte em inglês, com professores fluentes em ambas as línguas. Seu filho não "estuda" inglês – ele vive experiências reais no idioma, tornando o aprendizado natural e duradouro.'
+  answer: 'Utilizamos o método de imersão natural: aproximadamente 80% do dia acontece em inglês, com professores fluentes. Seu filho não "estuda" inglês – ele vive experiências reais no idioma, tornando o aprendizado natural e duradouro.'
 }, {
   question: 'A partir de que idade meu filho pode estudar na Grow Up?',
   answer: 'Recebemos crianças a partir de 4 meses no berçário, acompanhando toda a jornada até o 5º ano do Fundamental I. A imersão bilíngue começa desde o primeiro dia, respeitando cada fase do desenvolvimento.'

@@ -5,7 +5,7 @@ import { WaveDivider } from '@/components/shared/WaveDivider';
 const footerLinks = {
   ciclos: [
     { name: 'Berçário', href: '/bercario' },
-    { name: 'Educação Infantil', href: '/educacao-infantil' },
+    { name: 'Kids', href: '/educacao-infantil' },
     { name: 'Fundamental I', href: '/fundamental' },
   ],
   institucional: [

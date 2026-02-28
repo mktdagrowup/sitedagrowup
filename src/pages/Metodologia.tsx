@@ -221,7 +221,7 @@ export default function Metodologia() {
                 <ul className="mt-4 space-y-3 text-sm">
                   <li className="flex items-start gap-2">
                     <span className="text-primary">✓</span>
-                    Inglês como meio de aprendizado (50% do dia)
+                    Inglês como meio de aprendizado (80% do dia)
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-primary">✓</span>

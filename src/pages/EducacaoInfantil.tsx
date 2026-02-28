@@ -46,19 +46,19 @@ const galeriaInfantil = [
 
 const momentosInfantil = [
   { emoji: '🌅', title: 'Acolhimento', description: 'Recepção calorosa e café da manhã para começar o dia com energia.' },
-  { emoji: '🎵', title: 'Circle Time Bilíngue', description: 'Good morning songs, calendar e interações em inglês e português.' },
+  { emoji: '🎵', title: 'Circle Time', description: 'Good morning songs, calendar e interações em inglês.' },
   { emoji: '📚', title: 'Atividades Pedagógicas', description: 'Projetos bilíngues com leitura, escrita e raciocínio lógico.' },
   { emoji: '🎨', title: 'Arte e Expressão', description: 'Ateliê de artes, pintura, desenho e atividades criativas.' },
   { emoji: '🤸', title: 'Movimento e Playground', description: 'Brincadeiras ao ar livre, esportes e coordenação motora.' },
-  { emoji: '🎶', title: 'Musicalização', description: 'Aulas de música com repertório em português e inglês.' },
+  { emoji: '🎶', title: 'Musicalização', description: 'Aulas de música com repertório variado, desenvolvendo ritmo e sensibilidade.' },
   { emoji: '🍽️', title: 'Alimentação Saudável', description: 'Refeições balanceadas com cardápio elaborado por nutricionista.' },
   { emoji: '🧩', title: 'Projetos e Descobertas', description: 'Atividades complementares, LEGO, experimentos e exploração livre.' },
 ];
 
 const diferenciaisInfantil = [
-  { icon: BookOpen, title: 'Imersão 50% em inglês', description: 'Metade do dia acontece em inglês de forma natural: brincadeiras, arte, música e rotinas.' },
+  { icon: BookOpen, title: 'Imersão 80% em inglês', description: 'Aproximadamente 80% do dia acontece em inglês de forma natural: brincadeiras, arte e rotinas.' },
   { icon: Palette, title: 'Arte e expressão', description: 'Ateliê de artes, teatro, desenho e atividades que desenvolvem criatividade e autoexpressão.' },
-  { icon: Music, title: 'Musicalização bilíngue', description: 'Aulas de música com repertório em português e inglês, desenvolvendo ritmo, linguagem e sensibilidade.' },
+  { icon: Music, title: 'Musicalização', description: 'Aulas de música com repertório variado, desenvolvendo ritmo, linguagem e sensibilidade.' },
   { icon: Users, title: 'Turmas de até 15 alunos', description: 'Grupos pequenos para garantir atenção individualizada e acompanhamento próximo do desenvolvimento.' },
   { icon: Sparkles, title: 'Aprendizado pelo brincar', description: 'Metodologia que respeita a infância: seu filho aprende enquanto brinca, explora e descobre.' },
   { icon: Clock, title: 'Período flexível', description: 'Opções de meio período ou integral que se adaptam à rotina da sua família.' },
@@ -67,7 +67,7 @@ const diferenciaisInfantil = [
 const faqInfantil = [
   {
     question: 'Como funciona a imersão bilíngue na Educação Infantil?',
-    answer: 'Aproximadamente 50% do dia acontece em inglês: circle time, atividades de arte, música e parte das brincadeiras. Professores fluentes conduzem essas atividades de forma natural, sem tradução. A criança absorve o idioma vivenciando-o.',
+    answer: 'Aproximadamente 80% do dia acontece em inglês: circle time, atividades de arte e parte das brincadeiras. Professores fluentes conduzem essas atividades de forma natural, sem tradução. A criança absorve o idioma vivenciando-o.',
   },
   {
     question: 'Meu filho não sabe nada de inglês. Ele vai conseguir acompanhar?',
@@ -124,7 +124,7 @@ export default function EducacaoInfantil() {
         badge="2 a 5 anos"
         headline={
           <>
-            <span className="text-brand-yellow">Educação Infantil Bilíngue:</span> onde <span className="text-brand-green">aprender</span> é uma aventura
+            <span className="text-brand-yellow">Kids Bilíngue:</span> onde <span className="text-brand-green">aprender</span> é uma aventura
           </>
         }
         subheadline="Seu filho aprende inglês naturalmente enquanto desenvolve habilidades sociais, emocionais e cognitivas através do brincar, da arte e da descoberta."
@@ -160,7 +160,7 @@ export default function EducacaoInfantil() {
               <ul className="mt-6 space-y-3">
                 <li className="flex items-start gap-3">
                   <span className="mt-1.5 h-2 w-2 rounded-full bg-brand-yellow flex-shrink-0" />
-                  <span>Currículo BNCC + metodologia bilíngue internacional</span>
+                  <span>Currículo BNCC + metodologia bilíngue</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="mt-1.5 h-2 w-2 rounded-full bg-brand-yellow flex-shrink-0" />
@@ -173,7 +173,7 @@ export default function EducacaoInfantil() {
               </ul>
               <div className="mt-8">
                 <Link to="/contato" className="btn-cta-primary inline-flex items-center gap-2">
-                  Conhecer a Educação Infantil
+                  Conhecer o Kids
                 </Link>
               </div>
             </motion.div>
@@ -206,7 +206,7 @@ export default function EducacaoInfantil() {
             transition={{ duration: 0.5 }}
             className="mx-auto max-w-2xl text-center mb-12"
           >
-            <h2 className="heading-section">Momentos da <span className="text-brand-yellow">Educação Infantil</span></h2>
+            <h2 className="heading-section">Momentos do <span className="text-brand-yellow">Kids</span></h2>
             <p className="mt-4 text-muted-foreground">
               Cada momento é pensado para estimular o desenvolvimento integral, 
               com o inglês presente naturalmente ao longo do dia.
@@ -235,27 +235,27 @@ export default function EducacaoInfantil() {
 
       <WaveDivider color="white" />
       <GridDiferenciais
-        title="Diferenciais da Educação Infantil"
-        subtitle="O que faz nossa Educação Infantil bilíngue ser especial"
+        title="Diferenciais do Kids"
+        subtitle="O que faz nosso Kids bilíngue ser especial"
         items={diferenciaisInfantil}
         columns={3}
       />
 
       <WaveDivider color="white" />
-      <GaleriaPreview title="Nossos espaços de Educação Infantil" images={galeriaInfantil} uniformGrid />
+      <GaleriaPreview title="Nossos espaços do Kids" images={galeriaInfantil} uniformGrid />
 
       <WaveDivider color="blue" />
-      <DepoimentosCarousel title="Famílias da Educação Infantil" />
+      <DepoimentosCarousel title="Famílias do Kids" />
 
       <FAQAccordion
-        title="Dúvidas sobre a Educação Infantil"
+        title="Dúvidas sobre o Kids"
         subtitle="Perguntas frequentes de pais interessados nesta fase"
         items={faqInfantil}
         showWaves
       />
 
       <CTASection 
-        headline="Venha conhecer nossa Educação Infantil"
+        headline="Venha conhecer nosso Kids"
         subheadline="Agende uma visita e veja como seu filho pode aprender inglês naturalmente enquanto se desenvolve de forma completa."
         ctaText="Agendar Visita"
       />

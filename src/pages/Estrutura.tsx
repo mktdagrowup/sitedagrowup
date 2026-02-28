@@ -18,7 +18,7 @@ import salaAtividades from '@/assets/escola/sala-atividades.jpg';
 
 const ambientes = [
   { name: 'Salas de Aula', count: '8 fotos', description: 'Espaços amplos e iluminados, mobiliário adequado para cada idade.', imageSrc: salaInfantil },
-  { name: 'Playground', count: '6 fotos', description: 'Área externa com brinquedos seguros e piso emborrachado.', imageSrc: fachadaPlayground },
+  { name: 'Playground', count: '6 fotos', description: 'Área externa com brinquedos seguros e piso adequado.', imageSrc: fachadaPlayground },
   { name: 'Biblioteca Bilíngue', count: '4 fotos', description: 'Acervo em português e inglês para todas as idades.', imageSrc: salaAtividades },
   { name: 'Refeitório', count: '4 fotos', description: 'Cozinha própria com cardápio elaborado por nutricionista.', imageSrc: refeitorio },
   { name: 'Berçário', count: '5 fotos', description: 'Ambiente acolhedor para os primeiros anos de vida.', imageSrc: bercarioSala },
@@ -96,7 +96,7 @@ export default function Estrutura() {
                 Cada espaço foi pensado para a faixa etária que o utiliza.
               </p>
               <p className="mt-4 text-muted-foreground">
-                Salas amplas e bem iluminadas, playground com piso de segurança, 
+                Salas amplas e bem iluminadas com piso laminado, playground seguro, 
                 biblioteca bilíngue com acervo diversificado e espaços dedicados 
                 para arte, música e tecnologia.
               </p>
