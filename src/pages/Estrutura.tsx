@@ -15,12 +15,13 @@ import salaInfantil from '@/assets/escola/sala-infantil.jpg';
 import salaFundamental from '@/assets/escola/sala-fundamental-01.jpg';
 import refeitorio from '@/assets/escola/refeitorio.jpg';
 import salaAtividades from '@/assets/escola/sala-atividades.jpg';
+import infantilLeituraEstante from '@/assets/escola/infantil-leitura-estante.jpg';
 
 const ambientes = [
   { name: 'Salas de Aula', count: '8 fotos', description: 'Espaços amplos e iluminados, mobiliário adequado para cada idade.', imageSrc: salaInfantil },
   { name: 'Playground', count: '6 fotos', description: 'Área externa com brinquedos seguros e piso adequado.', imageSrc: fachadaPlayground },
-  { name: 'Biblioteca Bilíngue', count: '4 fotos', description: 'Acervo em português e inglês para todas as idades.', imageSrc: salaAtividades },
-  { name: 'Refeitório', count: '4 fotos', description: 'Cozinha própria com cardápio elaborado por nutricionista.', imageSrc: refeitorio },
+  { name: 'Biblioteca Bilíngue', count: '4 fotos', description: 'Acervo em português e inglês para todas as idades.', imageSrc: infantilLeituraEstante },
+  { name: 'Refeitório', count: '4 fotos', description: 'Cozinha própria com cardápio elaborado por nutricionista.', imageSrc: salaAtividades },
   { name: 'Berçário', count: '5 fotos', description: 'Ambiente acolhedor para os primeiros anos de vida.', imageSrc: bercarioSala },
   { name: 'Fundamental', count: '6 fotos', description: 'Salas equipadas para o ensino bilíngue do 1º ao 5º ano.', imageSrc: salaFundamental },
 ];

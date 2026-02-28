@@ -45,6 +45,12 @@ export const timelineData: TimelineBlock[] = [
     body: 'A escola foi além da sala de aula e criou canais modernos de conexão com os pais: câmeras com acesso em tempo real via App, sistema de entrada e saída sem fila pelo celular, agenda virtual integrada e enfermeira presente em horário integral. A Grow Up funciona das 6h30 às 19h, com alimentação saudável inclusa — porque a confiança das famílias não é apenas uma promessa, é parte estrutural da escola.',
   },
   {
+    icon: '🏅',
+    title: 'Chancela OEBi',
+    subtitle: 'Reconhecimento como escola bilíngue internacional',
+    body: 'Em 2025, a Grow Up recebeu a chancela da OEBi (Organização de Escolas Bilíngues Internacionais), um selo de qualidade que atesta a excelência do nosso programa bilíngue. Somos uma das únicas duas escolas com este certificado — um reconhecimento que reforça nosso compromisso com a educação bilíngue de verdade.',
+  },
+  {
     icon: '🌍',
     title: 'Hoje',
     subtitle: 'Referência em educação bilíngue em Santo André',
