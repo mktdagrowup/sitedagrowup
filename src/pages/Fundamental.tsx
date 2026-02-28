@@ -53,10 +53,10 @@ const diferenciaisFundamental = [
 ];
 
 const gradeAreas = [
-  { area: 'Linguagens', description: 'Português, Inglês, Arte e Educação Física integrados', english: '50%' },
-  { area: 'Matemática', description: 'Raciocínio lógico com problemas em inglês', english: '30%' },
-  { area: 'Ciências da Natureza', description: 'Experimentos e projetos bilíngues', english: '40%' },
-  { area: 'Ciências Humanas', description: 'História, Geografia e cidadania global', english: '30%' },
+  { area: 'Linguagens', description: 'Português, Inglês, Arte e Educação Física integrados', english: '90%' },
+  { area: 'Matemática', description: 'Raciocínio lógico com problemas em inglês', english: '70%' },
+  { area: 'Ciências da Natureza', description: 'Experimentos e projetos bilíngues', english: '80%' },
+  { area: 'Ciências Humanas', description: 'História, Geografia e cidadania global', english: '70%' },
 ];
 
 const faqFundamental = [

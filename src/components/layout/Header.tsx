@@ -12,7 +12,7 @@ const navigation = [
     href: '#',
     children: [
       { name: 'Berçário', href: '/bercario', description: '0 a 2 anos' },
-      { name: 'Educação Infantil', href: '/educacao-infantil', description: '2 a 5 anos' },
+      { name: 'Kids', href: '/educacao-infantil', description: '2 a 5 anos' },
       { name: 'Fundamental I', href: '/fundamental', description: '6 a 10 anos' },
     ],
   },
