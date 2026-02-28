@@ -13,7 +13,7 @@ import fachadaPlayground from '@/assets/escola/fachada-playground.jpg';
 import bercarioSala from '@/assets/escola/bercario-sala-01.jpg';
 import salaInfantil from '@/assets/escola/sala-infantil.jpg';
 import salaFundamental from '@/assets/escola/sala-fundamental-01.jpg';
-import refeitorio from '@/assets/escola/refeitorio.jpg';
+import refeitorio from '@/assets/escola/refeitorio-generated.jpg';
 import salaAtividades from '@/assets/escola/sala-atividades.jpg';
 import infantilLeituraEstante from '@/assets/escola/infantil-leitura-estante.jpg';
 
