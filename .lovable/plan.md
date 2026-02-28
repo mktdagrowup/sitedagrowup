@@ -1,50 +1,77 @@
 
 
-# Correções na Home: TrustBar e Texto do Hero
+# Correções de Conteudo em Multiplas Paginas
 
-## Problemas Identificados
+O usuario identificou varios erros factuais no site. Abaixo estao todas as alteracoes necessarias, organizadas por arquivo.
 
-### 1. Texto do Hero cortado no mobile
-Na linha 112 do `Hero.tsx`, a classe `line-clamp-3` limita o subtítulo a 3 linhas no mobile, cortando em "tod..." sem opção de expandir. O texto completo é: *"Do berçário ao 5º ano, seu filho aprende inglês de forma natural, em um ambiente seguro, acolhedor e preparado para desenvolver todo o seu potencial."*
+---
 
-### 2. Informações do TrustBar incorretas
-Dados atuais do `TrustBar.tsx` vs dados reais extraídos do site:
+## Resumo das Correacoes
 
-| Card atual | Correção com base nos dados do site |
+| Problema | Correacao |
 |---|---|
-| `10+` Anos de experiência | Cris tem **20+** anos de experiência em educação (FounderSection) |
-| `500+` Famílias atendidas | Manter (dado plausível, mencionado na timeline como "centenas de famílias") |
-| `4.9` Avaliação Google | Manter (sem dados conflitantes) |
-| `100%` Aprovação Cambridge | Manter (parceria Cambridge confirmada na timeline) |
+| TrustBar: "7 Anos de historia" | Trocar para **"8"** |
+| Piso da escola | Trocar "piso emborrachado" para **"piso laminado"** (Bercario e Estrutura) |
+| Comunicacao em tempo real (Bercario) | Nao ha comunicacao em tempo real. Fotos semanais + acesso as cameras online + resumo de atividades as sextas |
+| "internacional" (Ed. Infantil bullet) | Remover "internacional" de "Curriculo BNCC + metodologia bilingue internacional" |
+| "e portugues" (Circle Time - Ed. Infantil e Bercario) | Remover "e portugues" das descricoes do Circle Time |
+| Imersao 80% em ingles (nao 50%) | Trocar todas as referencias de "50%" para "80%" (EducacaoInfantil, Metodologia, Fundamental grade) |
+| Musicalizacao nao e bilingue | Remover "bilingue" e "em portugues e ingles" das referencias a musicalizacao |
+| Trocar "Infantil" para "Kids" | Renomear o ciclo nos menus (Header, Footer) e no card da Home |
+| Rotina ~80% em ingles | Atualizar textos e FAQs que mencionam proporcao de ingles |
 
 ---
 
-## Alterações
+## Alteracoes por Arquivo
 
-### Arquivo 1: `src/components/shared/Hero.tsx` (linha 112)
-- Remover `line-clamp-3` para que o texto completo apareça no mobile
-- Manter `lg:line-clamp-none` não será mais necessário
+### 1. `src/components/shared/TrustBar.tsx`
+- Linha 12: `number: '7'` → `number: '8'`
 
-**De:**
-```
-line-clamp-3 lg:line-clamp-none
-```
-**Para:**
-```
-(sem line-clamp)
-```
+### 2. `src/pages/Bercario.tsx`
+- Linha 51: Circle Time descricao - remover "e portugues" → "Musicas, historias e interacoes em ingles de forma ludica."
+- Linha 64: Trocar "piso emborrachado" por "piso laminado"
+- Linha 66: "Comunicacao em tempo real" → "Acompanhamento semanal" com descricao: "Fotos semanais, resumo de atividades as sextas e acesso online as cameras. Voce acompanha o dia a dia do seu bebe."
+- Linha 84: FAQ comunicacao - atualizar para refletir fotos semanais e resumo as sextas (nao relatorio diario)
+- Linha 173: "Comunicacao diaria com fotos e relatorios" → "Fotos semanais e resumo de atividades as sextas"
 
-### Arquivo 2: `src/components/shared/TrustBar.tsx` (linha 12)
-- Alterar `number: '10+'` para `number: '20+'`
-- Alterar `label: 'Anos de experiência'` para `label: 'Anos de experiência'` (manter)
-- Alterar o ícone de `Calendar` para algo mais representativo se necessário, mas `Calendar` funciona
+### 3. `src/pages/EducacaoInfantil.tsx`
+- Linha 49: Circle Time descricao - remover "e portugues" → "Good morning songs, calendar e interacoes em ingles."
+- Linha 53: Musicalizacao descricao - trocar "com repertorio em portugues e ingles" por "com repertorio variado, desenvolvendo ritmo e sensibilidade"
+- Linha 59: "Imersao 50% em ingles" → "Imersao 80% em ingles" e descricao atualizada
+- Linha 61: "Musicalizacao bilingue" → "Musicalizacao" e remover "em portugues e ingles"
+- Linha 70: FAQ - trocar "50%" por "80%" (aproximadamente 80% do dia)
+- Linha 127: Hero headline - trocar "Educacao Infantil" por "Kids"
+- Linha 163: Remover "internacional" do bullet "Curriculo BNCC + metodologia bilingue"
+- Titulo da secao "Momentos da Educacao Infantil" → "Momentos do Kids"
+- Outros titulos internos: "Diferenciais da Educacao Infantil" → "Diferenciais do Kids"
+- Galeria, depoimentos, FAQ titulos: trocar "Educacao Infantil" por "Kids"
 
-Mudança mínima: trocar `'10+'` por `'20+'` na linha 12 do array `trustItems`.
+### 4. `src/pages/Metodologia.tsx`
+- Linha 224: "Ingles como meio de aprendizado (50% do dia)" → "(80% do dia)"
+
+### 5. `src/pages/Fundamental.tsx`
+- Linhas 56-59: Ajustar percentuais da grade curricular para refletir ~80% de ingles na rotina geral
+
+### 6. `src/pages/Estrutura.tsx`
+- Linha 21: "piso emborrachado" → "piso laminado" no playground description
+- Linha 99: "playground com piso de seguranca" → "playground e piso laminado nas salas"
+
+### 7. `src/pages/Index.tsx`
+- Linha 126-128: Card Educacao Infantil - trocar titulo para "Kids"
+- Linha 143: "Imersao Bilingue Real" descricao ja esta ok (nao menciona %)
+- Linha 167: FAQ sobre bilinguismo - atualizar "parte do dia" para "aproximadamente 80% do dia"
+
+### 8. `src/components/layout/Header.tsx`
+- Linha 15: `name: 'Educação Infantil'` → `name: 'Kids'`
+
+### 9. `src/components/layout/Footer.tsx`
+- Linha 8: `name: 'Educação Infantil'` → `name: 'Kids'`
+
+### 10. `src/components/shared/GridDiferenciais.tsx`
+- Linha 31: Descricao padrao de seguranca menciona "Monitoramento 24h" - manter pois cameras gravam continuamente e pais tem acesso online
 
 ---
 
-## Detalhes Técnicos
-- **Hero.tsx linha 112**: remover classes `line-clamp-3 lg:line-clamp-none` do `<p>` do subheadline
-- **TrustBar.tsx linha 12**: alterar valor de `number` de `'10+'` para `'20+'`
-- Nenhuma outra página é afetada, pois o TrustBar da home usa os valores default
+## Nota sobre SEO
+Os meta tags e URLs (`/educacao-infantil`) permanecem inalterados para nao quebrar indexacao existente. A mudanca de "Infantil" para "Kids" e apenas visual/navegacao.
 
