@@ -32,18 +32,7 @@ const seguranca = [
   { icon: Utensils, title: 'Cozinha própria', description: 'Alimentação preparada diariamente, com cardápio supervisionado por nutricionista.' },
 ];
 
-const allImages = Array.from({ length: 12 }, (_, i) => ({
-  id: i + 1,
-  alt: `Foto do ambiente ${i + 1}`,
-  category: ambientes[i % ambientes.length].name,
-}));
-
 export default function Estrutura() {
-  const [activeCategory, setActiveCategory] = useState<string | null>(null);
-
-  const filteredImages = activeCategory
-    ? allImages.filter((img) => img.category === activeCategory)
-    : allImages;
 
   return (
     <Layout>
