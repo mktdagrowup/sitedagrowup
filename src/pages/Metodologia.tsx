@@ -7,7 +7,7 @@ import { FAQAccordion } from '@/components/shared/FAQAccordion';
 import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
 import { Globe, Brain, Heart, Sparkles, BookOpen, Users } from 'lucide-react';
-
+import metodologiaApresentacao from '@/assets/escola/metodologia-apresentacao.jpg';
 
 const pilares = [
   { icon: Globe, title: 'Imersão Natural', description: 'Seu filho não traduz: ele pensa em inglês. A imersão cria conexões neurais diretas com o segundo idioma, como acontece com a língua materna.' },
