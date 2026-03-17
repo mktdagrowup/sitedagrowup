@@ -7,7 +7,7 @@ import { FAQAccordion } from '@/components/shared/FAQAccordion';
 import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
 import { Globe, Brain, Heart, Sparkles, BookOpen, Users } from 'lucide-react';
-
+import metodologiaApresentacao from '@/assets/escola/metodologia-apresentacao.jpg';
 
 const pilares = [
   { icon: Globe, title: 'Imersão Natural', description: 'Seu filho não traduz: ele pensa em inglês. A imersão cria conexões neurais diretas com o segundo idioma, como acontece com a língua materna.' },
@@ -122,9 +122,11 @@ export default function Metodologia() {
               transition={{ duration: 0.5, delay: 0.2 }}
               className="aspect-video overflow-hidden rounded-2xl bg-muted"
             >
-              <div className="flex h-full w-full items-center justify-center text-muted-foreground">
-                [Vídeo ou imagem: aula em inglês acontecendo]
-              </div>
+              <img 
+                src={metodologiaApresentacao} 
+                alt="Aluna apresentando projeto em inglês"
+                className="h-full w-full object-cover"
+              />
             </motion.div>
           </div>
         </div>
