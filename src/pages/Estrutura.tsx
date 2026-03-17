@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { Layout } from '@/components/layout/Layout';
 import { Hero } from '@/components/shared/Hero';
 
@@ -33,18 +32,7 @@ const seguranca = [
   { icon: Utensils, title: 'Cozinha própria', description: 'Alimentação preparada diariamente, com cardápio supervisionado por nutricionista.' },
 ];
 
-const allImages = Array.from({ length: 12 }, (_, i) => ({
-  id: i + 1,
-  alt: `Foto do ambiente ${i + 1}`,
-  category: ambientes[i % ambientes.length].name,
-}));
-
 export default function Estrutura() {
-  const [activeCategory, setActiveCategory] = useState<string | null>(null);
-
-  const filteredImages = activeCategory
-    ? allImages.filter((img) => img.category === activeCategory)
-    : allImages;
 
   return (
     <Layout>
@@ -174,71 +162,6 @@ export default function Estrutura() {
         </div>
       </section>
 
-      {/* Galeria Filtrada */}
-      <section className="section-padding bg-background">
-        <div className="container-custom">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="mb-8"
-          >
-            <h2 className="heading-section text-center"><span className="text-brand-yellow">Galeria</span> de <span className="text-brand-blue">fotos</span></h2>
-            <p className="mt-4 text-muted-foreground text-center">
-              Navegue pelos nossos espaços e imagine seu filho aqui
-            </p>
-          </motion.div>
-
-          {/* Filtros */}
-          <div className="mb-8 flex flex-wrap justify-center gap-2">
-            <button
-              onClick={() => setActiveCategory(null)}
-              className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
-                activeCategory === null
-                  ? 'bg-primary text-primary-foreground'
-                  : 'bg-secondary text-foreground hover:bg-secondary/80'
-              }`}
-            >
-              Todos
-            </button>
-            {ambientes.map((ambiente) => (
-              <button
-                key={ambiente.name}
-                onClick={() => setActiveCategory(ambiente.name)}
-                className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
-                  activeCategory === ambiente.name
-                    ? 'bg-primary text-primary-foreground'
-                    : 'bg-secondary text-foreground hover:bg-secondary/80'
-                }`}
-              >
-                {ambiente.name}
-              </button>
-            ))}
-          </div>
-
-          {/* Grid de Imagens */}
-          <motion.div
-            layout
-            className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4"
-          >
-            {filteredImages.map((image, index) => (
-              <motion.div
-                key={image.id}
-                layout
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="aspect-square overflow-hidden rounded-xl bg-muted"
-              >
-                <div className="flex h-full w-full items-center justify-center text-sm text-muted-foreground">
-                  [Foto {image.id}]
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
 
       {/* Segurança */}
       <GridDiferenciais
