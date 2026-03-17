@@ -122,9 +122,11 @@ export default function Metodologia() {
               transition={{ duration: 0.5, delay: 0.2 }}
               className="aspect-video overflow-hidden rounded-2xl bg-muted"
             >
-              <div className="flex h-full w-full items-center justify-center text-muted-foreground">
-                [Vídeo ou imagem: aula em inglês acontecendo]
-              </div>
+              <img 
+                src={metodologiaApresentacao} 
+                alt="Aluna apresentando projeto em inglês"
+                className="h-full w-full object-cover"
+              />
             </motion.div>
           </div>
         </div>
