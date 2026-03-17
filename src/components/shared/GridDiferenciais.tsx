@@ -118,7 +118,7 @@ export function GridDiferenciais({
                   <h3 className="mt-3 md:mt-4 font-display text-base md:text-lg font-bold text-foreground">
                     {item.title}
                   </h3>
-                  <p className="mt-1 md:mt-2 text-xs md:text-sm text-muted-foreground leading-relaxed line-clamp-3 md:line-clamp-none">
+                  <p className="mt-1 md:mt-2 text-xs md:text-sm text-muted-foreground leading-relaxed">
                     {item.description}
                   </p>
                 </motion.div>
