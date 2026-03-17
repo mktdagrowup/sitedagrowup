@@ -48,7 +48,7 @@ export const timelineData: TimelineBlock[] = [
     icon: '🏅',
     title: 'Chancela OEBi',
     subtitle: 'Reconhecimento como escola bilíngue internacional',
-    body: 'Em 2025, a Grow Up recebeu a chancela da OEBi (Organização de Escolas Bilíngues Internacionais), um selo de qualidade que atesta a excelência do nosso programa bilíngue. Somos uma das únicas duas escolas com este certificado — um reconhecimento que reforça nosso compromisso com a educação bilíngue de verdade.',
+    body: 'Em 2025, a Grow Up recebeu a chancela da OEBi (Organização de Escolas Bilíngues Internacionais), um selo de qualidade que atesta a excelência do nosso programa bilíngue. Somos uma das únicas duas escolas em Santo André com este certificado — um reconhecimento que reforça nosso compromisso com a educação bilíngue de verdade.',
   },
   {
     icon: '🌍',
