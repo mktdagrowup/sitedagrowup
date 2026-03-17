@@ -57,7 +57,6 @@ const gradePortugues = [
   'Matemática (parte)',
   'História',
   'Geografia',
-  'Ensino Religioso',
 ];
 
 const gradeIngles = [
