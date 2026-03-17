@@ -125,7 +125,7 @@ export default function Metodologia() {
               <img 
                 src={metodologiaApresentacao} 
                 alt="Aluna apresentando projeto em inglês"
-                className="h-full w-full object-cover"
+                className="h-full w-full object-cover object-bottom"
               />
             </motion.div>
           </div>
