@@ -275,11 +275,11 @@ export default function Fundamental() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="aspect-[4/5] overflow-hidden rounded-3xl bg-muted shadow-lg lg:order-2 max-w-md mx-auto w-full"
+              className="aspect-[4/3] overflow-hidden rounded-3xl bg-muted shadow-lg lg:order-2"
             >
               <img
                 src={fundamentalCambridgeCertificado}
-                alt="Aluna da Grow Up segurando certificado Cambridge English YLE Flyers"
+                alt="Aluna da Grow Up segurando certificado International Cambridge"
                 className="h-full w-full object-cover"
               />
             </motion.div>
