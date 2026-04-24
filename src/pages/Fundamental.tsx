@@ -24,6 +24,7 @@ import fundamentalFutsal from '@/assets/escola/fundamental-futsal.jpg';
 import fundamentalCiencias from '@/assets/escola/fundamental-ciencias.jpg';
 import fundamentalMeninaPintura from '@/assets/escola/fundamental-menina-pintura.jpg';
 import fundamentalAreiaAzul from '@/assets/escola/fundamental-areia-azul.jpg';
+import fundamentalCambridgeCertificado from '@/assets/escola/fundamental-cambridge-certificado.jpg';
 
 // Imagens para o Hero Carousel do Fundamental
 const heroFundamentalImages = [
@@ -274,11 +275,13 @@ export default function Fundamental() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="aspect-video overflow-hidden rounded-3xl bg-muted shadow-lg lg:order-2"
+              className="aspect-[4/5] overflow-hidden rounded-3xl bg-muted shadow-lg lg:order-2 max-w-md mx-auto w-full"
             >
-              <div className="flex h-full w-full items-center justify-center text-muted-foreground">
-                [Logo Cambridge + alunos com certificados]
-              </div>
+              <img
+                src={fundamentalCambridgeCertificado}
+                alt="Aluna da Grow Up segurando certificado Cambridge English YLE Flyers"
+                className="h-full w-full object-cover"
+              />
             </motion.div>
 
             <motion.div
