@@ -275,7 +275,7 @@ export default function Fundamental() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="aspect-[4/3] overflow-hidden rounded-3xl bg-muted shadow-lg lg:order-2"
+              className="aspect-[5/6] overflow-hidden rounded-3xl bg-muted shadow-lg lg:order-2"
             >
               <img
                 src={fundamentalCambridgeCertificado}
