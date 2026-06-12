@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MessageCircle, X, Calendar, HelpCircle } from 'lucide-react';
 
-const whatsappNumber = '5511939466440';
+const whatsappNumber = '5511978663957';
 
 const options = [
   {

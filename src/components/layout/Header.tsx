@@ -26,7 +26,7 @@ const contactInfo = {
   phone: '(11) 4996-1437',
   email: 'contato@growupescola.com.br',
   address: 'R. Japão, 1058 – Santo André',
-  whatsapp: '5511939466440',
+  whatsapp: '5511978663957',
 };
 
 export function Header() {
