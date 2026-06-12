@@ -88,7 +88,7 @@ const handler = async (req: Request): Promise<Response> => {
               </p>
               
               <div style="text-align: center; margin-top: 30px;">
-                <a href="https://wa.me/5511939466440?text=${encodeURIComponent(`Olá! Sou ${name} e gostaria de agendar uma visita.`)}" 
+                <a href="https://wa.me/5511978663957?text=${encodeURIComponent(`Olá! Sou ${name} e gostaria de agendar uma visita.`)}" 
                    style="display: inline-block; background-color: #25D366; color: white; padding: 14px 28px; text-decoration: none; border-radius: 8px; font-weight: 600;">
                   💬 Falar no WhatsApp
                 </a>

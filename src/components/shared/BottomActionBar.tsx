@@ -2,7 +2,7 @@ import { Calendar, MessageCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useScheduleModal } from '@/contexts/ScheduleModalContext';
 
-const whatsappNumber = '5511939466440';
+const whatsappNumber = '5511978663957';
 const whatsappMessage = 'Olá! Vim pelo site e gostaria de saber mais sobre a Grow Up - Bilingual School.';
 
 export function BottomActionBar() {
