@@ -200,13 +200,13 @@ const Index = () => {
         <meta property="og:description" content="Seu filho fluente em inglês de forma natural. Escola bilíngue com imersão, turmas reduzidas e período integral." />
         <meta property="og:url" content="https://www.growupescola.com.br/" />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content="https://growupescola.lovable.app/og-image.jpg" />
+        <meta property="og:image" content="https://growupescola.com.br/og-image.jpg" />
         
         {/* Twitter Card */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Grow Up Escola Bilíngue em Santo André" />
         <meta name="twitter:description" content="Educação bilíngue com imersão em inglês do berçário ao 5º ano. Turmas reduzidas e fluência real." />
-        <meta name="twitter:image" content="https://growupescola.lovable.app/og-image.jpg" />
+        <meta name="twitter:image" content="https://growupescola.com.br/og-image.jpg" />
       </Helmet>
 
       {/* Hero Section */}

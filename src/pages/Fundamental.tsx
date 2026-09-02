@@ -113,13 +113,13 @@ export default function Fundamental() {
         <meta property="og:description" content="Ensino Fundamental bilíngue com currículo BNCC completo e preparação para certificações Cambridge. Fluência real em inglês." />
         <meta property="og:url" content="https://www.growupescola.com.br/fundamental" />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content="https://growupescola.lovable.app/og-image.jpg" />
+        <meta property="og:image" content="https://growupescola.com.br/og-image.jpg" />
         
         {/* Twitter Card */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Fundamental I Bilíngue em Santo André | 1º ao 5º ano | Grow Up" />
         <meta name="twitter:description" content="Ensino Fundamental bilíngue com currículo BNCC e preparação Cambridge. Fluência real em inglês." />
-        <meta name="twitter:image" content="https://growupescola.lovable.app/og-image.jpg" />
+        <meta name="twitter:image" content="https://growupescola.com.br/og-image.jpg" />
       </Helmet>
 
       

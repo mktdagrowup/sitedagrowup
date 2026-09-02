@@ -35,13 +35,13 @@ export default function Sobre() {
         <meta property="og:description" content="Conheça nossa história, missão e a equipe apaixonada por educação bilíngue que cuida do seu filho." />
         <meta property="og:url" content="https://www.growupescola.com.br/sobre" />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content="https://growupescola.lovable.app/og-image.jpg" />
+        <meta property="og:image" content="https://growupescola.com.br/og-image.jpg" />
         
         {/* Twitter Card */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Sobre a Grow Up | Escola Bilíngue em Santo André" />
         <meta name="twitter:description" content="Conheça nossa história, missão e equipe apaixonada por educação bilíngue." />
-        <meta name="twitter:image" content="https://growupescola.lovable.app/og-image.jpg" />
+        <meta name="twitter:image" content="https://growupescola.com.br/og-image.jpg" />
       </Helmet>
 
       

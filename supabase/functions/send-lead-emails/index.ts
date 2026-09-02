@@ -1,13 +1,18 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { Resend } from "https://esm.sh/resend@2.0.0";
 
-const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
+const ALLOWED_ORIGINS = [
+  "https://growupescola.com.br",
+  "https://www.growupescola.com.br",
+];
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
-};
+const MAX_BODY_BYTES = 8_192;
+const EMAIL_MAX_LENGTH = 254;
+const NAME_MIN_LENGTH = 2;
+const NAME_MAX_LENGTH = 100;
+const TEXT_MAX_LENGTH = 80;
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 interface LeadData {
   name: string;
@@ -17,42 +22,135 @@ interface LeadData {
   preferredPeriod: string;
 }
 
+function isAllowedOrigin(origin: string): boolean {
+  if (ALLOWED_ORIGINS.includes(origin)) return true;
+  if (/^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(origin)) return true;
+  if (/^https:\/\/[\w.-]+\.vercel\.app$/.test(origin)) return true;
+  return false;
+}
+
+function corsHeaders(origin: string | null): Record<string, string> {
+  const allowedOrigin =
+    origin && isAllowedOrigin(origin) ? origin : ALLOWED_ORIGINS[0];
+
+  return {
+    "Access-Control-Allow-Origin": allowedOrigin,
+    "Access-Control-Allow-Headers":
+      "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    Vary: "Origin",
+  };
+}
+
+function jsonResponse(
+  body: Record<string, unknown>,
+  status: number,
+  headers: Record<string, string>,
+): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "Content-Type": "application/json", ...headers },
+  });
+}
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function asTrimmedString(value: unknown, maxLength: number): string | null {
+  if (typeof value !== "string") return null;
+  const trimmed = value.trim();
+  if (!trimmed || trimmed.length > maxLength) return null;
+  return trimmed;
+}
+
+function parseLead(payload: unknown): LeadData | null {
+  if (!payload || typeof payload !== "object") return null;
+
+  const data = payload as Record<string, unknown>;
+  const name = asTrimmedString(data.name, NAME_MAX_LENGTH);
+  const email = asTrimmedString(data.email, EMAIL_MAX_LENGTH)?.toLowerCase();
+  const childAge = asTrimmedString(data.childAge, TEXT_MAX_LENGTH);
+  const preferredPeriod = asTrimmedString(data.preferredPeriod, TEXT_MAX_LENGTH);
+  const rawPhone = asTrimmedString(data.phone, 32);
+
+  if (!name || name.length < NAME_MIN_LENGTH || !email || !childAge || !preferredPeriod || !rawPhone) {
+    return null;
+  }
+
+  if (!EMAIL_REGEX.test(email)) return null;
+
+  const phoneDigits = rawPhone.replace(/\D/g, "");
+  if (phoneDigits.length < 10 || phoneDigits.length > 11) return null;
+
+  return { name, phone: phoneDigits, email, childAge, preferredPeriod };
+}
+
 const handler = async (req: Request): Promise<Response> => {
-  // Handle CORS preflight requests
+  const headers = corsHeaders(req.headers.get("Origin"));
+
   if (req.method === "OPTIONS") {
-    return new Response(null, { headers: corsHeaders });
+    return new Response(null, { status: 204, headers });
+  }
+
+  if (req.method !== "POST") {
+    return jsonResponse({ error: "Método não permitido" }, 405, headers);
+  }
+
+  const origin = req.headers.get("Origin");
+  if (origin && !isAllowedOrigin(origin)) {
+    return jsonResponse({ error: "Origem não permitida" }, 403, headers);
   }
 
   try {
-    const { name, phone, email, childAge, preferredPeriod }: LeadData = await req.json();
-
-    // Validate required fields
-    if (!name || !phone || !email || !childAge || !preferredPeriod) {
-      throw new Error("Campos obrigatórios faltando");
+    const rawBody = await req.text();
+    if (!rawBody || rawBody.length > MAX_BODY_BYTES) {
+      return jsonResponse({ error: "Requisição inválida" }, 400, headers);
     }
 
-    // Validate email format
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
-      throw new Error("E-mail inválido");
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(rawBody);
+    } catch {
+      return jsonResponse({ error: "Requisição inválida" }, 400, headers);
     }
 
-    // Validate phone format (10-11 digits)
-    const phoneDigits = phone.replace(/\D/g, '');
-    if (phoneDigits.length < 10 || phoneDigits.length > 11) {
-      throw new Error("Telefone inválido");
+    const lead = parseLead(parsed);
+    if (!lead) {
+      return jsonResponse({ error: "Dados inválidos" }, 400, headers);
     }
 
-    // Format phone for WhatsApp link
-    const whatsappPhone = phoneDigits.startsWith('55') ? phoneDigits : `55${phoneDigits}`;
-    const formattedPhone = `(${phoneDigits.slice(0, 2)}) ${phoneDigits.slice(2, 7)}-${phoneDigits.slice(7)}`;
+    const apiKey = Deno.env.get("RESEND_API_KEY");
+    if (!apiKey) {
+      console.error("send-lead-emails: missing mail provider configuration");
+      return jsonResponse(
+        { error: "Não foi possível enviar. Tente novamente." },
+        500,
+        headers,
+      );
+    }
 
-    // Send emails in parallel
+    const resend = new Resend(apiKey);
+    const safeName = escapeHtml(lead.name);
+    const safeEmail = escapeHtml(lead.email);
+    const safeChildAge = escapeHtml(lead.childAge);
+    const safePeriod = escapeHtml(lead.preferredPeriod);
+    const formattedPhone = `(${lead.phone.slice(0, 2)}) ${lead.phone.slice(2, 7)}-${lead.phone.slice(7)}`;
+    const safePhone = escapeHtml(formattedPhone);
+    const whatsappPhone = lead.phone.startsWith("55") ? lead.phone : `55${lead.phone}`;
+    const receivedAt = new Date().toLocaleString("pt-BR", {
+      timeZone: "America/Sao_Paulo",
+    });
+
     const [leadEmailResult, commercialEmailResult] = await Promise.all([
-      // Email to Lead
       resend.emails.send({
         from: "Grow Up Escola <naoresponda@growupescola.com.br>",
-        to: [email],
+        to: [lead.email],
         subject: "Recebemos sua solicitação de visita! 📅",
         html: `
           <!DOCTYPE html>
@@ -70,7 +168,7 @@ const handler = async (req: Request): Promise<Response> => {
               </div>
               
               <h1 style="color: #1a1a1a; font-size: 24px; margin-bottom: 20px; text-align: center;">
-                Olá, ${name}! 👋
+                Olá, ${safeName}! 👋
               </h1>
               
               <p style="color: #666; font-size: 16px; line-height: 1.6; margin-bottom: 20px;">
@@ -79,8 +177,8 @@ const handler = async (req: Request): Promise<Response> => {
               
               <div style="background-color: #f9fafb; border-radius: 12px; padding: 20px; margin-bottom: 20px;">
                 <h3 style="color: #1a1a1a; font-size: 16px; margin-bottom: 15px;">Resumo da sua solicitação:</h3>
-                <p style="color: #666; margin: 8px 0;"><strong>Idade da criança:</strong> ${childAge}</p>
-                <p style="color: #666; margin: 8px 0;"><strong>Período de interesse:</strong> ${preferredPeriod}</p>
+                <p style="color: #666; margin: 8px 0;"><strong>Idade da criança:</strong> ${safeChildAge}</p>
+                <p style="color: #666; margin: 8px 0;"><strong>Período de interesse:</strong> ${safePeriod}</p>
               </div>
               
               <p style="color: #666; font-size: 16px; line-height: 1.6; margin-bottom: 20px;">
@@ -88,7 +186,7 @@ const handler = async (req: Request): Promise<Response> => {
               </p>
               
               <div style="text-align: center; margin-top: 30px;">
-                <a href="https://wa.me/5511978663957?text=${encodeURIComponent(`Olá! Sou ${name} e gostaria de agendar uma visita.`)}" 
+                <a href="https://wa.me/5511978663957?text=${encodeURIComponent(`Olá! Sou ${lead.name} e gostaria de agendar uma visita.`)}" 
                    style="display: inline-block; background-color: #25D366; color: white; padding: 14px 28px; text-decoration: none; border-radius: 8px; font-weight: 600;">
                   💬 Falar no WhatsApp
                 </a>
@@ -106,12 +204,10 @@ const handler = async (req: Request): Promise<Response> => {
           </html>
         `,
       }),
-
-      // Email to Commercial Team
       resend.emails.send({
         from: "Site Grow Up <site@growupescola.com.br>",
         to: ["contato@growupescola.com.br"],
-        subject: `🎯 Novo Lead - ${name}`,
+        subject: `🎯 Novo Lead - ${lead.name}`,
         html: `
           <!DOCTYPE html>
           <html>
@@ -129,25 +225,25 @@ const handler = async (req: Request): Promise<Response> => {
               
               <div style="background-color: #f9fafb; border-radius: 12px; padding: 20px; margin-bottom: 20px;">
                 <p style="color: #1a1a1a; margin: 10px 0; font-size: 16px;">
-                  <strong>👤 Nome:</strong> ${name}
+                  <strong>👤 Nome:</strong> ${safeName}
                 </p>
                 <p style="color: #1a1a1a; margin: 10px 0; font-size: 16px;">
-                  <strong>📱 Telefone:</strong> ${formattedPhone}
+                  <strong>📱 Telefone:</strong> ${safePhone}
                 </p>
                 <p style="color: #1a1a1a; margin: 10px 0; font-size: 16px;">
-                  <strong>✉️ E-mail:</strong> ${email}
+                  <strong>✉️ E-mail:</strong> ${safeEmail}
                 </p>
                 <hr style="border: none; border-top: 1px solid #ddd; margin: 15px 0;">
                 <p style="color: #1a1a1a; margin: 10px 0; font-size: 16px;">
-                  <strong>👶 Idade da criança:</strong> ${childAge}
+                  <strong>👶 Idade da criança:</strong> ${safeChildAge}
                 </p>
                 <p style="color: #1a1a1a; margin: 10px 0; font-size: 16px;">
-                  <strong>🕐 Período:</strong> ${preferredPeriod}
+                  <strong>🕐 Período:</strong> ${safePeriod}
                 </p>
               </div>
               
               <div style="text-align: center; margin-top: 30px;">
-                <a href="https://wa.me/${whatsappPhone}?text=${encodeURIComponent(`Olá ${name}! Somos da Grow Up - Bilingual School. Recebemos seu interesse em conhecer nossa escola. Podemos agendar uma visita?`)}" 
+                <a href="https://wa.me/${whatsappPhone}?text=${encodeURIComponent(`Olá ${lead.name}! Somos da Grow Up - Bilingual School. Recebemos seu interesse em conhecer nossa escola. Podemos agendar uma visita?`)}" 
                    style="display: inline-block; background-color: #25D366; color: white; padding: 14px 28px; text-decoration: none; border-radius: 8px; font-weight: 600; margin-right: 10px;">
                   💬 Contatar via WhatsApp
                 </a>
@@ -156,7 +252,7 @@ const handler = async (req: Request): Promise<Response> => {
               <hr style="border: none; border-top: 1px solid #eee; margin: 30px 0;">
               
               <p style="color: #999; font-size: 12px; text-align: center;">
-                Lead recebido em ${new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' })}
+                Lead recebido em ${escapeHtml(receivedAt)}
               </p>
             </div>
           </body>
@@ -165,27 +261,42 @@ const handler = async (req: Request): Promise<Response> => {
       }),
     ]);
 
-    console.log("Lead email sent:", leadEmailResult);
-    console.log("Commercial email sent:", commercialEmailResult);
+    const leadFailed = Boolean(leadEmailResult.error);
+    const commercialFailed = Boolean(commercialEmailResult.error);
 
-    return new Response(
-      JSON.stringify({ 
+    if (leadFailed || commercialFailed) {
+      console.error("send-lead-emails: provider rejected one or more messages", {
+        leadOk: !leadFailed,
+        commercialOk: !commercialFailed,
+      });
+      return jsonResponse(
+        { error: "Não foi possível enviar. Tente novamente." },
+        500,
+        headers,
+      );
+    }
+
+    console.log("send-lead-emails: messages accepted", {
+      leadOk: true,
+      commercialOk: true,
+    });
+
+    return jsonResponse(
+      {
         success: true,
-        message: "E-mails enviados com sucesso" 
-      }),
-      {
-        status: 200,
-        headers: { "Content-Type": "application/json", ...corsHeaders },
-      }
+        message: "E-mails enviados com sucesso",
+      },
+      200,
+      headers,
     );
-  } catch (error: any) {
-    console.error("Error in send-lead-emails function:", error);
-    return new Response(
-      JSON.stringify({ error: error.message }),
-      {
-        status: 500,
-        headers: { "Content-Type": "application/json", ...corsHeaders },
-      }
+  } catch (error) {
+    console.error("send-lead-emails: unexpected failure", {
+      name: error instanceof Error ? error.name : "unknown",
+    });
+    return jsonResponse(
+      { error: "Não foi possível enviar. Tente novamente." },
+      500,
+      headers,
     );
   }
 };

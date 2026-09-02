@@ -50,13 +50,13 @@ export default function Estrutura() {
         <meta property="og:description" content="Salas amplas, playground seguro, biblioteca bilíngue e ambientes projetados para o desenvolvimento integral em Santo André." />
         <meta property="og:url" content="https://www.growupescola.com.br/estrutura" />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content="https://growupescola.lovable.app/og-image.jpg" />
+        <meta property="og:image" content="https://growupescola.com.br/og-image.jpg" />
         
         {/* Twitter Card */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Estrutura da Escola | Grow Up Escola Bilíngue" />
         <meta name="twitter:description" content="Conheça nossa estrutura: salas amplas, playground seguro e biblioteca bilíngue em Santo André." />
-        <meta name="twitter:image" content="https://growupescola.lovable.app/og-image.jpg" />
+        <meta name="twitter:image" content="https://growupescola.com.br/og-image.jpg" />
       </Helmet>
 
       

@@ -92,13 +92,13 @@ export default function Contato() {
         <meta property="og:description" content="Agende uma visita gratuita e conheça a Grow Up pessoalmente. Estrutura completa, metodologia bilíngue e vagas abertas em Santo André." />
         <meta property="og:url" content="https://www.growupescola.com.br/contato" />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content="https://growupescola.lovable.app/og-image.jpg" />
+        <meta property="og:image" content="https://growupescola.com.br/og-image.jpg" />
         
         {/* Twitter Card */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Agendar Visita Gratuita | Grow Up Escola Bilíngue" />
         <meta name="twitter:description" content="Visita gratuita à Grow Up. Conheça nossa metodologia bilíngue e estrutura em Santo André." />
-        <meta name="twitter:image" content="https://growupescola.lovable.app/og-image.jpg" />
+        <meta name="twitter:image" content="https://growupescola.com.br/og-image.jpg" />
       </Helmet>
 
       {/* Hero com Form */}
