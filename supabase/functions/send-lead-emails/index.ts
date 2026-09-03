@@ -13,6 +13,8 @@ const NAME_MAX_LENGTH = 100;
 const TEXT_MAX_LENGTH = 80;
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const LOGO_URL = "https://www.growupescola.com.br/logo-horizontal.png";
+const LOGO_HTML = `<img src="${LOGO_URL}" alt="Grow Up - Bilingual School" width="220" style="display:block;margin:0 auto;width:220px;max-width:100%;height:auto;border:0;" />`;
 
 interface LeadData {
   name: string;
@@ -162,9 +164,7 @@ const handler = async (req: Request): Promise<Response> => {
           <body style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background-color: #f5f5f5;">
             <div style="max-width: 600px; margin: 0 auto; background-color: white; padding: 40px; border-radius: 16px; margin-top: 20px; margin-bottom: 20px;">
               <div style="text-align: center; margin-bottom: 30px;">
-                <div style="width: 60px; height: 60px; background-color: #EF4444; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;">
-                  <span style="color: white; font-size: 24px; font-weight: bold;">G</span>
-                </div>
+                ${LOGO_HTML}
               </div>
               
               <h1 style="color: #1a1a1a; font-size: 24px; margin-bottom: 20px; text-align: center;">
@@ -217,6 +217,9 @@ const handler = async (req: Request): Promise<Response> => {
           </head>
           <body style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background-color: #f5f5f5;">
             <div style="max-width: 600px; margin: 0 auto; background-color: white; padding: 40px; border-radius: 16px; margin-top: 20px; margin-bottom: 20px;">
+              <div style="text-align: center; margin-bottom: 24px;">
+                ${LOGO_HTML}
+              </div>
               <div style="background-color: #EF4444; color: white; padding: 20px; border-radius: 12px; margin-bottom: 30px; text-align: center;">
                 <h1 style="margin: 0; font-size: 24px;">🎯 Novo Lead do Site!</h1>
               </div>
