@@ -50,7 +50,7 @@ const periodOptions = [
   { value: 'integral', label: 'Integral (7h às 19h)' },
 ];
 
-const whatsappNumber = '5511939466440';
+const whatsappNumber = '5511978663957';
 
 type FormStatus = 'idle' | 'submitting' | 'success' | 'error';
 

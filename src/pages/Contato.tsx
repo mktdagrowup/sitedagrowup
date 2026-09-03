@@ -24,8 +24,8 @@ const contactInfo = [
   {
     icon: MessageCircle,
     label: 'WhatsApp',
-    value: '(11) 93946-6440',
-    href: 'https://wa.me/5511939466440?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20uma%20visita%20%C3%A0%20Grow%20Up%20-%20Bilingual%20School.',
+    value: '(11) 97866-3957',
+    href: 'https://wa.me/5511978663957?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20uma%20visita%20%C3%A0%20Grow%20Up%20-%20Bilingual%20School.',
   },
   {
     icon: Mail,
@@ -162,7 +162,7 @@ export default function Contato() {
                 className="mt-8"
               >
                 <a
-                  href="https://wa.me/5511939466440?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20uma%20visita%20%C3%A0%20Grow%20Up%20-%20Bilingual%20School."
+                  href="https://wa.me/5511978663957?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20uma%20visita%20%C3%A0%20Grow%20Up%20-%20Bilingual%20School."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-[#128C7E] hover:scale-105"

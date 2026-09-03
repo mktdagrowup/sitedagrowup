@@ -134,7 +134,7 @@ export function MultiStepForm({ onSubmit }: MultiStepFormProps) {
     }
   };
 
-  const whatsappUrl = `https://wa.me/5511939466440?text=${encodeURIComponent('Olá! Acabei de solicitar uma visita pelo site. Gostaria de confirmar o agendamento!')}`;
+  const whatsappUrl = `https://wa.me/5511978663957?text=${encodeURIComponent('Olá! Acabei de solicitar uma visita pelo site. Gostaria de confirmar o agendamento!')}`;
 
   if (isSuccess) {
     return (
