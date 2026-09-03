@@ -4,6 +4,7 @@ import { Resend } from "https://esm.sh/resend@2.0.0";
 const ALLOWED_ORIGINS = [
   "https://growupescola.com.br",
   "https://www.growupescola.com.br",
+  "https://links.growupescola.com.br",
 ];
 
 const MAX_BODY_BYTES = 8_192;

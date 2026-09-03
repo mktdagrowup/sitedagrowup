@@ -156,7 +156,7 @@ export function ScheduleVisitModal() {
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && handleClose()}>
-      <DialogContent className="sm:max-w-[425px] p-0 gap-0 overflow-hidden">
+      <DialogContent className="w-[calc(100%-1.25rem)] max-h-[90dvh] overflow-y-auto p-0 gap-0 sm:w-full sm:max-w-[425px]">
         <AnimatePresence mode="wait">
           {status === 'success' ? (
             <motion.div

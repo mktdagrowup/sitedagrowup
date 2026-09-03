@@ -10,6 +10,7 @@
 /estrutura/
 /sobre/
 /contato/
+/links/
 /blog/
 
 # Legal
