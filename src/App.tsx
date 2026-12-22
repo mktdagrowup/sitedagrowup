@@ -6,6 +6,8 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { ScheduleModalProvider } from "@/contexts/ScheduleModalContext";
 import { ScheduleVisitModal } from "@/components/shared/ScheduleVisitModal";
+import { WhatsAppMenuProvider } from "@/contexts/WhatsAppMenuContext";
+import { WhatsAppMenu } from "@/components/shared/WhatsAppMenu";
 import { isLinksHostname } from "@/lib/host";
 import Index from "./pages/Index";
 import Links from "./pages/Links";
@@ -30,9 +32,11 @@ const App = () => (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <ScheduleModalProvider>
+        <WhatsAppMenuProvider>
           <Toaster />
           <Sonner />
           <ScheduleVisitModal />
+          <WhatsAppMenu />
           <BrowserRouter>
             <Routes>
               {isLinksHost ? (
@@ -61,6 +65,7 @@ const App = () => (
               )}
             </Routes>
           </BrowserRouter>
+        </WhatsAppMenuProvider>
         </ScheduleModalProvider>
       </TooltipProvider>
     </QueryClientProvider>

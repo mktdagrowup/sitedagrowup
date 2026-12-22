@@ -4,6 +4,7 @@ import { Menu, X, ChevronDown, Phone, Mail, MapPin, Home } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { useScheduleModal } from '@/contexts/ScheduleModalContext';
+import { useWhatsAppMenu } from '@/contexts/WhatsAppMenuContext';
 import logoHorizontal from '@/assets/logo-horizontal.png';
 
 const navigation = [
@@ -35,6 +36,7 @@ export function Header() {
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const location = useLocation();
   const { openModal } = useScheduleModal();
+  const { openMenu: openWhatsAppMenu } = useWhatsAppMenu();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -280,16 +282,16 @@ export function Header() {
                   >
                     Agendar Visita
                   </Button>
-                  <a
-                    href={`https://wa.me/${contactInfo.whatsapp}?text=${encodeURIComponent('Olá! Vim pelo site e gostaria de saber mais sobre a Grow Up - Bilingual School.')}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="col-span-2"
+                  <Button
+                    variant="outline"
+                    className="col-span-2 w-full h-12 border-2 border-[#25D366] text-[#25D366] hover:bg-[#25D366] hover:text-white"
+                    onClick={() => {
+                      setIsMobileMenuOpen(false);
+                      openWhatsAppMenu();
+                    }}
                   >
-                    <Button variant="outline" className="w-full h-12 border-2 border-[#25D366] text-[#25D366] hover:bg-[#25D366] hover:text-white">
-                      WhatsApp
-                    </Button>
-                  </a>
+                    WhatsApp
+                  </Button>
                 </div>
               </div>
 
