@@ -1,18 +1,10 @@
-# Grow Up Escola Bilíngue - Sitemap
-# https://www.growupescola.com.br
-
-# Páginas principais
-/
-/bercario/
-/educacao-infantil/
-/fundamental/
-/metodologia/
-/estrutura/
-/sobre/
-/contato/
-/links/
-/blog/
-
-# Legal
-/politica-de-privacidade/
-/termos-de-uso/
+https://www.growupescola.com.br/
+https://www.growupescola.com.br/bercario
+https://www.growupescola.com.br/educacao-infantil
+https://www.growupescola.com.br/fundamental
+https://www.growupescola.com.br/metodologia
+https://www.growupescola.com.br/estrutura
+https://www.growupescola.com.br/sobre
+https://www.growupescola.com.br/contato
+https://www.growupescola.com.br/politica-de-privacidade
+https://www.growupescola.com.br/termos-de-uso
