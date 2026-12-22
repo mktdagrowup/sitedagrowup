@@ -24,7 +24,7 @@ import bercarioAtividadeColetiva from '@/assets/escola/bercario-atividade-coleti
 import bercarioProfessora from '@/assets/escola/bercario-professora.jpg';
 import bercarioAranha from '@/assets/escola/bercario-aranha.jpg';
 import bercarioMotor from '@/assets/escola/bercario-motor.jpg';
-import bercarioPinturaGrupo from '@/assets/escola/bercario-pintura-grupo.jpg';
+import bercarioBebeDesenho from '@/assets/escola/bercario-bebe-desenho.jpg';
 import bercarioBebeTapete from '@/assets/escola/bercario-bebe-tapete.jpg';
 import bercarioBrincadeiraChao from '@/assets/escola/bercario-brincadeira-chao.jpg';
 
@@ -33,7 +33,7 @@ const heroBercarioImages = [
   { src: bercarioBebeTapete, alt: 'Bebê sorrindo no tapete verde do berçário' },
   { src: bercarioPiscinaBolinhas, alt: 'Bebê brincando na piscina de bolinhas coloridas' },
   { src: bercarioMotor, alt: 'Bebê em atividade de coordenação motora' },
-  { src: bercarioPinturaGrupo, alt: 'Bebês em atividade de pintura em grupo' },
+  { src: bercarioBebeDesenho, alt: 'Bebê desenhando com canetinha no pátio' },
 ];
 
 // Galeria do berçário - bebês em atividades reais

@@ -17,7 +17,7 @@ import { Globe, Users, Shield, BookOpen, Heart, Sparkles } from 'lucide-react';
 // Imagens do Berçário
 import bercarioMotor from '@/assets/escola/bercario-motor.jpg';
 import bercarioPiscina from '@/assets/escola/bercario-piscina-bolinhas.jpg';
-import bercarioPintura from '@/assets/escola/bercario-pintura-grupo.jpg';
+import bercarioDesenho from '@/assets/escola/bercario-bebe-desenho.jpg';
 
 // Imagens da Educação Infantil
 import infantilLego from '@/assets/escola/infantil-lego.jpg';
@@ -60,8 +60,8 @@ const allHeroImages = [
   src: bercarioPiscina,
   alt: 'Bebês brincando na piscina de bolinhas'
 }, {
-  src: bercarioPintura,
-  alt: 'Atividade de pintura com bebês'
+  src: bercarioDesenho,
+  alt: 'Bebê desenhando com canetinha no pátio'
 },
 // Educação Infantil
 {
