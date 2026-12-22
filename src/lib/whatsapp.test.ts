@@ -25,3 +25,19 @@ describe("trackWhatsApp", () => {
     });
   });
 });
+
+describe("conversão do Google Ads", () => {
+  it("dispara só a conversão da etapa escolhida, e nada para secretaria", () => {
+    const calls: unknown[][] = [];
+    const w = window as Window & { dataLayer?: unknown[]; gtag?: (...a: unknown[]) => void };
+    w.dataLayer = [];
+    w.gtag = (...a: unknown[]) => calls.push(a);
+    trackWhatsApp("secretaria");
+    expect(calls).toHaveLength(0);
+    trackWhatsApp("matricula", { etapa: "grade", idade_crianca: 7 });
+    expect(calls).toEqual([
+      ["event", "conversion", { send_to: "AW-18125157953/nNkLCMGAt9IdEMHs38JD", value: 1, currency: "BRL" }],
+    ]);
+    delete w.gtag;
+  });
+});

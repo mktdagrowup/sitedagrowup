@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { etapaNome, etapaPorIdade, idadeOptions, openWhatsApp, trackWhatsApp } from '@/lib/whatsapp';
+import { WHATSAPP_SECRETARIA, etapaNome, etapaPorIdade, idadeOptions, openWhatsApp, trackWhatsApp } from '@/lib/whatsapp';
 
 type Step = 'menu' | 'matricula';
 
@@ -33,7 +33,7 @@ export function WhatsAppMenu() {
 
   const handleSimples = (assunto: 'secretaria' | 'curriculos') => {
     trackWhatsApp(assunto);
-    openWhatsApp(mensagens[assunto]);
+    openWhatsApp(mensagens[assunto], WHATSAPP_SECRETARIA);
     handleClose();
   };
 

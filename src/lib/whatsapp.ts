@@ -1,4 +1,7 @@
+/** Matrículas (mesmo número do restante do site) */
 export const WHATSAPP_NUMBER = '5511978663957';
+/** Secretaria e Currículos */
+export const WHATSAPP_SECRETARIA = '551149961437';
 
 export type Etapa = 'baby' | 'kids' | 'grade';
 export type WhatsAppAssunto = 'matricula' | 'secretaria' | 'curriculos';
@@ -30,17 +33,27 @@ export const etapaNome: Record<Etapa, string> = {
   grade: 'Fundamental I',
 };
 
-export function whatsappUrl(message: string) {
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+export function whatsappUrl(message: string, number: string = WHATSAPP_NUMBER) {
+  return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 }
 
-export function openWhatsApp(message: string) {
-  const url = whatsappUrl(message);
+export function openWhatsApp(message: string, number: string = WHATSAPP_NUMBER) {
+  const url = whatsappUrl(message, number);
   const win = window.open(url, '_blank', 'noopener,noreferrer');
   if (!win) window.location.href = url;
 }
 
-type DataLayerWindow = Window & { dataLayer?: Record<string, unknown>[] };
+type DataLayerWindow = Window & {
+  dataLayer?: Record<string, unknown>[];
+  gtag?: (...args: unknown[]) => void;
+};
+
+/** Ações de conversão "WhatsApp Matrícula - Baby/Kids/Grade" no Google Ads (criadas em 22/12/2026) */
+export const conversaoMatricula: Record<Etapa, string> = {
+  baby: 'AW-18125157953/trYMCLuAt9IdEMHs38JD',
+  kids: 'AW-18125157953/YUwxCL6At9IdEMHs38JD',
+  grade: 'AW-18125157953/nNkLCMGAt9IdEMHs38JD',
+};
 
 /**
  * Envia o evento ao Google Tag Manager (GTM-KFXG92WC).
@@ -51,4 +64,9 @@ export function trackWhatsApp(assunto: WhatsAppAssunto, extra: Record<string, un
   const w = window as DataLayerWindow;
   w.dataLayer = w.dataLayer || [];
   w.dataLayer.push({ event: `whatsapp_${assunto}`, whatsapp_assunto: assunto, ...extra });
+
+  const etapa = extra.etapa as Etapa | undefined;
+  if (assunto === 'matricula' && etapa && typeof w.gtag === 'function') {
+    w.gtag('event', 'conversion', { send_to: conversaoMatricula[etapa], value: 1.0, currency: 'BRL' });
+  }
 }
