@@ -26,7 +26,7 @@ const ambientes = [
 ];
 
 const seguranca = [
-  { icon: Camera, title: 'Monitoramento 24 horas', description: 'Câmeras em todos os ambientes com gravação contínua e acesso controlado para a equipe.' },
+  { icon: Camera, title: 'Monitoramento 24 horas', description: 'Câmeras em todos os ambientes com gravação contínua e acesso ao vivo para os pais.' },
   { icon: Shield, title: 'Acesso biométrico', description: 'Entrada e saída de alunos controlada por biometria. Apenas responsáveis autorizados.' },
   { icon: Heart, title: 'Enfermaria equipada', description: 'Espaço para primeiros socorros com profissional treinado disponível em período integral.' },
   { icon: Utensils, title: 'Cozinha própria', description: 'Alimentação preparada diariamente, com cardápio supervisionado por nutricionista.' },
