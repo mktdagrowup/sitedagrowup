@@ -659,6 +659,13 @@
   box-shadow: 0 8px 24px -8px rgb(0 99 190 / 0.55);
 }
 
+.links-tree .tree-btn-whatsapp {
+  background: white;
+  color: #25D366;
+  border: 2px solid #25D366;
+  box-shadow: 0 8px 24px -10px rgb(37 211 102 / 0.6);
+}
+
 .links-tree .tree-btn-outline {
   background: white;
   color: #0063BE;

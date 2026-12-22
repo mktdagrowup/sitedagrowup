@@ -7,7 +7,7 @@ interface LinkButtonProps {
   icon?: LucideIcon;
   emoji?: string;
   children: React.ReactNode;
-  variant?: "green" | "red" | "blue" | "outline";
+  variant?: "green" | "red" | "blue" | "outline" | "whatsapp";
   className?: string;
   external?: boolean;
   delay?: number;

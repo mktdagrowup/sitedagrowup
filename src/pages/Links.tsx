@@ -1,5 +1,5 @@
 import { Helmet } from "react-helmet-async";
-import { BookOpen, Globe, MapPin } from "lucide-react";
+import { BookOpen, Calendar, Globe, MapPin, MessageCircle } from "lucide-react";
 import growupLogo from "@/assets/links/growup-logo.png";
 import growupLogoHorizontal from "@/assets/links/growup-logo-horizontal.png";
 import { OrganicShapes } from "@/components/links/OrganicShapes";
@@ -65,10 +65,10 @@ export default function Links() {
 
         <nav aria-label="Links da Grow Up" className="flex-1 space-y-7">
           <section className="space-y-3">
-            <LinkButton variant="green" emoji="✅" onClick={openModal} delay={100}>
+            <LinkButton variant="red" icon={Calendar} onClick={openModal} delay={100}>
               Matrículas 2027 · Agendar visita
             </LinkButton>
-            <LinkButton variant="red" emoji="💬" onClick={openMenu} delay={150}>
+            <LinkButton variant="whatsapp" icon={MessageCircle} onClick={openMenu} delay={150}>
               Falar no WhatsApp
             </LinkButton>
           </section>
