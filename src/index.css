@@ -666,6 +666,24 @@
   box-shadow: 0 8px 24px -10px rgb(37 211 102 / 0.6);
 }
 
+.links-tree .tree-btn-baby {
+  background: #FFF4CC;
+  color: #8A6400;
+  border: 2px dashed rgb(254 191 1 / 0.7);
+}
+
+.links-tree .tree-btn-kids {
+  background: #FFE3E2;
+  color: #B3201B;
+  border: 2px dashed rgb(254 59 52 / 0.5);
+}
+
+.links-tree .tree-btn-grade {
+  background: #DCEBFA;
+  color: #0063BE;
+  border: 2px dashed rgb(0 99 190 / 0.45);
+}
+
 .links-tree .tree-btn-outline {
   background: white;
   color: #0063BE;
