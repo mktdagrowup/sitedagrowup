@@ -25,7 +25,7 @@ export default function TermosUso() {
           >
             <h1 className="heading-display text-center">Termos de Uso</h1>
             <p className="mt-4 text-center text-muted-foreground">
-              Última atualização: [Data de atualização]
+              Última atualização: 22 de dezembro de 2026
             </p>
 
             <div className="mt-12 space-y-8 text-muted-foreground">
@@ -103,7 +103,7 @@ export default function TermosUso() {
                 <h2 className="heading-subsection text-foreground">8. Lei Aplicável</h2>
                 <p className="mt-4">
                   Estes Termos são regidos pelas leis brasileiras. Qualquer disputa será 
-                  submetida ao foro da comarca de [Cidade], [Estado].
+                  submetida ao foro da comarca de Santo André, São Paulo.
                 </p>
               </section>
 
@@ -113,9 +113,9 @@ export default function TermosUso() {
                   Para dúvidas sobre estes Termos de Uso, entre em contato:
                 </p>
                 <p className="mt-4">
-                  <strong>E-mail:</strong> [Email]<br />
-                  <strong>Telefone:</strong> [Telefone]<br />
-                  <strong>Endereço:</strong> [Endereço completo]
+                  <strong>E-mail:</strong> contato@growupescola.com.br<br />
+                  <strong>Telefone:</strong> (11) 4996-1437<br />
+                  <strong>Endereço:</strong> R. Japão, 1058 – Jd. Santo Antônio, Santo André – SP, 09270-300
                 </p>
               </section>
             </div>
