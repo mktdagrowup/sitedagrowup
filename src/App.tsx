@@ -17,6 +17,7 @@ import Estrutura from "./pages/Estrutura";
 import Sobre from "./pages/Sobre";
 import Contato from "./pages/Contato";
 import Blog from "./pages/Blog";
+import BlogPost from "./pages/BlogPost";
 import PoliticaPrivacidade from "./pages/PoliticaPrivacidade";
 import TermosUso from "./pages/TermosUso";
 import NotFound from "./pages/NotFound";
@@ -52,6 +53,7 @@ const App = () => (
                   <Route path="/sobre" element={<Sobre />} />
                   <Route path="/contato" element={<Contato />} />
                   <Route path="/blog" element={<Blog />} />
+                  <Route path="/blog/:slug" element={<BlogPost />} />
                   <Route path="/politica-de-privacidade" element={<PoliticaPrivacidade />} />
                   <Route path="/termos-de-uso" element={<TermosUso />} />
                   <Route path="*" element={<NotFound />} />
