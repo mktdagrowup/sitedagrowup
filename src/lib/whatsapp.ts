@@ -70,3 +70,28 @@ export function trackWhatsApp(assunto: WhatsAppAssunto, extra: Record<string, un
     w.gtag('event', 'conversion', { send_to: conversaoMatricula[etapa], value: 1.0, currency: 'BRL' });
   }
 }
+
+/** Ações de conversão "Agendamento de Visita - Baby/Kids/Grade" no Google Ads (criadas em 22/12/2026) */
+export const conversaoVisita: Record<Etapa, string> = {
+  baby: 'AW-18125157953/9k6ECKmcs9IdEMHs38JD',
+  kids: 'AW-18125157953/MMmoCKycs9IdEMHs38JD',
+  grade: 'AW-18125157953/hXHjCK-cs9IdEMHs38JD',
+};
+
+/** Converte o valor do campo de idade/série dos formulários de visita na etapa. */
+export function etapaPorFaixa(valor: string): Etapa {
+  if (valor === 'bercario') return 'baby';
+  if (valor.startsWith('infantil')) return 'kids';
+  return 'grade';
+}
+
+/** Chamar só depois que o pedido de visita foi enviado com sucesso. */
+export function trackVisita(faixa: string) {
+  const w = window as DataLayerWindow;
+  const etapa = etapaPorFaixa(faixa);
+  w.dataLayer = w.dataLayer || [];
+  w.dataLayer.push({ event: 'agendamento_visita', etapa });
+  if (typeof w.gtag === 'function') {
+    w.gtag('event', 'conversion', { send_to: conversaoVisita[etapa], value: 1.0, currency: 'BRL' });
+  }
+}

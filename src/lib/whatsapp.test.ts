@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { etapaPorIdade, trackWhatsApp } from "./whatsapp";
+import { etapaPorFaixa, etapaPorIdade, trackVisita, trackWhatsApp } from "./whatsapp";
 
 describe("etapaPorIdade", () => {
   it("separa Berçário, Kids e Grade pela idade", () => {
@@ -37,6 +37,28 @@ describe("conversão do Google Ads", () => {
     trackWhatsApp("matricula", { etapa: "grade", idade_crianca: 7 });
     expect(calls).toEqual([
       ["event", "conversion", { send_to: "AW-18125157953/nNkLCMGAt9IdEMHs38JD", value: 1, currency: "BRL" }],
+    ]);
+    delete w.gtag;
+  });
+});
+
+describe("agendamento de visita", () => {
+  it("separa as faixas dos formulários nas etapas", () => {
+    expect(etapaPorFaixa("bercario")).toBe("baby");
+    expect(etapaPorFaixa("infantil")).toBe("kids");
+    expect(etapaPorFaixa("infantil-3")).toBe("kids");
+    expect(etapaPorFaixa("fundamental")).toBe("grade");
+    expect(etapaPorFaixa("2-ano")).toBe("grade");
+  });
+
+  it("dispara a conversão de visita da etapa", () => {
+    const calls: unknown[][] = [];
+    const w = window as Window & { dataLayer?: unknown[]; gtag?: (...a: unknown[]) => void };
+    w.dataLayer = [];
+    w.gtag = (...a: unknown[]) => calls.push(a);
+    trackVisita("infantil-2");
+    expect(calls).toEqual([
+      ["event", "conversion", { send_to: "AW-18125157953/MMmoCKycs9IdEMHs38JD", value: 1, currency: "BRL" }],
     ]);
     delete w.gtag;
   });

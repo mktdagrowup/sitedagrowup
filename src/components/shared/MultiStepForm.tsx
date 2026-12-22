@@ -6,6 +6,7 @@ import { Label } from '@/components/ui/label';
 import { ArrowRight, ArrowLeft, Check, Loader2 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from '@/components/ui/use-toast';
+import { trackVisita } from '@/lib/whatsapp';
 
 interface FormData {
   name: string;
@@ -112,6 +113,7 @@ export function MultiStepForm({ onSubmit }: MultiStepFormProps) {
 
         if (error) throw error;
 
+        trackVisita(formData.childAge);
         setIsSuccess(true);
         onSubmit?.(formData);
       } catch (error) {

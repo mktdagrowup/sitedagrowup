@@ -20,6 +20,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
+import { trackVisita } from '@/lib/whatsapp';
 
 interface LeadFormData {
   name: string;
@@ -128,6 +129,7 @@ export function ScheduleVisitModal() {
 
       if (error) throw error;
 
+      trackVisita(formData.childAge);
       setStatus('success');
     } catch (error) {
       console.error('Error submitting form:', error);
