@@ -39,7 +39,7 @@ const initialFormData: LeadFormData = {
 };
 
 const childAgeOptions = [
-  { value: 'bercario', label: 'Berçário (0-2 anos)' },
+  { value: 'bercario', label: 'Berçário · Baby 2 (1 ano e 3 meses a 2 anos)' },
   { value: 'infantil', label: 'Infantil 1-4 (2-5 anos)' },
   { value: 'fundamental', label: 'Fundamental 1º-5º ano (6-10 anos)' },
 ];

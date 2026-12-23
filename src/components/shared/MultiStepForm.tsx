@@ -22,7 +22,7 @@ interface MultiStepFormProps {
 
 const getChildAgeLabel = (value: string): string => {
   const options: Record<string, string> = {
-    'bercario': 'Berçário (0-2 anos)',
+    'bercario': 'Berçário · Baby 2 (1 ano e 3 meses a 2 anos)',
     'infantil-1': 'Infantil 1 (2-3 anos)',
     'infantil-2': 'Infantil 2 (3-4 anos)',
     'infantil-3': 'Infantil 3 (4-5 anos)',
@@ -263,7 +263,7 @@ export function MultiStepForm({ onSubmit }: MultiStepFormProps) {
                 }`}
               >
                 <option value="">Selecione...</option>
-                <option value="bercario">Berçário (0-2 anos)</option>
+                <option value="bercario">Berçário · Baby 2 (1 ano e 3 meses a 2 anos)</option>
                 <option value="infantil-1">Infantil 1 (2-3 anos)</option>
                 <option value="infantil-2">Infantil 2 (3-4 anos)</option>
                 <option value="infantil-3">Infantil 3 (4-5 anos)</option>

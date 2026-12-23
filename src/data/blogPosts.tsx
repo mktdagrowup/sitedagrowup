@@ -142,7 +142,7 @@ export const blogPosts: BlogPostData[] = [
           <li><strong>Adaptação:</strong> gradual, no tempo de cada criança e com a família por perto.</li>
           <li><strong>Turmas:</strong> até 15 alunos por turma e até 4 bebês por educador no berçário.</li>
           <li><strong>Comunicação:</strong> acompanhamento pela Agenda Edu e acesso às câmeras pelos pais.</li>
-          <li><strong>Etapas:</strong> a partir de 4 meses até o 5º ano do Ensino Fundamental.</li>
+          <li><strong>Etapas:</strong> a partir de 1 ano e 3 meses (turma Baby 2 do berçário) até o 5º ano do Ensino Fundamental.</li>
         </ul>
         <p>Estamos na R. Japão, 1058, no Jd. Santo Antônio, em Santo André.</p>
       </>

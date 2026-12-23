@@ -60,7 +60,7 @@ const momentosBercario = [
 const diferenciaisBercario = [
   { icon: Baby, title: 'Proporção cuidador/bebê ideal', description: 'Máximo de 4 bebês por educador, garantindo atenção integral e cuidado individualizado para cada criança.' },
   { icon: Heart, title: 'Adaptação acolhedora', description: 'Processo gradual e respeitoso, com participação ativa da família. Cada bebê tem seu tempo, e nós respeitamos.' },
-  { icon: Sparkles, title: 'Estimulação bilíngue desde cedo', description: 'Músicas, histórias e comandos em inglês desde os primeiros meses. O cérebro do bebê absorve naturalmente.' },
+  { icon: Sparkles, title: 'Estimulação bilíngue desde cedo', description: 'Músicas, histórias e comandos em inglês desde o primeiro dia no Baby 2. O cérebro da criança absorve naturalmente.' },
   { icon: Shield, title: 'Ambiente 100% seguro', description: 'Espaço projetado para bebês: piso laminado, móveis sem quinas, monitoramento constante e higienização rigorosa.' },
   { icon: Music, title: 'Musicalização e movimento', description: 'Estímulos sensoriais que desenvolvem coordenação, ritmo e linguagem de forma lúdica e prazerosa.' },
   { icon: Clock, title: 'Acompanhamento semanal', description: 'Fotos semanais, resumo de atividades às sextas e acesso online às câmeras. Você acompanha o dia a dia do seu bebê.' },
@@ -68,8 +68,8 @@ const diferenciaisBercario = [
 
 const faqBercario = [
   {
-    question: 'A partir de que idade vocês recebem bebês?',
-    answer: 'Recebemos bebês a partir de 4 meses de idade. Nossa estrutura e equipe estão preparadas para cuidar dos pequenos com toda segurança e carinho que essa fase exige.',
+    question: 'A partir de que idade vocês recebem as crianças no berçário?',
+    answer: 'Nosso berçário atende a turma Baby 2, para crianças de 1 ano e 3 meses a 2 anos. Não temos turma para bebês com menos de 1 ano e 3 meses. Estrutura e equipe são preparadas para cuidar dos pequenos com toda segurança e carinho que essa fase exige.',
   },
   {
     question: 'Como funciona o bilinguismo com bebês tão pequenos?',
@@ -100,14 +100,14 @@ export default function Bercario() {
         <title>Berçário Bilíngue em Santo André | Grow Up Escola Bilíngue</title>
         <meta 
           name="description" 
-          content="Berçário bilíngue em Santo André para bebês de 4 meses a 2 anos. Cuidado integral, estimulação bilíngue e ambiente seguro. Agende sua visita!" 
+          content="Berçário bilíngue em Santo André: turma Baby 2, de 1 ano e 3 meses a 2 anos. Cuidado integral, estimulação bilíngue e ambiente seguro. Agende sua visita!" 
         />
         <meta name="keywords" content="berçário bilíngue Santo André, berçário em Santo André, creche bilíngue, maternal bilíngue, baby class" />
         <link rel="canonical" href="https://www.growupescola.com.br/bercario" />
         
         {/* Open Graph */}
         <meta property="og:title" content="Berçário Bilíngue em Santo André | Grow Up" />
-        <meta property="og:description" content="Berçário com imersão em inglês para bebês de 4 meses a 2 anos. Cuidado individualizado, estimulação sensorial e equipe especializada." />
+        <meta property="og:description" content="Berçário com imersão em inglês na turma Baby 2, de 1 ano e 3 meses a 2 anos. Cuidado individualizado, estimulação sensorial e equipe especializada." />
         <meta property="og:url" content="https://www.growupescola.com.br/bercario" />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://growupescola.com.br/og-image.jpg" />
@@ -115,7 +115,7 @@ export default function Bercario() {
         {/* Twitter Card */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Berçário Bilíngue em Santo André | Grow Up" />
-        <meta name="twitter:description" content="Berçário com imersão em inglês para bebês de 4 meses a 2 anos. Cuidado individualizado e equipe especializada." />
+        <meta name="twitter:description" content="Berçário com imersão em inglês na turma Baby 2, de 1 ano e 3 meses a 2 anos. Cuidado individualizado e equipe especializada." />
         <meta name="twitter:image" content="https://growupescola.com.br/og-image.jpg" />
       </Helmet>
 
@@ -123,10 +123,10 @@ export default function Bercario() {
 
       <Hero
         variant="ciclo"
-        badge="4 meses a 2 anos"
+        badge="Baby 2 · 1 ano e 3 meses a 2 anos"
         headline={
           <>
-            <span className="text-brand-green">Berçário Bilíngue:</span> cuidado <span className="text-brand-yellow">integral</span> desde os primeiros meses
+            <span className="text-brand-green">Berçário Bilíngue:</span> cuidado <span className="text-brand-yellow">integral</span> a partir de 1 ano e 3 meses
           </>
         }
         subheadline="Ambiente seguro e acolhedor onde seu bebê recebe estimulação bilíngue natural, cuidado individualizado e atenção de uma equipe especializada em primeira infância."

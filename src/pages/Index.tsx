@@ -117,8 +117,8 @@ const shuffleArray = <T,>(array: T[]): T[] => {
 const getRandomHeroImages = () => shuffleArray(allHeroImages).slice(0, 3);
 const ciclos = [{
   title: 'Berçário',
-  ageRange: '4 meses a 2 anos',
-  description: 'Cuidado integral com estimulação bilíngue desde os primeiros meses. Ambiente seguro, acolhedor e preparado para o desenvolvimento do seu bebê.',
+  ageRange: 'Baby 2 · 1 ano e 3 meses a 2 anos',
+  description: 'Turma Baby 2, para crianças de 1 ano e 3 meses a 2 anos. Cuidado integral com estimulação bilíngue em um ambiente seguro e acolhedor.',
   href: '/bercario',
   variant: 'bercario' as const,
   imageSrc: bercarioPiscina
@@ -167,7 +167,7 @@ const faqItems = [{
   answer: 'Utilizamos o método de imersão natural: aproximadamente 80% do dia acontece em inglês, com professores fluentes. Seu filho não "estuda" inglês – ele vive experiências reais no idioma, tornando o aprendizado natural e duradouro.'
 }, {
   question: 'A partir de que idade meu filho pode estudar na Grow Up?',
-  answer: 'Recebemos crianças a partir de 4 meses no berçário, acompanhando toda a jornada até o 5º ano do Fundamental I. A imersão bilíngue começa desde o primeiro dia, respeitando cada fase do desenvolvimento.'
+  answer: 'Recebemos crianças a partir de 1 ano e 3 meses, na turma Baby 2 do berçário, e acompanhamos toda a jornada até o 5º ano do Fundamental I. A imersão bilíngue começa desde o primeiro dia, respeitando cada fase do desenvolvimento.'
 }, {
   question: 'Qual a diferença entre escola bilíngue e curso de inglês?',
   answer: 'No curso de inglês, a criança estuda o idioma como matéria isolada. Na escola bilíngue, o inglês é meio de aprendizado: seu filho aprende ciências, arte, música e vive a rotina em inglês. Isso gera fluência real e natural.'

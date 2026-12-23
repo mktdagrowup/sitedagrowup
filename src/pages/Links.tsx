@@ -16,7 +16,7 @@ const MAPS_URL =
   "https://www.google.com/maps/search/?api=1&query=Grow+Up+Bilingual+School+R.+Jap%C3%A3o+1058+Santo+Andr%C3%A9";
 
 const etapas = [
-  { label: "Berçário · 4 meses a 2 anos", path: "/bercario", variant: "baby" as const },
+  { label: "Berçário Baby 2 · 1 ano e 3 meses a 2 anos", path: "/bercario", variant: "baby" as const },
   { label: "Educação Infantil · 2 a 5 anos", path: "/educacao-infantil", variant: "kids" as const },
   { label: "Fundamental I · 1º ao 5º ano", path: "/fundamental", variant: "grade" as const },
 ];

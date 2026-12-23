@@ -24,12 +24,6 @@ const defaultTestimonials: Testimonial[] = [
     role: 'Pai do Miguel, Fundamental I',
     text: 'Pesquisamos muito antes de escolher a Grow Up e não nos arrependemos. O Miguel está no 3º ano e a fluência dele em inglês surpreende até a gente. Além disso, a escola trabalha muito bem o lado socioemocional. Ele adora ir para a escola todos os dias.',
   },
-  {
-    id: '3',
-    name: 'Camila Rodrigues',
-    role: 'Mãe da Helena, Berçário',
-    text: 'Deixar um bebê de 6 meses na escola foi muito difícil para mim, mas a equipe do berçário me conquistou. O carinho, a atenção aos detalhes e a comunicação constante me dão muita tranquilidade. A Helena está super estimulada e feliz!',
-  },
 ];
 
 interface DepoimentosCarouselProps {

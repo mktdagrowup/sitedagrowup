@@ -63,3 +63,15 @@ describe("agendamento de visita", () => {
     delete w.gtag;
   });
 });
+
+describe("idade abaixo do Baby 2", () => {
+  it("não dispara conversão de matrícula", () => {
+    const calls: unknown[][] = [];
+    const w = window as Window & { dataLayer?: unknown[]; gtag?: (...a: unknown[]) => void };
+    w.dataLayer = [];
+    w.gtag = (...a: unknown[]) => calls.push(a);
+    trackWhatsApp("matricula", { etapa: "abaixo_da_idade", idade_crianca: 0 });
+    expect(calls).toHaveLength(0);
+    delete w.gtag;
+  });
+});

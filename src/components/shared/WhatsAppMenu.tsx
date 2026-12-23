@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { WHATSAPP_SECRETARIA, etapaNome, etapaPorIdade, idadeOptions, openWhatsApp, trackWhatsApp } from '@/lib/whatsapp';
+import { IDADE_MINIMA, WHATSAPP_SECRETARIA, etapaNome, etapaPorIdade, idadeOptions, openWhatsApp, trackWhatsApp } from '@/lib/whatsapp';
 
 type Step = 'menu' | 'matricula';
 
@@ -48,14 +48,20 @@ export function WhatsAppMenu() {
     const opcao = idadeOptions.find((o) => o.value === idade)!;
     const etapa = etapaPorIdade(opcao.anos);
     const nomeCrianca = crianca.trim();
-    const sobreCrianca = nomeCrianca
-      ? `para ${nomeCrianca}, de ${opcao.label.toLowerCase()}`
-      : `para meu filho(a) de ${opcao.label.toLowerCase()}`;
+    const sobreCrianca = nomeCrianca ? `para ${nomeCrianca}, ${opcao.texto}` : `para meu filho(a) ${opcao.texto}`;
 
-    trackWhatsApp('matricula', { etapa, idade_crianca: opcao.anos });
-    openWhatsApp(
-      `Olá! Sou ${responsavel.trim()} e quero informações sobre matrícula ${sobreCrianca} (${etapaNome[etapa]}).`
-    );
+    if (opcao.abaixoDaIdade) {
+      // Ainda não há turma para essa idade: abre a conversa, mas não conta como conversão de matrícula.
+      trackWhatsApp('matricula', { etapa: 'abaixo_da_idade', idade_crianca: 0 });
+      openWhatsApp(
+        `Olá! Sou ${responsavel.trim()} e quero informações sobre o Berçário Baby 2 (a partir de ${IDADE_MINIMA}) ${sobreCrianca}.`
+      );
+    } else {
+      trackWhatsApp('matricula', { etapa, idade_crianca: opcao.anos });
+      openWhatsApp(
+        `Olá! Sou ${responsavel.trim()} e quero informações sobre matrícula ${sobreCrianca} (${etapaNome[etapa]}).`
+      );
+    }
     setResponsavel('');
     setCrianca('');
     setIdade('');
@@ -149,6 +155,12 @@ export function WhatsAppMenu() {
                 </SelectContent>
               </Select>
               {errors.idade && <p className="text-sm text-destructive">{errors.idade}</p>}
+              {idadeOptions.find((o) => o.value === idade)?.abaixoDaIdade && (
+                <p className="rounded-md bg-[#FFF4CC] px-3 py-2 text-sm text-[#6B4E00]">
+                  Nossa turma mais nova é o <strong>Berçário Baby 2</strong>, a partir de {IDADE_MINIMA}. Você pode
+                  falar com a gente mesmo assim para planejar a vaga.
+                </p>
+              )}
             </div>
 
             <Button type="submit" className="w-full h-12 mt-2 bg-[#25D366] hover:bg-[#20bd5a] text-white">
