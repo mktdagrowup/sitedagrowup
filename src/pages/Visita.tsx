@@ -9,7 +9,7 @@ import NotFound from './NotFound';
 import logoHorizontal from '@/assets/logo-horizontal.png';
 import fotoBaby from '@/assets/escola/bercario-piscina-bolinhas.jpg';
 import fotoKids from '@/assets/escola/infantil-leitura-estante.jpg';
-import fotoGrade from '@/assets/escola/fundamental-ciencias.jpg';
+import fotoGrade from '@/assets/escola/grade-atividade-parque.jpg';
 
 interface Conteudo {
   selo: string;
@@ -64,7 +64,7 @@ const conteudos: Record<Etapa, Conteudo> = {
     titulo: 'Conhecimento que ganha o mundo.',
     apoio: 'Do 1º ao 5º ano. O inglês vira ferramenta para pesquisar, criar e apresentar.',
     foto: fotoGrade,
-    alt: 'Aluna do Grade em um experimento de ciências',
+    alt: 'Alunos do Grade em atividade em grupo ao ar livre',
     provas: ['Disciplinas em inglês', 'Preparação Cambridge a partir do 3º ano', 'Até 20 alunos por turma'],
     faq: [
       { question: 'Meu filho vem de uma escola não bilíngue. Ele pode entrar?', answer: 'Sim, até o 2º ano. A partir do 3º, é preciso já vir de um contexto bilíngue, e a equipe avalia cada caso.' },

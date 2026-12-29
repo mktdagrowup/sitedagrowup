@@ -18,7 +18,7 @@ import infantilArte from '@/assets/escola/infantil-arte.jpg';
 import infantilLeituraMeninas from '@/assets/escola/infantil-leitura-meninas.jpg';
 import infantilLeituraMeninos from '@/assets/escola/infantil-leitura-meninos.jpg';
 import infantilAreia from '@/assets/escola/infantil-areia.jpg';
-import infantilAmigas from '@/assets/escola/infantil-amigas.jpg';
+import kidsAmigosAbracados from '@/assets/escola/kids-amigos-abracados.jpg';
 import infantilArteExterna from '@/assets/escola/infantil-arte-externa.jpg';
 import infantilLeituraEstante from '@/assets/escola/infantil-leitura-estante.jpg';
 import infantilPinturaBalao from '@/assets/escola/infantil-pintura-balao.jpg';
@@ -31,7 +31,7 @@ const heroInfantilImages = [
   { src: infantilLeituraEstante, alt: 'Crianças lendo livros na estante circular' },
   { src: infantilLego, alt: 'Crianças montando LEGO em atividade criativa' },
   { src: infantilArte, alt: 'Alunos em atividade de arte na sala' },
-  { src: infantilAmigas, alt: 'Amigas brincando juntas' },
+  { src: kidsAmigosAbracados, alt: 'Amigos do Kids abraçados no pátio' },
 ];
 
 // Galeria da Educação Infantil

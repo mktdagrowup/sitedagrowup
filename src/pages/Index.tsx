@@ -23,17 +23,17 @@ import bercarioDesenho from '@/assets/escola/bercario-bebe-desenho.jpg';
 import infantilLego from '@/assets/escola/infantil-lego.jpg';
 import infantilArte from '@/assets/escola/infantil-arte.jpg';
 import infantilAreia from '@/assets/escola/infantil-areia.jpg';
-import infantilAmigas from '@/assets/escola/infantil-amigas.jpg';
+import kidsAmigosAbracados from '@/assets/escola/kids-amigos-abracados.jpg';
 
 // Imagens do Fundamental
-import fundamentalMatematica from '@/assets/escola/fundamental-matematica.jpg';
+import gradeTurmaPonte from '@/assets/escola/grade-turma-ponte.jpg';
 import fundamentalArtePintura from '@/assets/escola/fundamental-arte-pintura.jpg';
 import fundamentalLeituraMeninos from '@/assets/escola/fundamental-leitura-meninos.jpg';
 
 // Imagens da Estrutura
-import fachadaPlayground from '@/assets/escola/fachada-playground.jpg';
+import jardimLeitura from '@/assets/escola/jardim-leitura.jpg';
 import refeitorio from '@/assets/escola/refeitorio.jpg';
-import playgroundCavalinhos from '@/assets/escola/playground-cavalinhos.jpg';
+import criancaBrinquedo from '@/assets/escola/crianca-brinquedo.jpg';
 
 // Novas imagens
 import bercarioBebeTapete from '@/assets/escola/bercario-bebe-tapete.jpg';
@@ -45,7 +45,7 @@ import bercarioSala from '@/assets/escola/bercario-sala-01.jpg';
 import salaInfantil from '@/assets/escola/sala-infantil.jpg';
 
 // Imagem da Metodologia
-import metodologiaApresentacao from '@/assets/escola/metodologia-apresentacao.jpg';
+import kidsLupasJardim from '@/assets/escola/kids-lupas-jardim.jpg';
 
 // Pool de todas as imagens para o Hero Carousel (randomizado)
 const allHeroImages = [
@@ -77,13 +77,13 @@ const allHeroImages = [
   src: infantilArte,
   alt: 'Alunos em atividade de arte na sala'
 }, {
-  src: infantilAmigas,
-  alt: 'Amigas brincando juntas'
+  src: kidsAmigosAbracados,
+  alt: 'Amigos do Kids abraçados no pátio'
 },
 // Fundamental
 {
-  src: fundamentalMatematica,
-  alt: 'Alunos do fundamental em atividade de matemática'
+  src: gradeTurmaPonte,
+  alt: 'Turma do Grade na ponte de cordas do playground'
 }, {
   src: fundamentalArtePintura,
   alt: 'Alunos em atividade de arte'
@@ -93,14 +93,14 @@ const allHeroImages = [
 },
 // Estrutura
 {
-  src: fachadaPlayground,
-  alt: 'Fachada da Grow Up com playground colorido'
+  src: jardimLeitura,
+  alt: 'Roda de leitura com as crianças no jardim da escola'
 }, {
   src: refeitorio,
   alt: 'Refeitório da escola'
 }, {
-  src: playgroundCavalinhos,
-  alt: 'Playground com cavalinhos'
+  src: criancaBrinquedo,
+  alt: 'Criança rindo no brinquedo do playground'
 }];
 
 // Função para embaralhar array (Fisher-Yates)
@@ -264,7 +264,7 @@ const Index = () => {
       <GridDiferenciais title={<>Por que famílias <span className="text-brand-red">escolhem</span> a <span className="text-brand-blue">Grow Up</span></>} subtitle="Mais que uma escola bilíngue: um lugar onde seu filho cresce feliz, seguro e preparado para o mundo." items={diferenciais} />
 
       {/* Metodologia Split Section */}
-      <SectionSplit badge="Nossa Metodologia" title={<>Bilíngue <span className="text-brand-yellow">imersivo</span>: seu filho <span className="text-brand-red">vive</span> o inglês</>} description="Na Grow Up, seu filho não estuda inglês como matéria. Ele vive experiências reais no idioma: brinca, aprende ciências, faz arte e interage com colegas em inglês. Primeiro a criança entende; depois, no seu tempo, começa a falar. Sem decoreba e sem pressão." ctaText="Conhecer nossa metodologia" ctaHref="/metodologia" imageSrc={metodologiaApresentacao} imageAlt="Aluna apresentando trabalho sobre René Descartes no World Maths Day" bgColor="green" showWaves />
+      <SectionSplit badge="Nossa Metodologia" title={<>Bilíngue <span className="text-brand-yellow">imersivo</span>: seu filho <span className="text-brand-red">vive</span> o inglês</>} description="Na Grow Up, seu filho não estuda inglês como matéria. Ele vive experiências reais no idioma: brinca, aprende ciências, faz arte e interage com colegas em inglês. Primeiro a criança entende; depois, no seu tempo, começa a falar. Sem decoreba e sem pressão." ctaText="Conhecer nossa metodologia" ctaHref="/metodologia" imageSrc={kidsLupasJardim} imageAlt="Crianças do Kids explorando o jardim com lupas" bgColor="green" showWaves />
 
       {/* Depoimentos */}
       <WaveDivider color="blue" />

@@ -11,10 +11,10 @@ import salaInfantil from '@/assets/escola/sala-infantil.jpg';
 import salaFundamental01 from '@/assets/escola/sala-fundamental-01.jpg';
 
 // Imagens da escola - atividades com crianças (Ed. Infantil / Kids)
-import criancasAbraco from '@/assets/escola/criancas-abraco.jpg';
+import kidsHorta from '@/assets/escola/kids-horta.jpg';
 import playgroundCavalinhos from '@/assets/escola/playground-cavalinhos.jpg';
-import criancasTubos from '@/assets/escola/criancas-tubos-coloridos.jpg';
-import criancaAreia from '@/assets/escola/crianca-areia.jpg';
+import kidsPonteTrio from '@/assets/escola/kids-ponte-trio.jpg';
+import leituraMesa from '@/assets/escola/leitura-mesa.jpg';
 import infantilPlaygroundEscorregador from '@/assets/escola/infantil-playground-escorregador.jpg';
 
 interface GalleryImage {
@@ -25,11 +25,11 @@ interface GalleryImage {
 
 // Galeria padrão com mix de estrutura e atividades (Ed. Infantil)
 const defaultImages: GalleryImage[] = [
-  { src: criancasAbraco, alt: 'Crianças se abraçando felizes', category: 'convivência' },
+  { src: kidsHorta, alt: 'Crianças cuidando das plantas no jardim', category: 'jardim' },
   { src: salaInfantil, alt: 'Sala de Educação Infantil com mesas grupais', category: 'salas' },
   { src: infantilPlaygroundEscorregador, alt: 'Crianças brincando no playground', category: 'playground' },
-  { src: criancasTubos, alt: 'Crianças com uniforme em frente aos tubos coloridos', category: 'área externa' },
-  { src: criancaAreia, alt: 'Criança brincando na areia', category: 'playground' },
+  { src: kidsPonteTrio, alt: 'Três amigas na ponte de cordas do playground', category: 'playground' },
+  { src: leituraMesa, alt: 'Crianças lendo no espaço de leitura', category: 'leitura' },
   { src: refeitorio, alt: 'Refeitório com cadeiras coloridas', category: 'refeitório' },
 ];
 

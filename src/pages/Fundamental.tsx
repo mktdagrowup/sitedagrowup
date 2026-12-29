@@ -21,10 +21,10 @@ import fundamentalAmigas from '@/assets/escola/fundamental-amigas.jpg';
 import fundamentalAmigosRecreio from '@/assets/escola/fundamental-amigos-recreio.jpg';
 import fundamentalProjetoLeitura from '@/assets/escola/fundamental-projeto-leitura.jpg';
 import fundamentalFutsal from '@/assets/escola/fundamental-futsal.jpg';
-import fundamentalCiencias from '@/assets/escola/fundamental-ciencias.jpg';
+import gradeAtividadeParque from '@/assets/escola/grade-atividade-parque.jpg';
 import fundamentalMeninaPintura from '@/assets/escola/fundamental-menina-pintura.jpg';
 import fundamentalAreiaAzul from '@/assets/escola/fundamental-areia-azul.jpg';
-import fundamentalCambridgeCertificado from '@/assets/escola/fundamental-cambridge-certificado.jpg';
+import gradeAbracoQuadra from '@/assets/escola/grade-abraco-quadra.jpg';
 
 // Imagens para o Hero Carousel do Fundamental
 const heroFundamentalImages = [
@@ -38,8 +38,8 @@ const heroFundamentalImages = [
 const galeriaFundamental = [
   { src: fundamentalMeninaPintura, alt: 'Menina com rosto pintado sorrindo', category: 'recreio' },
   { src: fundamentalArtePintura, alt: 'Alunos em atividade de arte e pintura', category: 'arte' },
-  { src: fundamentalLeituraMeninas, alt: 'Alunas lendo juntas', category: 'leitura' },
-  { src: fundamentalCiencias, alt: 'Aluna em experimento de ciências', category: 'ciências' },
+  { src: gradeAbracoQuadra, alt: 'Alunos do Grade abraçados na quadra da escola', category: 'convivência' },
+  { src: gradeAtividadeParque, alt: 'Alunos do Grade em atividade em grupo ao ar livre', category: 'projetos' },
   { src: fundamentalAreiaAzul, alt: 'Criança brincando na areia', category: 'playground' },
   { src: fundamentalFutsal, alt: 'Time de futsal da escola', category: 'esportes' },
 ];
@@ -191,8 +191,8 @@ export default function Fundamental() {
               className="aspect-[4/3] overflow-hidden rounded-3xl bg-muted shadow-lg"
             >
               <img 
-                src={fundamentalCiencias} 
-                alt="Aluna em experimento de ciências com professor"
+                src={gradeAtividadeParque} 
+                alt="Alunos do Grade em atividade em grupo ao ar livre"
                 className="h-full w-full object-cover"
               />
             </motion.div>
@@ -278,9 +278,9 @@ export default function Fundamental() {
               className="aspect-[4/3] overflow-hidden rounded-3xl bg-muted shadow-lg lg:order-2"
             >
               <img
-                src={fundamentalCambridgeCertificado}
-                alt="Aluna da Grow Up segurando certificado International Cambridge"
-                className="h-full w-full object-contain bg-muted"
+                src={fundamentalLeituraMeninas}
+                alt="Alunas do Grade estudando juntas"
+                className="h-full w-full object-cover"
               />
             </motion.div>
 

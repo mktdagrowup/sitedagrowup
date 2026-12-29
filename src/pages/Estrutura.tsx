@@ -9,7 +9,8 @@ import { Helmet } from 'react-helmet-async';
 import { Shield, Camera, Leaf, Utensils, Wifi, Heart, MapPin, Navigation } from 'lucide-react';
 
 // Imagens da escola
-import fachadaPlayground from '@/assets/escola/fachada-playground.jpg';
+import jardimLeitura from '@/assets/escola/jardim-leitura.jpg';
+import kidsPonteTrio from '@/assets/escola/kids-ponte-trio.jpg';
 import bercarioSala from '@/assets/escola/bercario-sala-01.jpg';
 import salaInfantil from '@/assets/escola/sala-infantil.jpg';
 import salaFundamental from '@/assets/escola/sala-fundamental-01.jpg';
@@ -19,7 +20,7 @@ import infantilLeituraEstante from '@/assets/escola/infantil-leitura-estante.jpg
 
 const ambientes = [
   { name: 'Salas de Aula', count: '8 fotos', description: 'Espaços amplos e iluminados, mobiliário adequado para cada idade.', imageSrc: salaInfantil },
-  { name: 'Playground', count: '6 fotos', description: 'Área externa com brinquedos seguros e piso adequado.', imageSrc: fachadaPlayground },
+  { name: 'Playground', count: '6 fotos', description: 'Área externa com brinquedos seguros e piso adequado.', imageSrc: kidsPonteTrio },
   { name: 'Biblioteca Bilíngue', count: '4 fotos', description: 'Acervo em português e inglês para todas as idades.', imageSrc: infantilLeituraEstante },
   { name: 'Refeitório', count: '4 fotos', description: 'Cozinha própria com cardápio elaborado por nutricionista.', imageSrc: refeitorio },
   { name: 'Baby', count: '5 fotos', description: 'Ambiente acolhedor para os primeiros anos de vida.', imageSrc: bercarioSala },
@@ -104,8 +105,8 @@ export default function Estrutura() {
               className="aspect-video overflow-hidden rounded-2xl bg-muted"
             >
               <img 
-                src={fachadaPlayground} 
-                alt="Fachada da Grow Up com playground colorido"
+                src={jardimLeitura} 
+                alt="Roda de leitura com as crianças no jardim da escola"
                 className="h-full w-full object-cover"
               />
             </motion.div>
