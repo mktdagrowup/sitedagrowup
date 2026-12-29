@@ -1,12 +1,13 @@
 import { Link } from 'react-router-dom';
 import { Instagram, Facebook, Mail, Phone, MapPin } from 'lucide-react';
+import { abrirPreferenciasCookies } from '@/lib/cookies';
 import { WaveDivider } from '@/components/shared/WaveDivider';
 
 const footerLinks = {
   ciclos: [
-    { name: 'Berçário', href: '/bercario' },
-    { name: 'Kids', href: '/educacao-infantil' },
-    { name: 'Fundamental I', href: '/fundamental' },
+    { name: 'Baby (Berçário)', href: '/bercario' },
+    { name: 'Kids (Educação Infantil)', href: '/educacao-infantil' },
+    { name: 'Grade (Fundamental 1)', href: '/fundamental' },
   ],
   institucional: [
     { name: 'Metodologia', href: '/metodologia' },
@@ -121,7 +122,8 @@ export function Footer() {
               </h3>
               <div className="mt-4 space-y-2 text-sm text-muted-foreground">
                 <p>Segunda a Sexta</p>
-                <p className="font-semibold text-foreground">6h30 às 19h</p>
+                <p className="font-semibold text-foreground">Escola aberta das 6h30 às 19h</p>
+                <p>Período integral das 7h às 19h</p>
               </div>
 
               <h3 className="mt-6 font-display text-sm font-bold uppercase tracking-wider text-foreground">
@@ -138,6 +140,15 @@ export function Footer() {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <button
+                    type="button"
+                    onClick={abrirPreferenciasCookies}
+                    className="text-sm text-muted-foreground transition-colors hover:text-primary"
+                  >
+                    Preferências de cookies
+                  </button>
+                </li>
               </ul>
             </div>
           </div>

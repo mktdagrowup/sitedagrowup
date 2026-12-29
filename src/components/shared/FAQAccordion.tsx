@@ -23,7 +23,7 @@ const defaultFAQItems: FAQItem[] = [
   },
   {
     question: 'Quais são os horários de funcionamento?',
-    answer: 'Funcionamos de segunda a sexta, das 6h30 às 19h. Oferecemos opções de meio período (manhã ou tarde) e período integral.',
+    answer: 'Funcionamos de segunda a sexta, das 6h30 às 19h. O período integral vai das 7h às 19h, e também há opções de meio período (manhã ou tarde).',
   },
   {
     question: 'Como é a alimentação na escola?',

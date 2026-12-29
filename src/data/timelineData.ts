@@ -12,7 +12,7 @@ export const timelineData: TimelineBlock[] = [
     icon: '🌱',
     title: 'O Início de Tudo',
     subtitle: 'O sonho de uma mãe educadora se torna realidade',
-    body: 'Tudo começou com um desejo simples e verdadeiro: o de uma mãe que, ao deixar seus filhos na escola, queria sentir paz no coração. Cris, especialista em educação bilíngue com mais de 20 anos de experiência, transformou esse desejo em realidade. Nasceu assim a Grow Up Escola Bilíngue, no Parque das Nações, em Santo André — uma escola idealizada por uma mãe, para todas as famílias que também sonham com uma educação acolhedora, segura e verdadeiramente significativa. Desde o primeiro dia, a missão foi clara: desenvolver cognitiva e emocionalmente, através do Ensino Bilíngue, as crianças que transformarão o mundo.',
+    body: 'Tudo começou com um desejo simples e verdadeiro: o de uma mãe que, ao deixar seus filhos na escola, queria sentir paz no coração. Cris, especialista em educação bilíngue com mais de 20 anos de experiência, transformou esse desejo em realidade. Nasceu assim a Grow Up Escola Bilíngue, no Jardim Santo Antônio, em Santo André — uma escola idealizada por uma mãe, para todas as famílias que também sonham com uma educação acolhedora, segura e verdadeiramente significativa. Desde o primeiro dia, a missão foi clara: desenvolver cognitiva e emocionalmente, através do Ensino Bilíngue, as crianças que transformarão o mundo.',
   },
   {
     icon: '🏫',
@@ -54,7 +54,7 @@ export const timelineData: TimelineBlock[] = [
     icon: '🌍',
     title: 'Hoje',
     subtitle: 'Referência em educação bilíngue em Santo André',
-    body: 'Hoje, a Grow Up é reconhecida como uma das principais referências em educação bilíngue de imersão na região de Santo André. Atende desde o Berçário até o Ensino Fundamental I, formando crianças seguras, felizes, confiantes e bilíngues. Centenas de famílias confiam seus filhos à Grow Up todos os dias — e cada uma delas sabe que aqui, a infância é levada a sério.',
+    body: 'Hoje, a Grow Up é reconhecida como uma das principais referências em educação bilíngue de imersão na região de Santo André. Atende desde o Berçário até o Fundamental 1, formando crianças seguras, felizes, confiantes e bilíngues. Mais de 400 famílias já confiaram seus filhos à Grow Up — e cada uma delas sabe que aqui, a infância é levada a sério.',
     cta_label: 'Agende uma visita',
     cta_link: '/contato',
   },

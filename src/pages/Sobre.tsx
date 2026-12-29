@@ -68,7 +68,7 @@ export default function Sobre() {
               <p className="mt-4 text-muted-foreground">
                 A Grow Up nasceu da convicção de que toda criança merece acesso a uma educação 
                 que a prepare para o mundo. Não um mundo distante, futuro – mas o mundo real, 
-                conectado, que exige fluência em mais de um idioma e habilidades que vão além 
+                conectado, que pede mais de um idioma e habilidades que vão além 
                 do conteúdo acadêmico.
               </p>
               <p className="mt-4 text-muted-foreground">

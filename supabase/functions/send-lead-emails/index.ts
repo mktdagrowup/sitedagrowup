@@ -20,6 +20,7 @@ const LOGO_HTML = `<img src="${LOGO_URL}" alt="Grow Up - Bilingual School" width
 interface LeadData {
   name: string;
   phone: string;
+  /** Opcional: vazio quando a família não informa. */
   email: string;
   childAge: string;
   preferredPeriod: string;
@@ -77,16 +78,17 @@ function parseLead(payload: unknown): LeadData | null {
 
   const data = payload as Record<string, unknown>;
   const name = asTrimmedString(data.name, NAME_MAX_LENGTH);
-  const email = asTrimmedString(data.email, EMAIL_MAX_LENGTH)?.toLowerCase();
+  const semEmail = data.email === undefined || data.email === null || data.email === "";
+  const email = semEmail ? "" : asTrimmedString(data.email, EMAIL_MAX_LENGTH)?.toLowerCase();
   const childAge = asTrimmedString(data.childAge, TEXT_MAX_LENGTH);
-  const preferredPeriod = asTrimmedString(data.preferredPeriod, TEXT_MAX_LENGTH);
+  const preferredPeriod = asTrimmedString(data.preferredPeriod, TEXT_MAX_LENGTH) ?? "Não informado";
   const rawPhone = asTrimmedString(data.phone, 32);
 
-  if (!name || name.length < NAME_MIN_LENGTH || !email || !childAge || !preferredPeriod || !rawPhone) {
+  if (!name || name.length < NAME_MIN_LENGTH || email === undefined || !childAge || !rawPhone) {
     return null;
   }
 
-  if (!EMAIL_REGEX.test(email)) return null;
+  if (email && !EMAIL_REGEX.test(email)) return null;
 
   const phoneDigits = rawPhone.replace(/\D/g, "");
   if (phoneDigits.length < 10 || phoneDigits.length > 11) return null;
@@ -140,7 +142,7 @@ const handler = async (req: Request): Promise<Response> => {
 
     const resend = new Resend(apiKey);
     const safeName = escapeHtml(lead.name);
-    const safeEmail = escapeHtml(lead.email);
+    const safeEmail = escapeHtml(lead.email || "Não informado");
     const safeChildAge = escapeHtml(lead.childAge);
     const safePeriod = escapeHtml(lead.preferredPeriod);
     const formattedPhone = `(${lead.phone.slice(0, 2)}) ${lead.phone.slice(2, 7)}-${lead.phone.slice(7)}`;
@@ -151,7 +153,7 @@ const handler = async (req: Request): Promise<Response> => {
     });
 
     const [leadEmailResult, commercialEmailResult] = await Promise.all([
-      resend.emails.send({
+      lead.email ? resend.emails.send({
         from: "Grow Up Escola <naoresponda@growupescola.com.br>",
         to: [lead.email],
         subject: "Recebemos sua solicitação de visita! 📅",
@@ -179,7 +181,7 @@ const handler = async (req: Request): Promise<Response> => {
               <div style="background-color: #f9fafb; border-radius: 12px; padding: 20px; margin-bottom: 20px;">
                 <h3 style="color: #1a1a1a; font-size: 16px; margin-bottom: 15px;">Resumo da sua solicitação:</h3>
                 <p style="color: #666; margin: 8px 0;"><strong>Idade da criança:</strong> ${safeChildAge}</p>
-                <p style="color: #666; margin: 8px 0;"><strong>Período de interesse:</strong> ${safePeriod}</p>
+                <p style="color: #666; margin: 8px 0;"><strong>Melhor período para a visita:</strong> ${safePeriod}</p>
               </div>
               
               <p style="color: #666; font-size: 16px; line-height: 1.6; margin-bottom: 20px;">
@@ -204,7 +206,7 @@ const handler = async (req: Request): Promise<Response> => {
           </body>
           </html>
         `,
-      }),
+      }) : Promise.resolve({ error: null }),
       resend.emails.send({
         from: "Site Grow Up <site@growupescola.com.br>",
         to: ["contato@growupescola.com.br"],
@@ -242,7 +244,7 @@ const handler = async (req: Request): Promise<Response> => {
                   <strong>👶 Idade da criança:</strong> ${safeChildAge}
                 </p>
                 <p style="color: #1a1a1a; margin: 10px 0; font-size: 16px;">
-                  <strong>🕐 Período:</strong> ${safePeriod}
+                  <strong>🕐 Melhor período para a visita:</strong> ${safePeriod}
                 </p>
               </div>
               
@@ -273,6 +275,10 @@ const handler = async (req: Request): Promise<Response> => {
         leadOk: !leadFailed,
         commercialOk: !commercialFailed,
       });
+    }
+
+    // Só é erro para a família se a escola não recebeu o pedido.
+    if (commercialFailed) {
       return jsonResponse(
         { error: "Não foi possível enviar. Tente novamente." },
         500,
@@ -281,7 +287,7 @@ const handler = async (req: Request): Promise<Response> => {
     }
 
     console.log("send-lead-emails: messages accepted", {
-      leadOk: true,
+      leadOk: !leadFailed,
       commercialOk: true,
     });
 

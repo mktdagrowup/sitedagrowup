@@ -30,7 +30,7 @@ describe("Links", () => {
       "https://www.growupescola.com.br/bercario?utm_source=instagram&utm_medium=social&utm_campaign=links_bio",
     );
     expect(screen.getByRole("link", { name: /educação infantil/i })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /fundamental i/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /fundamental 1/i })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /blog/i })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /como chegar/i })).toHaveAttribute(
       "href",

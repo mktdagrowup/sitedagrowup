@@ -45,7 +45,7 @@ const galeriaFundamental = [
 ];
 
 const diferenciaisFundamental = [
-  { icon: Globe, title: 'Fluência bilíngue real', description: 'Ao final do 5º ano, seu filho terá fluência para conversar, ler e escrever em inglês com naturalidade.' },
+  { icon: Globe, title: 'Inglês em uso', description: 'Do 1º ao 5º ano, seu filho conversa, lê, escreve e apresenta projetos em inglês, no ritmo dele.' },
   { icon: BookOpen, title: 'Currículo BNCC + bilíngue', description: 'Todo o conteúdo exigido pelo MEC, integrado com metodologias de ensino bilíngue reconhecidas mundialmente.' },
   { icon: Brain, title: 'Pensamento crítico', description: 'Metodologias ativas que desenvolvem raciocínio lógico, resolução de problemas e autonomia no aprendizado.' },
   { icon: Trophy, title: 'Preparação Cambridge', description: 'Preparamos os alunos para certificações internacionais Cambridge, reconhecidas no mundo todo.' },
@@ -71,8 +71,8 @@ const gradeIngles = [
 
 const faqFundamental = [
   {
-    question: 'Como funciona o bilinguismo no Fundamental I?',
-    answer: 'No Fundamental, intensificamos a imersão com disciplinas curriculares ministradas em inglês. Ciências, Matemática e projetos interdisciplinares acontecem parcialmente em inglês, além das aulas específicas do idioma.',
+    question: 'Como funciona o bilinguismo no Grade?',
+    answer: 'No Grade, intensificamos a imersão com disciplinas curriculares ministradas em inglês. Ciências, Matemática e projetos interdisciplinares acontecem parcialmente em inglês, além das aulas específicas do idioma.',
   },
   {
     question: 'Meu filho veio de outra escola (não bilíngue). Ele consegue acompanhar?',
@@ -83,12 +83,12 @@ const faqFundamental = [
     answer: 'Sim. A preparação acontece naturalmente desde o 1º ano, pois nossos materiais já "conversam" com os conteúdos da prova. A partir do 3º ano, intensificamos essa preparação para os exames Cambridge (Starters, Movers, Flyers). As provas são opcionais, mas muito recomendadas.',
   },
   {
-    question: 'Como é a transição para o Fundamental II?',
-    answer: 'Preparamos os alunos ao longo do 5º ano para a transição, com orientações sobre rotina, autonomia e organização. Parceiros e escolas de Fundamental II bilíngue recebem nossos alunos muito bem.',
+    question: 'Como é a transição para o Fundamental 2?',
+    answer: 'Preparamos os alunos ao longo do 5º ano para a transição, com orientações sobre rotina, autonomia e organização. Parceiros e escolas de Fundamental 2 bilíngue recebem nossos alunos muito bem.',
   },
   {
-    question: 'Qual o diferencial acadêmico da Grow Up no Fundamental?',
-    answer: 'Além da fluência bilíngue, nossos alunos desenvolvem pensamento crítico, autonomia e habilidades socioemocionais. Trabalhamos projetos interdisciplinares que conectam conhecimentos de forma significativa.',
+    question: 'Qual o diferencial acadêmico da Grow Up no Grade?',
+    answer: 'Além de usar o inglês para aprender, nossos alunos desenvolvem pensamento crítico, autonomia e habilidades socioemocionais. Trabalhamos projetos interdisciplinares que conectam conhecimentos de forma significativa.',
   },
   {
     question: 'Como funcionam as avaliações?',
@@ -100,25 +100,25 @@ export default function Fundamental() {
   return (
     <Layout>
       <Helmet>
-        <title>Fundamental I Bilíngue em Santo André | 1º ao 5º ano | Grow Up</title>
+        <title>Grade: Fundamental 1 Bilíngue em Santo André | Grow Up</title>
         <meta 
           name="description" 
-          content="Fundamental I bilíngue em Santo André do 1º ao 5º ano. Fluência em inglês, currículo completo BNCC e preparação para certificações Cambridge. Agende sua visita!" 
+          content="Fundamental 1 bilíngue em Santo André do 1º ao 5º ano. Disciplinas em inglês, currículo completo BNCC e preparação para certificações Cambridge. Agende sua visita!" 
         />
         <meta name="keywords" content="fundamental bilíngue Santo André, ensino fundamental bilíngue, escola bilíngue 1º ao 5º ano, Cambridge kids" />
         <link rel="canonical" href="https://www.growupescola.com.br/fundamental" />
         
         {/* Open Graph */}
-        <meta property="og:title" content="Fundamental I Bilíngue em Santo André | 1º ao 5º ano | Grow Up" />
-        <meta property="og:description" content="Ensino Fundamental bilíngue com currículo BNCC completo e preparação para certificações Cambridge. Fluência real em inglês." />
+        <meta property="og:title" content="Grade: Fundamental 1 Bilíngue em Santo André | Grow Up" />
+        <meta property="og:description" content="Ensino Fundamental bilíngue com currículo BNCC completo e preparação para certificações Cambridge. O inglês vira ferramenta para aprender." />
         <meta property="og:url" content="https://www.growupescola.com.br/fundamental" />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://growupescola.com.br/og-image.jpg" />
         
         {/* Twitter Card */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Fundamental I Bilíngue em Santo André | 1º ao 5º ano | Grow Up" />
-        <meta name="twitter:description" content="Ensino Fundamental bilíngue com currículo BNCC e preparação Cambridge. Fluência real em inglês." />
+        <meta name="twitter:title" content="Grade: Fundamental 1 Bilíngue em Santo André | Grow Up" />
+        <meta name="twitter:description" content="Ensino Fundamental bilíngue com currículo BNCC e preparação Cambridge, com disciplinas em inglês." />
         <meta name="twitter:image" content="https://growupescola.com.br/og-image.jpg" />
       </Helmet>
 
@@ -126,17 +126,17 @@ export default function Fundamental() {
 
       <Hero
         variant="ciclo"
-        badge="1º ao 5º ano"
+        badge="Primary · Fundamental 1 · 1º ao 5º ano"
         headline={
           <>
-            <span className="text-brand-blue">Fundamental I Bilíngue:</span> <span className="text-brand-green">fluência</span> e excelência acadêmica
+            <span className="text-brand-blue">Grade Bilíngue:</span> <span className="text-brand-green">conhecimento</span> que ganha o mundo
           </>
         }
-        subheadline="Currículo completo alinhado à BNCC, integrado com metodologia bilíngue que desenvolve fluência real em inglês e prepara seu filho para o futuro."
+        subheadline="Currículo completo alinhado à BNCC, integrado com metodologia bilíngue: o inglês vira ferramenta para pesquisar, criar e apresentar."
         ctaText="Agendar Visita"
-        ctaHref="/contato"
+        ctaHref="/contato?etapa=grade"
         images={heroFundamentalImages}
-        imageAlt="Alunos do Fundamental I em sala de aula bilíngue Grow Up"
+        imageAlt="Alunos do Grade em sala de aula bilíngue Grow Up"
         accentColor="blue"
       />
 
@@ -153,9 +153,9 @@ export default function Fundamental() {
             >
               <h2 className="heading-section"><span className="text-brand-red">Excelência</span> acadêmica em <span className="text-brand-blue">dois idiomas</span></h2>
               <p className="mt-4 text-muted-foreground leading-relaxed">
-                O Fundamental I é a fase de consolidar conhecimentos e desenvolver autonomia. 
-                Na Grow Up, seu filho domina todo o currículo brasileiro enquanto alcança 
-                fluência real em inglês – não como matéria, mas como ferramenta de aprendizado.
+                O Grade, nosso Fundamental 1, é a fase de consolidar conhecimentos e desenvolver autonomia. 
+                Na Grow Up, seu filho domina todo o currículo brasileiro e usa 
+                o inglês todos os dias – não como matéria, mas como ferramenta de aprendizado.
               </p>
               <p className="mt-4 text-muted-foreground leading-relaxed">
                 Nossos alunos aprendem ciências fazendo experimentos em inglês, resolvem 
@@ -177,8 +177,8 @@ export default function Fundamental() {
                 </li>
               </ul>
               <div className="mt-8">
-                <Link to="/contato" className="btn-cta-primary inline-flex items-center gap-2">
-                  Conhecer o Fundamental
+                <Link to="/contato?etapa=grade" className="btn-cta-primary inline-flex items-center gap-2">
+                  Conhecer o Grade
                 </Link>
               </div>
             </motion.div>
@@ -259,8 +259,8 @@ export default function Fundamental() {
 
       <WaveDivider color="white" />
       <GridDiferenciais
-        title="Diferenciais do Fundamental I"
-        subtitle="O que faz nosso Fundamental bilíngue ser referência em Santo André"
+        title="Diferenciais do Grade"
+        subtitle="O que faz nosso Grade ser referência em Santo André"
         items={diferenciaisFundamental}
         columns={3}
       />
@@ -309,13 +309,13 @@ export default function Fundamental() {
       </section>
 
       <WaveDivider color="white" />
-      <GaleriaPreview title="Nossos espaços do Fundamental" images={galeriaFundamental} uniformGrid />
+      <GaleriaPreview title="Nossos espaços do Grade" images={galeriaFundamental} uniformGrid />
 
       <WaveDivider color="blue" />
-      <DepoimentosCarousel title="Famílias do Fundamental I" />
+      <DepoimentosCarousel title="Famílias do Grade" />
 
       <FAQAccordion
-        title="Dúvidas sobre o Fundamental I"
+        title="Dúvidas sobre o Grade"
         subtitle="Perguntas frequentes sobre esta fase de ensino"
         items={faqFundamental}
         showWaves
@@ -323,8 +323,9 @@ export default function Fundamental() {
 
       <CTASection 
         variant="dark"
-        headline="Conheça nosso Fundamental I Bilíngue"
-        subheadline="Agende uma visita e descubra como seu filho pode ter excelência acadêmica e fluência em inglês ao mesmo tempo."
+        headline="Conheça o nosso Grade"
+        ctaHref="/contato?etapa=grade"
+        subheadline="Agende uma visita e descubra como seu filho pode aprender o currículo brasileiro e usar o inglês no dia a dia."
         ctaText="Agendar Visita"
       />
     </Layout>

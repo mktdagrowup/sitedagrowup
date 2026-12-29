@@ -15,13 +15,13 @@ const defaultTestimonials: Testimonial[] = [
   {
     id: '1',
     name: 'Fernanda Oliveira',
-    role: 'Mãe da Sofia, Educação Infantil',
+    role: 'Mãe da Sofia, Kids',
     text: 'A Sofia entrou na Grow Up com 2 anos e hoje, com 4, já conversa naturalmente em inglês. O que mais me impressiona é que ela não percebe que está aprendendo outro idioma – é tudo muito natural. A equipe é extremamente atenciosa e nos mantém informados de cada conquista.',
   },
   {
     id: '2',
     name: 'Ricardo Santos',
-    role: 'Pai do Miguel, Fundamental I',
+    role: 'Pai do Miguel, Grade',
     text: 'Pesquisamos muito antes de escolher a Grow Up e não nos arrependemos. O Miguel está no 3º ano e a fluência dele em inglês surpreende até a gente. Além disso, a escola trabalha muito bem o lado socioemocional. Ele adora ir para a escola todos os dias.',
   },
 ];
@@ -63,7 +63,7 @@ export function DepoimentosCarousel({
             >
               <h2 className="heading-section">{title}</h2>
               <p className="mt-2 text-muted-foreground">
-                Mais de 150 famílias confiam na Grow Up
+                Mais de 400 famílias confiam na Grow Up
               </p>
             </motion.div>
 

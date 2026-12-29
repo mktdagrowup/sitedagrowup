@@ -58,14 +58,14 @@ export default function Metodologia() {
         <title>Metodologia Bilíngue Imersiva | Grow Up Escola Bilíngue</title>
         <meta 
           name="description" 
-          content="Conheça a metodologia de imersão bilíngue da Grow Up. Seu filho vive o inglês naturalmente, desenvolvendo fluência real sem tradução. Saiba como funciona!" 
+          content="Conheça a metodologia de imersão bilíngue da Grow Up. Seu filho vive o inglês na rotina, sem tradução e sem pressão. Saiba como funciona!" 
         />
         <meta name="keywords" content="metodologia bilíngue, imersão em inglês, educação bilíngue imersiva, como funciona escola bilíngue" />
         <link rel="canonical" href="https://www.growupescola.com.br/metodologia" />
         
         {/* Open Graph */}
         <meta property="og:title" content="Metodologia Bilíngue Imersiva | Grow Up" />
-        <meta property="og:description" content="Entenda como funciona a imersão bilíngue. Seu filho aprende inglês naturalmente, sem tradução, desenvolvendo fluência real." />
+        <meta property="og:description" content="Entenda como funciona a imersão bilíngue. Seu filho aprende inglês na rotina, sem tradução e sem pressão." />
         <meta property="og:url" content="https://www.growupescola.com.br/metodologia" />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://growupescola.com.br/og-image.jpg" />
@@ -73,7 +73,7 @@ export default function Metodologia() {
         {/* Twitter Card */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Metodologia Bilíngue Imersiva | Grow Up" />
-        <meta name="twitter:description" content="Imersão bilíngue: seu filho aprende inglês naturalmente, sem tradução, desenvolvendo fluência real." />
+        <meta name="twitter:description" content="Imersão bilíngue: seu filho aprende inglês na rotina, sem tradução e sem pressão." />
         <meta name="twitter:image" content="https://growupescola.com.br/og-image.jpg" />
       </Helmet>
 
@@ -82,7 +82,7 @@ export default function Metodologia() {
       <Hero
         variant="page"
         headline={<>Metodologia <span className="text-brand-blue">Bilíngue</span> <span className="text-brand-green">Imersiva</span></>}
-        subheadline="Na Grow Up, seu filho não estuda inglês como matéria. Ele vive experiências reais no idioma, desenvolvendo fluência natural e duradoura."
+        subheadline="Na Grow Up, seu filho não estuda inglês como matéria. Ele vive experiências reais no idioma e aprende no seu tempo."
         ctaText=""
       />
 
@@ -101,12 +101,12 @@ export default function Metodologia() {
               <p className="mt-4 text-muted-foreground">
                 Imagine seu filho aprendendo ciências, fazendo arte, brincando no playground – 
                 tudo isso em inglês. Não como exercício, mas como experiência real. É assim 
-                que a fluência acontece: naturalmente, sem decoreba, sem pressão.
+                que o inglês entra na rotina: naturalmente, sem decoreba, sem pressão.
               </p>
               <p className="mt-4 text-muted-foreground">
                 Na imersão bilíngue, o cérebro não traduz. Ele cria conexões diretas com o 
-                segundo idioma, exatamente como fez com o português. O resultado são crianças 
-                que pensam, sonham e se expressam com igual facilidade em dois idiomas.
+                segundo idioma, exatamente como fez com o português. Primeiro a 
+                criança entende; depois, no seu tempo, começa a falar.
               </p>
               <p className="mt-4 text-muted-foreground">
                 Isso não é teoria: é o que praticamos todos os dias na Grow Up, do berçário 
@@ -188,7 +188,7 @@ export default function Metodologia() {
           >
             <h2 className="heading-section text-center">Escola <span className="text-brand-green">bilíngue</span> vs. Curso de <span className="text-brand-red">inglês</span></h2>
             <p className="mt-4 text-muted-foreground text-center">
-              Entenda por que a educação bilíngue gera resultados muito superiores
+              Entenda por que a educação bilíngue é diferente de um curso
             </p>
 
             <div className="mt-12 grid gap-8 md:grid-cols-2">
@@ -213,7 +213,7 @@ export default function Metodologia() {
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-muted-foreground">•</span>
-                    Anos para alcançar fluência básica
+                    Uso do idioma restrito ao horário da aula
                   </li>
                 </ul>
               </div>
@@ -239,7 +239,7 @@ export default function Metodologia() {
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-primary">✓</span>
-                    Fluência desenvolvida ao longo da infância
+                    Uso do inglês ao longo de toda a infância
                   </li>
                 </ul>
               </div>

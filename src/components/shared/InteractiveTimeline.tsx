@@ -24,7 +24,7 @@ export function InteractiveTimeline() {
         >
           <span className="badge-primary">Nossa Trajetória</span>
           <h2 className="heading-section mt-4">
-            Mais de 5 anos construindo a{' '}
+            9 anos construindo a{' '}
             <span className="text-brand-green">educação bilíngue</span> em Santo André
           </h2>
           <p className="mt-4 text-muted-foreground">

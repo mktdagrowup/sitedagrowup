@@ -116,23 +116,23 @@ const shuffleArray = <T,>(array: T[]): T[] => {
 // Pega 3 imagens aleatórias para o carrossel
 const getRandomHeroImages = () => shuffleArray(allHeroImages).slice(0, 3);
 const ciclos = [{
-  title: 'Berçário',
-  ageRange: 'Baby 2 · 1 ano e 3 meses a 2 anos',
+  title: 'Baby',
+  ageRange: 'Berçário · 1 ano e 3 meses a 2 anos',
   description: 'Turma Baby 2, para crianças de 1 ano e 3 meses a 2 anos. Cuidado integral com estimulação bilíngue em um ambiente seguro e acolhedor.',
   href: '/bercario',
   variant: 'bercario' as const,
   imageSrc: bercarioPiscina
 }, {
   title: 'Kids',
-  ageRange: '2 a 5 anos',
+  ageRange: 'Educação Infantil · 2 a 5 anos',
   description: 'Imersão bilíngue natural através do brincar. Desenvolvimento socioemocional, motor e cognitivo com inglês presente em cada momento.',
   href: '/educacao-infantil',
   variant: 'infantil' as const,
   imageSrc: infantilLego
 }, {
-  title: 'Fundamental I',
-  ageRange: '6 a 10 anos',
-  description: 'Currículo completo BNCC + educação bilíngue de excelência. Fluência real em inglês e base sólida para o futuro acadêmico.',
+  title: 'Grade',
+  ageRange: 'Primary · Fundamental 1 · 1º ao 5º ano',
+  description: 'Currículo completo BNCC + educação bilíngue. O inglês vira ferramenta para pesquisar, criar e apresentar.',
   href: '/fundamental',
   variant: 'fundamental' as const,
   imageSrc: fundamentalArtePintura
@@ -144,11 +144,11 @@ const diferenciais = [{
 }, {
   icon: Users,
   title: 'Turmas Reduzidas',
-  description: 'Máximo de 15 alunos por turma para garantir atenção individualizada e acompanhamento próximo de cada criança.'
+  description: 'Até 15 alunos por turma no Kids e até 20 no Grade, com acompanhamento próximo de cada criança.'
 }, {
   icon: Shield,
   title: 'Segurança Total',
-  description: 'Monitoramento 24h, acesso biométrico e equipe treinada. Seu filho em ambiente protegido o tempo todo.'
+  description: 'Acesso biométrico, equipe treinada e câmeras que os pais acessam ao vivo.'
 }, {
   icon: BookOpen,
   title: 'Currículo Integrado',
@@ -160,20 +160,29 @@ const diferenciais = [{
 }, {
   icon: Sparkles,
   title: 'Desenvolvimento Integral',
-  description: 'Música, arte, movimento e tecnologia. Formamos crianças completas, não apenas fluentes em inglês.'
+  description: 'Música, arte, movimento e tecnologia. O desenvolvimento vai muito além do inglês.'
 }];
 const faqItems = [{
   question: 'Como funciona o bilinguismo na Grow Up?',
   answer: 'Utilizamos o método de imersão natural: aproximadamente 80% do dia acontece em inglês, com professores fluentes. Seu filho não "estuda" inglês – ele vive experiências reais no idioma, tornando o aprendizado natural e duradouro.'
 }, {
   question: 'A partir de que idade meu filho pode estudar na Grow Up?',
-  answer: 'Recebemos crianças a partir de 1 ano e 3 meses, na turma Baby 2 do berçário, e acompanhamos toda a jornada até o 5º ano do Fundamental I. A imersão bilíngue começa desde o primeiro dia, respeitando cada fase do desenvolvimento.'
+  answer: 'Recebemos crianças a partir de 1 ano e 3 meses, na turma Baby 2 do berçário, e acompanhamos toda a jornada até o 5º ano do Grade (Fundamental 1). A turma depende da data de nascimento. A imersão bilíngue começa desde o primeiro dia, respeitando cada fase do desenvolvimento.'
+}, {
+  question: 'Meu filho precisa saber inglês para entrar?',
+  answer: 'No Baby e no Kids, não. O inglês chega aos poucos, com a rotina, a música e a brincadeira. No Grade, recebemos crianças sem experiência bilíngue até o 2º ano. A partir do 3º, é preciso já vir de um contexto bilíngue, e avaliamos cada caso.'
+}, {
+  question: 'E se ele misturar português e inglês?',
+  answer: 'Misturar as duas línguas é comum nessa fase e faz parte do aprendizado. Ninguém é corrigido a cada palavra: a criança escuta, entende pelo gesto e pela rotina e fala quando se sente pronta. Se houver qualquer dúvida sobre a fala, vale conversar com o pediatra ou o fonoaudiólogo.'
+}, {
+  question: 'Os pais podem acompanhar pelas câmeras?',
+  answer: 'Sim. Na Grow Up, os pais acessam as câmeras da escola ao vivo.'
 }, {
   question: 'Qual a diferença entre escola bilíngue e curso de inglês?',
-  answer: 'No curso de inglês, a criança estuda o idioma como matéria isolada. Na escola bilíngue, o inglês é meio de aprendizado: seu filho aprende ciências, arte, música e vive a rotina em inglês. Isso gera fluência real e natural.'
+  answer: 'No curso, o inglês tem hora marcada. Na escola bilíngue, ele faz parte do dia: a criança brinca, cria e aprende usando o idioma. Primeiro ela entende; depois, no seu tempo, começa a falar.'
 }, {
   question: 'Vocês oferecem período integral?',
-  answer: 'Sim! Oferecemos opções de meio período (manhã ou tarde) e período integral, com flexibilidade para atender a rotina de cada família. Entre em contato para conhecer os horários disponíveis.'
+  answer: 'Sim! Oferecemos opções de meio período (manhã ou tarde) e período integral, das 7h às 19h. A escola fica aberta das 6h30 às 19h, de segunda a sexta.'
 }, {
   question: 'Como funciona o processo de adaptação?',
   answer: 'Cada criança tem seu tempo, e respeitamos isso. O processo é gradual, com aumento progressivo do período na escola, sempre com comunicação próxima com a família. Nossa equipe pedagógica acompanha de perto cada etapa.'
@@ -191,13 +200,13 @@ const Index = () => {
   return <Layout>
       <Helmet>
         <title>Grow Up Escola Bilíngue em Santo André | Berçário ao Fundamental</title>
-        <meta name="description" content="Escola bilíngue em Santo André com imersão em inglês do berçário ao 5º ano. Turmas reduzidas, período integral e metodologia que gera fluência real. Agende sua visita!" />
+        <meta name="description" content="Escola bilíngue em Santo André, do Baby 2 ao 5º ano. Inglês na rotina, turmas reduzidas e período integral. Matrículas 2027 abertas. Agende uma visita." />
         <meta name="keywords" content="escola bilíngue Santo André, educação bilíngue, berçário bilíngue, educação infantil bilíngue, fundamental bilíngue, matrículas abertas" />
         <link rel="canonical" href="https://www.growupescola.com.br/" />
         
         {/* Open Graph */}
         <meta property="og:title" content="Grow Up Escola Bilíngue em Santo André | Berçário ao Fundamental" />
-        <meta property="og:description" content="Seu filho fluente em inglês de forma natural. Escola bilíngue com imersão, turmas reduzidas e período integral." />
+        <meta property="og:description" content="O inglês faz parte da roda, do lanche, do parque e dos projetos. Turmas reduzidas e período integral." />
         <meta property="og:url" content="https://www.growupescola.com.br/" />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://growupescola.com.br/og-image.jpg" />
@@ -205,7 +214,7 @@ const Index = () => {
         {/* Twitter Card */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Grow Up Escola Bilíngue em Santo André" />
-        <meta name="twitter:description" content="Educação bilíngue com imersão em inglês do berçário ao 5º ano. Turmas reduzidas e fluência real." />
+        <meta name="twitter:description" content="Escola bilíngue do Baby 2 ao 5º ano, com inglês na rotina e turmas reduzidas." />
         <meta name="twitter:image" content="https://growupescola.com.br/og-image.jpg" />
       </Helmet>
 
@@ -213,7 +222,7 @@ const Index = () => {
       <Hero variant="home" badge="Escola Bilíngue em Santo André" headline={<>
           Onde o <span className="text-brand-blue">futuro</span> do seu filho começa em{' '}
             <span className="text-brand-yellow">dois idiomas</span>
-          </>} subheadline="Do berçário ao 5º ano, seu filho aprende inglês de forma natural, em um ambiente seguro, acolhedor e preparado para desenvolver todo o seu potencial." ctaText="Agendar Visita" ctaHref="/contato" secondaryCtaText="Conhecer Metodologia" secondaryCtaHref="/metodologia" images={getRandomHeroImages()} imageAlt="Imagem da escola Grow Up" />
+          </>} subheadline="Aqui, o inglês faz parte da roda, do lanche, do parque e dos projetos. Do Baby 2 ao 5º ano do Grade, cada criança aprende no seu tempo." ctaText="Agendar Visita" ctaHref="/contato" secondaryCtaText="Conhecer Metodologia" secondaryCtaHref="/metodologia" images={getRandomHeroImages()} imageAlt="Imagem da escola Grow Up" />
 
       {/* Trust Bar */}
       <TrustBar />
@@ -237,7 +246,7 @@ const Index = () => {
               Educação <span className="text-brand-blue">bilíngue</span> para <span className="text-brand-red">cada fase</span>
             </h2>
             <p className="mt-4 text-muted-foreground">
-              Do berçário ao Fundamental I, acompanhamos toda a jornada do seu filho com a mesma excelência e atenção individualizada.
+              Do Baby ao Grade, acompanhamos toda a jornada do seu filho com a mesma excelência e atenção individualizada.
             </p>
           </motion.div>
 
@@ -255,7 +264,7 @@ const Index = () => {
       <GridDiferenciais title={<>Por que famílias <span className="text-brand-red">escolhem</span> a <span className="text-brand-blue">Grow Up</span></>} subtitle="Mais que uma escola bilíngue: um lugar onde seu filho cresce feliz, seguro e preparado para o mundo." items={diferenciais} />
 
       {/* Metodologia Split Section */}
-      <SectionSplit badge="Nossa Metodologia" title={<>Bilíngue <span className="text-brand-yellow">imersivo</span>: seu filho <span className="text-brand-red">vive</span> o inglês</>} description="Na Grow Up, seu filho não estuda inglês como matéria. Ele vive experiências reais no idioma: brinca, aprende ciências, faz arte e interage com colegas em inglês. É assim que a fluência acontece naturalmente, sem decoreba e sem pressão. O resultado? Crianças que pensam e se expressam em dois idiomas com a mesma facilidade." ctaText="Conhecer nossa metodologia" ctaHref="/metodologia" imageSrc={metodologiaApresentacao} imageAlt="Aluna apresentando trabalho sobre René Descartes no World Maths Day" bgColor="green" showWaves />
+      <SectionSplit badge="Nossa Metodologia" title={<>Bilíngue <span className="text-brand-yellow">imersivo</span>: seu filho <span className="text-brand-red">vive</span> o inglês</>} description="Na Grow Up, seu filho não estuda inglês como matéria. Ele vive experiências reais no idioma: brinca, aprende ciências, faz arte e interage com colegas em inglês. Primeiro a criança entende; depois, no seu tempo, começa a falar. Sem decoreba e sem pressão." ctaText="Conhecer nossa metodologia" ctaHref="/metodologia" imageSrc={metodologiaApresentacao} imageAlt="Aluna apresentando trabalho sobre René Descartes no World Maths Day" bgColor="green" showWaves />
 
       {/* Depoimentos */}
       <WaveDivider color="blue" />
@@ -284,7 +293,7 @@ const Index = () => {
           duration: 0.5
         }} className="mx-auto max-w-3xl text-center">
             <h2 className="heading-section">Escola <span className="text-brand-blue">bilíngue</span> em <span className="text-brand-green">Santo André</span></h2>
-            <p className="mt-4 text-muted-foreground leading-relaxed">Localizada no Jd. Santo Antônio, a Grow Up é referência em educação bilíngue na região. Atendemos famílias de Santo André e bairros próximos como Camilópolis, Campestre, Jardim Bela Vista, Parque das Nações e região. Nossa localização oferece fácil acesso e estacionamento para os pais. Nossa estrutura foi projetada para proporcionar o melhor ambiente de aprendizado bilíngue, combinando conforto, segurança e espaços que estimulam o desenvolvimento integral.</p>
+            <p className="mt-4 text-muted-foreground leading-relaxed">Localizada no Jardim Santo Antônio, a Grow Up é referência em educação bilíngue na região. Atendemos famílias de Santo André e bairros próximos como Camilópolis, Campestre, Jardim Bela Vista, Parque das Nações e região. Nossa localização oferece fácil acesso e estacionamento para os pais. Nossa estrutura foi projetada para proporcionar o melhor ambiente de aprendizado bilíngue, combinando conforto, segurança e espaços que estimulam o desenvolvimento integral.</p>
             <div className="mt-8">
               <a href="/contato" className="btn-cta-primary inline-flex items-center gap-2">
                 Agendar visita presencial

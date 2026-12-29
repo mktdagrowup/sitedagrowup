@@ -140,7 +140,7 @@ export const blogPosts: BlogPostData[] = [
           <li><strong>Inglês:</strong> presente na rotina, do Baby ao Grade, e não só em aulas.</li>
           <li><strong>Currículo:</strong> alinhado à BNCC, com preparação para os exames Cambridge a partir do 3º ano.</li>
           <li><strong>Adaptação:</strong> gradual, no tempo de cada criança e com a família por perto.</li>
-          <li><strong>Turmas:</strong> até 15 alunos por turma e até 4 bebês por educador no berçário.</li>
+          <li><strong>Turmas:</strong> até 4 crianças por educador no Baby, até 15 alunos por turma no Kids e até 20 no Grade.</li>
           <li><strong>Comunicação:</strong> acompanhamento pela Agenda Edu e acesso às câmeras pelos pais.</li>
           <li><strong>Etapas:</strong> a partir de 1 ano e 3 meses (turma Baby 2 do berçário) até o 5º ano do Ensino Fundamental.</li>
         </ul>

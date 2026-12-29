@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { etapaPorFaixa, etapaPorIdade, trackVisita, trackWhatsApp } from "./whatsapp";
+import { etapaPorCaminho, etapaPorIdade, etapaPorValor, trackVisita, trackWhatsApp } from "./whatsapp";
 
 describe("etapaPorIdade", () => {
   it("separa Berçário, Kids e Grade pela idade", () => {
@@ -44,11 +44,13 @@ describe("conversão do Google Ads", () => {
 
 describe("agendamento de visita", () => {
   it("separa as faixas dos formulários nas etapas", () => {
-    expect(etapaPorFaixa("bercario")).toBe("baby");
-    expect(etapaPorFaixa("infantil")).toBe("kids");
-    expect(etapaPorFaixa("infantil-3")).toBe("kids");
-    expect(etapaPorFaixa("fundamental")).toBe("grade");
-    expect(etapaPorFaixa("2-ano")).toBe("grade");
+    expect(etapaPorValor("menor")).toBeNull();
+    expect(etapaPorValor("1")).toBe("baby");
+    expect(etapaPorValor("2")).toBe("kids");
+    expect(etapaPorValor("5")).toBe("kids");
+    expect(etapaPorValor("6")).toBe("grade");
+    expect(etapaPorCaminho("/educacao-infantil/")).toBe("kids");
+    expect(etapaPorCaminho("/sobre")).toBeUndefined();
   });
 
   it("dispara a conversão de visita da etapa", () => {
@@ -56,7 +58,9 @@ describe("agendamento de visita", () => {
     const w = window as Window & { dataLayer?: unknown[]; gtag?: (...a: unknown[]) => void };
     w.dataLayer = [];
     w.gtag = (...a: unknown[]) => calls.push(a);
-    trackVisita("infantil-2");
+    trackVisita("menor");
+    expect(calls).toHaveLength(0);
+    trackVisita("3");
     expect(calls).toEqual([
       ["event", "conversion", { send_to: "AW-18125157953/MMmoCKycs9IdEMHs38JD", value: 1, currency: "BRL" }],
     ]);

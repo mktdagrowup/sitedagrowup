@@ -75,18 +75,18 @@ const faqInfantil = [
   },
   {
     question: 'Como é feita a alfabetização em duas línguas?',
-    answer: 'A alfabetização formal começa no último ano da Educação Infantil e continua no Fundamental. Trabalhamos a consciência fonológica em ambos os idiomas, respeitando o processo natural de cada criança.',
+    answer: 'A alfabetização formal começa no último ano da Educação Infantil e continua no Grade. Trabalhamos a consciência fonológica em ambos os idiomas, respeitando o processo natural de cada criança.',
   },
   {
     question: 'Vocês seguem a BNCC?',
-    answer: 'Sim! Nosso currículo é totalmente alinhado à Base Nacional Comum Curricular, integrado com a proposta bilíngue. Seu filho desenvolve todas as competências exigidas, com o diferencial da fluência em inglês.',
+    answer: 'Sim! Nosso currículo é totalmente alinhado à Base Nacional Comum Curricular, integrado com a proposta bilíngue. Seu filho desenvolve todas as competências exigidas, com o inglês presente na rotina.',
   },
   {
-    question: 'Qual a diferença entre Infantil I, II, III e IV?',
-    answer: 'Cada turma corresponde a uma faixa etária: Infantil I (2 anos), Infantil II (3 anos), Infantil III (4 anos) e Infantil IV (5 anos). As atividades e estímulos são adequados ao desenvolvimento de cada fase.',
+    question: 'Em qual turma do Kids meu filho entra?',
+    answer: 'O Kids é a nossa Educação Infantil, para crianças de 2 a 5 anos. A turma depende da data de nascimento, e a equipe confirma com você na visita. As atividades são adequadas a cada fase.',
   },
   {
-    question: 'Como é a transição do Berçário para a Educação Infantil?',
+    question: 'Como é a transição do Baby para o Kids?',
     answer: 'A transição acontece de forma gradual e planejada. A criança visita a nova turma, conhece os professores e o espaço antes da mudança definitiva. A equipe acompanha de perto para garantir segurança emocional.',
   },
 ];
@@ -121,7 +121,7 @@ export default function EducacaoInfantil() {
 
       <Hero
         variant="ciclo"
-        badge="2 a 5 anos"
+        badge="Educação Infantil · 2 a 5 anos"
         headline={
           <>
             <span className="text-brand-yellow">Kids Bilíngue:</span> onde <span className="text-brand-green">aprender</span> é uma aventura
@@ -129,7 +129,7 @@ export default function EducacaoInfantil() {
         }
         subheadline="Seu filho aprende inglês naturalmente enquanto desenvolve habilidades sociais, emocionais e cognitivas através do brincar, da arte e da descoberta."
         ctaText="Agendar Visita"
-        ctaHref="/contato"
+        ctaHref="/contato?etapa=kids"
         images={heroInfantilImages}
         imageAlt="Crianças em atividade na Educação Infantil bilíngue Grow Up"
         accentColor="sky"
@@ -172,7 +172,7 @@ export default function EducacaoInfantil() {
                 </li>
               </ul>
               <div className="mt-8">
-                <Link to="/contato" className="btn-cta-primary inline-flex items-center gap-2">
+                <Link to="/contato?etapa=kids" className="btn-cta-primary inline-flex items-center gap-2">
                   Conhecer o Kids
                 </Link>
               </div>
@@ -257,6 +257,7 @@ export default function EducacaoInfantil() {
       <CTASection 
         headline="Venha conhecer nosso Kids"
         subheadline="Agende uma visita e veja como seu filho pode aprender inglês naturalmente enquanto se desenvolve de forma completa."
+        ctaHref="/contato?etapa=kids"
         ctaText="Agendar Visita"
       />
     </Layout>

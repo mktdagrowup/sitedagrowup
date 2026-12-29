@@ -8,6 +8,7 @@ import { ScheduleModalProvider } from "@/contexts/ScheduleModalContext";
 import { ScheduleVisitModal } from "@/components/shared/ScheduleVisitModal";
 import { WhatsAppMenuProvider } from "@/contexts/WhatsAppMenuContext";
 import { WhatsAppMenu } from "@/components/shared/WhatsAppMenu";
+import { CookieBanner } from "@/components/shared/CookieBanner";
 import { isLinksHostname } from "@/lib/host";
 import Index from "./pages/Index";
 import Links from "./pages/Links";
@@ -18,6 +19,7 @@ import Metodologia from "./pages/Metodologia";
 import Estrutura from "./pages/Estrutura";
 import Sobre from "./pages/Sobre";
 import Contato from "./pages/Contato";
+import Visita from "./pages/Visita";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
 import PoliticaPrivacidade from "./pages/PoliticaPrivacidade";
@@ -37,6 +39,7 @@ const App = () => (
           <Sonner />
           <ScheduleVisitModal />
           <WhatsAppMenu />
+          <CookieBanner />
           <BrowserRouter>
             <Routes>
               {isLinksHost ? (
@@ -56,6 +59,7 @@ const App = () => (
                   <Route path="/estrutura" element={<Estrutura />} />
                   <Route path="/sobre" element={<Sobre />} />
                   <Route path="/contato" element={<Contato />} />
+                  <Route path="/visita/:etapa" element={<Visita />} />
                   <Route path="/blog" element={<Blog />} />
                   <Route path="/blog/:slug" element={<BlogPost />} />
                   <Route path="/politica-de-privacidade" element={<PoliticaPrivacidade />} />

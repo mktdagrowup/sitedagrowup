@@ -16,9 +16,9 @@ const MAPS_URL =
   "https://www.google.com/maps/search/?api=1&query=Grow+Up+Bilingual+School+R.+Jap%C3%A3o+1058+Santo+Andr%C3%A9";
 
 const etapas = [
-  { label: "Berçário Baby 2 · 1 ano e 3 meses a 2 anos", path: "/bercario", variant: "baby" as const },
-  { label: "Educação Infantil · 2 a 5 anos", path: "/educacao-infantil", variant: "kids" as const },
-  { label: "Fundamental I · 1º ao 5º ano", path: "/fundamental", variant: "grade" as const },
+  { label: "Baby · Berçário a partir de 1 ano e 3 meses", path: "/bercario", variant: "baby" as const },
+  { label: "Kids · Educação Infantil, 2 a 5 anos", path: "/educacao-infantil", variant: "kids" as const },
+  { label: "Grade · Fundamental 1, 1º ao 5º ano", path: "/fundamental", variant: "grade" as const },
 ];
 
 export default function Links() {
@@ -59,7 +59,7 @@ export default function Links() {
             Grow Up Escola Bilíngue
           </h1>
           <p className="mx-auto max-w-[22rem] text-sm leading-relaxed text-[#4A4A4A] sm:text-base">
-            Do berçário ao Fundamental I, em um ambiente bilíngue, seguro e acolhedor.
+            Do Baby ao Grade, em um ambiente bilíngue, seguro e acolhedor.
           </p>
         </header>
 

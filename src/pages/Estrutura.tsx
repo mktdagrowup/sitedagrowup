@@ -3,6 +3,7 @@ import { Hero } from '@/components/shared/Hero';
 
 import { GridDiferenciais } from '@/components/shared/GridDiferenciais';
 
+import { COMO_CHEGAR_URL, SchoolMap } from '@/components/shared/SchoolMap';
 import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
 import { Shield, Camera, Leaf, Utensils, Wifi, Heart, MapPin, Navigation } from 'lucide-react';
@@ -21,8 +22,8 @@ const ambientes = [
   { name: 'Playground', count: '6 fotos', description: 'Área externa com brinquedos seguros e piso adequado.', imageSrc: fachadaPlayground },
   { name: 'Biblioteca Bilíngue', count: '4 fotos', description: 'Acervo em português e inglês para todas as idades.', imageSrc: infantilLeituraEstante },
   { name: 'Refeitório', count: '4 fotos', description: 'Cozinha própria com cardápio elaborado por nutricionista.', imageSrc: refeitorio },
-  { name: 'Berçário', count: '5 fotos', description: 'Ambiente acolhedor para os primeiros anos de vida.', imageSrc: bercarioSala },
-  { name: 'Fundamental', count: '6 fotos', description: 'Salas equipadas para o ensino bilíngue do 1º ao 5º ano.', imageSrc: salaFundamental },
+  { name: 'Baby', count: '5 fotos', description: 'Ambiente acolhedor para os primeiros anos de vida.', imageSrc: bercarioSala },
+  { name: 'Grade', count: '6 fotos', description: 'Salas equipadas para o ensino bilíngue do 1º ao 5º ano.', imageSrc: salaFundamental },
 ];
 
 const seguranca = [
@@ -81,7 +82,7 @@ export default function Estrutura() {
               <h2 className="heading-section"><span className="text-brand-blue">Espaços</span> que <span className="text-brand-yellow">inspiram</span></h2>
               <p className="mt-4 text-muted-foreground">
                 Localizada no Jd. Santo Antônio, em Santo André, a Grow Up oferece 
-                infraestrutura completa para crianças do berçário ao Fundamental I. 
+                infraestrutura completa para crianças do Baby ao Grade. 
                 Cada espaço foi pensado para a faixa etária que o utiliza.
               </p>
               <p className="mt-4 text-muted-foreground">
@@ -90,7 +91,7 @@ export default function Estrutura() {
                 para arte, música e tecnologia.
               </p>
               <p className="mt-4 text-muted-foreground">
-                Segurança é prioridade: monitoramento por câmeras, acesso biométrico, 
+                Segurança é prioridade: câmeras com acesso ao vivo para os pais, acesso biométrico, 
                 equipe treinada e protocolos rigorosos em todas as atividades.
               </p>
             </motion.div>
@@ -183,7 +184,7 @@ export default function Estrutura() {
             >
               <h2 className="heading-section"><span className="text-brand-red">Como</span> <span className="text-brand-blue">chegar</span></h2>
               <p className="mt-4 text-muted-foreground">
-                Estamos localizados no Jd. Santo Antônio, em Santo André, com fácil acesso 
+                Estamos localizados no Jardim Santo Antônio, em Santo André, com fácil acesso 
                 pelo centro da cidade. Contamos com estacionamento para embarque e 
                 desembarque dos alunos.
               </p>
@@ -205,13 +206,13 @@ export default function Estrutura() {
               </div>
               <div className="mt-8">
                 <a 
-                  href="https://www.google.com/maps/search/?api=1&query=R.+Japão,+1058+-+Jd.+Santo+Antônio,+Santo+André+-+SP" 
+                  href={COMO_CHEGAR_URL}
                   target="_blank" 
                   rel="noopener noreferrer"
                   className="btn-cta-secondary inline-flex items-center gap-2"
                 >
                   <Navigation className="h-4 w-4" />
-                  Ver no Google Maps
+                  Como chegar
                 </a>
               </div>
             </motion.div>
@@ -223,17 +224,7 @@ export default function Estrutura() {
               transition={{ duration: 0.5, delay: 0.2 }}
               className="aspect-video overflow-hidden rounded-2xl shadow-lg"
             >
-              <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3654.5!2d-46.5234!3d-23.6456!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce42f0a92b5555%3A0x1234567890abcdef!2sR.+Jap%C3%A3o%2C+1058+-+Jd.+Santo+Ant%C3%B4nio%2C+Santo+Andr%C3%A9+-+SP!5e0!3m2!1spt-BR!2sbr!4v1706000000000"
-                width="100%"
-                height="100%"
-                style={{ border: 0 }}
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                title="Localização Grow Up Escola Bilíngue"
-                className="h-full w-full"
-              />
+              <SchoolMap />
             </motion.div>
           </div>
         </div>

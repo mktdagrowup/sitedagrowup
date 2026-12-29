@@ -63,7 +63,7 @@ const diferenciaisBercario = [
   { icon: Sparkles, title: 'Estimulação bilíngue desde cedo', description: 'Músicas, histórias e comandos em inglês desde o primeiro dia no Baby 2. O cérebro da criança absorve naturalmente.' },
   { icon: Shield, title: 'Ambiente 100% seguro', description: 'Espaço projetado para bebês: piso laminado, móveis sem quinas, monitoramento constante e higienização rigorosa.' },
   { icon: Music, title: 'Musicalização e movimento', description: 'Estímulos sensoriais que desenvolvem coordenação, ritmo e linguagem de forma lúdica e prazerosa.' },
-  { icon: Clock, title: 'Acompanhamento semanal', description: 'Fotos semanais, resumo de atividades às sextas e acesso online às câmeras. Você acompanha o dia a dia do seu bebê.' },
+  { icon: Clock, title: 'Acompanhamento semanal', description: 'Fotos semanais, resumo de atividades às sextas e acesso ao vivo às câmeras. Você acompanha o dia a dia do seu bebê.' },
 ];
 
 const faqBercario = [
@@ -81,7 +81,7 @@ const faqBercario = [
   },
   {
     question: 'Como é feita a comunicação com os pais?',
-    answer: 'Enviamos fotos semanais e um resumo das atividades às sextas-feiras. Os pais também têm acesso online às câmeras da escola para acompanhar em tempo real. Reuniões individuais acontecem periodicamente.',
+    answer: 'Enviamos fotos semanais e um resumo das atividades às sextas-feiras. Os pais também têm acesso ao vivo às câmeras da escola. Reuniões individuais acontecem periodicamente.',
   },
   {
     question: 'Posso amamentar meu bebê na escola?',
@@ -123,15 +123,15 @@ export default function Bercario() {
 
       <Hero
         variant="ciclo"
-        badge="Baby 2 · 1 ano e 3 meses a 2 anos"
+        badge="Berçário · 1 ano e 3 meses a 2 anos"
         headline={
           <>
-            <span className="text-brand-green">Berçário Bilíngue:</span> cuidado <span className="text-brand-yellow">integral</span> a partir de 1 ano e 3 meses
+            <span className="text-brand-green">Baby Bilíngue:</span> cuidado <span className="text-brand-yellow">integral</span> a partir de 1 ano e 3 meses
           </>
         }
         subheadline="Ambiente seguro e acolhedor onde seu bebê recebe estimulação bilíngue natural, cuidado individualizado e atenção de uma equipe especializada em primeira infância."
         ctaText="Agendar Visita ao Berçário"
-        ctaHref="/contato"
+        ctaHref="/contato?etapa=baby"
         images={heroBercarioImages}
         imageAlt="Bebês em ambiente acolhedor do berçário bilíngue Grow Up"
         accentColor="green"
@@ -174,7 +174,7 @@ export default function Bercario() {
                 </li>
               </ul>
               <div className="mt-8">
-                <Link to="/contato" className="btn-cta-primary inline-flex items-center gap-2">
+                <Link to="/contato?etapa=baby" className="btn-cta-primary inline-flex items-center gap-2">
                   Conhecer o Berçário
                 </Link>
               </div>
@@ -260,7 +260,8 @@ export default function Bercario() {
       />
 
       {/* CTA */}
-      <CTASection 
+      <CTASection
+        ctaHref="/contato?etapa=baby" 
         headline="Quer conhecer nosso Berçário pessoalmente?"
         subheadline="Agende uma visita e veja de perto o ambiente onde seu bebê vai crescer com cuidado, carinho e estímulos bilíngues."
         ctaText="Agendar Visita"

@@ -1,11 +1,11 @@
 import { motion } from 'framer-motion';
-import { Award, Users, Calendar, Star } from 'lucide-react';
+import { Award, BadgeCheck, Calendar, MessagesSquare, Star, Users } from 'lucide-react';
 import { WaveDivider } from './WaveDivider';
 
 const trustItems = [
   {
     icon: Calendar,
-    number: '8',
+    number: '9',
     label: 'Anos de história',
     pillColor: 'trust-pill-blue',
     numberColor: 'trust-number-blue',
@@ -13,27 +13,43 @@ const trustItems = [
   },
   {
     icon: Users,
-    number: '150+',
+    number: '400+',
     label: 'Famílias atendidas',
     pillColor: 'trust-pill-green',
     numberColor: 'trust-number-green',
     iconColor: 'text-brand-green',
   },
   {
-    icon: Star,
-    number: '4.9',
-    label: 'Avaliação Google',
+    icon: MessagesSquare,
+    number: '80%',
+    label: 'Do dia em inglês no Kids',
     pillColor: 'trust-pill-yellow',
     numberColor: 'trust-number-yellow',
     iconColor: 'text-brand-yellow',
   },
   {
-    icon: Award,
-    number: '100%',
-    label: 'Aprovação Cambridge',
+    icon: Star,
+    number: '4,9',
+    label: 'Avaliação no Google',
     pillColor: 'trust-pill-sky',
     numberColor: 'trust-number-red',
     iconColor: 'text-brand-red',
+  },
+  {
+    icon: BadgeCheck,
+    number: 'OEBi',
+    label: 'Escola na lista da organização',
+    pillColor: 'trust-pill-blue',
+    numberColor: 'trust-number-blue',
+    iconColor: 'text-brand-blue',
+  },
+  {
+    icon: Award,
+    number: 'Cambridge',
+    label: 'Preparação a partir do 3º ano',
+    pillColor: 'trust-pill-green',
+    numberColor: 'trust-number-green',
+    iconColor: 'text-brand-green',
   },
 ];
 
@@ -48,8 +64,8 @@ export function TrustBar({ items = trustItems, showWaves = true }: TrustBarProps
       {showWaves && <WaveDivider color="white" />}
       <section className="bg-card py-6 md:py-10">
         <div className="container-custom">
-          {/* Mobile: 2x2 grid, Desktop: 4 columns */}
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-6">
+          {/* Mobile: 2x2 grid, Desktop: 3 columns */}
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5">
             {items.map((item, index) => (
               <motion.div
                 key={item.label}

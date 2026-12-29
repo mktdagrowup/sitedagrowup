@@ -23,7 +23,7 @@ export const idadeOptions: { value: string; label: string; texto: string; anos: 
 /** A turma mais nova é o Baby 2 (berçário), a partir de 1 ano e 3 meses. Não há turma Baby 1. */
 export const IDADE_MINIMA = '1 ano e 3 meses';
 
-/** Berçário (Baby 2): 1 ano e 3 meses a 2 anos · Kids (Infantil I a IV): 2 a 5 anos · Grade (Fundamental I): 6 anos ou mais */
+/** Berçário (Baby 2): 1 ano e 3 meses a 2 anos · Kids (Educação Infantil): 2 a 5 anos · Grade (Fundamental 1): 6 anos ou mais */
 export function etapaPorIdade(anos: number): Etapa {
   if (anos < 2) return 'baby';
   if (anos <= 5) return 'kids';
@@ -31,9 +31,9 @@ export function etapaPorIdade(anos: number): Etapa {
 }
 
 export const etapaNome: Record<Etapa, string> = {
-  baby: 'Berçário Baby 2',
-  kids: 'Educação Infantil',
-  grade: 'Fundamental I',
+  baby: 'Baby (Berçário)',
+  kids: 'Kids (Educação Infantil)',
+  grade: 'Grade (Fundamental 1)',
 };
 
 export function whatsappUrl(message: string, number: string = WHATSAPP_NUMBER) {
@@ -81,20 +81,31 @@ export const conversaoVisita: Record<Etapa, string> = {
   grade: 'AW-18125157953/hXHjCK-cs9IdEMHs38JD',
 };
 
-/** Converte o valor do campo de idade/série dos formulários de visita na etapa. */
-export function etapaPorFaixa(valor: string): Etapa {
-  if (valor === 'bercario') return 'baby';
-  if (valor.startsWith('infantil')) return 'kids';
-  return 'grade';
+/** Etapa da idade escolhida nos formulários; `null` se a criança ainda não tem idade para o Baby 2. */
+export function etapaPorValor(valor: string): Etapa | null {
+  const opcao = idadeOptions.find((o) => o.value === valor);
+  if (!opcao || opcao.abaixoDaIdade) return null;
+  return etapaPorIdade(opcao.anos);
 }
 
-/** Chamar só depois que o pedido de visita foi enviado com sucesso. */
-export function trackVisita(faixa: string) {
+const etapaDoCaminho: Record<string, Etapa> = {
+  '/bercario': 'baby',
+  '/educacao-infantil': 'kids',
+  '/fundamental': 'grade',
+};
+
+/** Etapa da página em que a pessoa está, para já deixar o formulário na etapa certa. */
+export function etapaPorCaminho(caminho: string): Etapa | undefined {
+  return etapaDoCaminho[caminho.replace(/\/$/, '')];
+}
+
+/** Chamar só depois que o pedido de visita foi enviado com sucesso. Abaixo da idade não conta conversão. */
+export function trackVisita(idade: string) {
   const w = window as DataLayerWindow;
-  const etapa = etapaPorFaixa(faixa);
+  const etapa = etapaPorValor(idade);
   w.dataLayer = w.dataLayer || [];
-  w.dataLayer.push({ event: 'agendamento_visita', etapa });
-  if (typeof w.gtag === 'function') {
+  w.dataLayer.push({ event: 'agendamento_visita', etapa: etapa ?? 'abaixo_da_idade' });
+  if (etapa && typeof w.gtag === 'function') {
     w.gtag('event', 'conversion', { send_to: conversaoVisita[etapa], value: 1.0, currency: 'BRL' });
   }
 }

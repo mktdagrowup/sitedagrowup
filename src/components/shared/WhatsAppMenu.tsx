@@ -54,7 +54,7 @@ export function WhatsAppMenu() {
       // Ainda não há turma para essa idade: abre a conversa, mas não conta como conversão de matrícula.
       trackWhatsApp('matricula', { etapa: 'abaixo_da_idade', idade_crianca: 0 });
       openWhatsApp(
-        `Olá! Sou ${responsavel.trim()} e quero informações sobre o Berçário Baby 2 (a partir de ${IDADE_MINIMA}) ${sobreCrianca}.`
+        `Olá! Sou ${responsavel.trim()} e quero informações sobre o Baby 2 (a partir de ${IDADE_MINIMA}) ${sobreCrianca}.`
       );
     } else {
       trackWhatsApp('matricula', { etapa, idade_crianca: opcao.anos });
@@ -157,7 +157,7 @@ export function WhatsAppMenu() {
               {errors.idade && <p className="text-sm text-destructive">{errors.idade}</p>}
               {idadeOptions.find((o) => o.value === idade)?.abaixoDaIdade && (
                 <p className="rounded-md bg-[#FFF4CC] px-3 py-2 text-sm text-[#6B4E00]">
-                  Nossa turma mais nova é o <strong>Berçário Baby 2</strong>, a partir de {IDADE_MINIMA}. Você pode
+                  Nossa turma mais nova é o <strong>Baby 2</strong>, a partir de {IDADE_MINIMA}. Você pode
                   falar com a gente mesmo assim para planejar a vaga.
                 </p>
               )}
@@ -168,7 +168,7 @@ export function WhatsAppMenu() {
               Abrir conversa no WhatsApp
             </Button>
             <p className="text-xs text-muted-foreground text-center">
-              Esses dados vão só na mensagem do WhatsApp; o site não guarda nada.
+              Seus dados vão na mensagem do WhatsApp. Se você aceitar os cookies, medimos só a etapa e a idade, sem o nome.
             </p>
           </form>
         )}

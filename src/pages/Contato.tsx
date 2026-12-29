@@ -1,19 +1,30 @@
 import { Layout } from '@/components/layout/Layout';
 
-import { MultiStepForm } from '@/components/shared/MultiStepForm';
+import { SchoolMap, COMO_CHEGAR_URL } from '@/components/shared/SchoolMap';
+import { VisitForm } from '@/components/shared/VisitForm';
+import { VisitSteps } from '@/components/shared/VisitSteps';
+import { useWhatsAppMenu } from '@/contexts/WhatsAppMenuContext';
+import { Etapa } from '@/lib/whatsapp';
+import { useSearchParams } from 'react-router-dom';
 import { FAQAccordion } from '@/components/shared/FAQAccordion';
 import { WaveDivider } from '@/components/shared/WaveDivider';
 import { FloatingBlobs } from '@/components/shared/FloatingBlobs';
 import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
-import { MapPin, Phone, Mail, Clock, MessageCircle } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock, MessageCircle, Navigation } from 'lucide-react';
 
-const contactInfo = [
+const contactInfo: {
+  icon: typeof MapPin;
+  label: string;
+  value: string;
+  href?: string;
+  abreMenuWhatsApp?: boolean;
+}[] = [
   {
     icon: MapPin,
     label: 'Endereço',
     value: 'R. Japão, 1058 – Jd. Santo Antônio\nSanto André – SP',
-    href: 'https://maps.google.com/?q=R.+Japão,+1058+Jd.+Santo+Antônio+Santo+André+SP',
+    href: COMO_CHEGAR_URL,
   },
   {
     icon: Phone,
@@ -25,7 +36,7 @@ const contactInfo = [
     icon: MessageCircle,
     label: 'WhatsApp',
     value: '(11) 97866-3957',
-    href: 'https://wa.me/5511978663957?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20uma%20visita%20%C3%A0%20Grow%20Up%20-%20Bilingual%20School.',
+    abreMenuWhatsApp: true,
   },
   {
     icon: Mail,
@@ -35,8 +46,8 @@ const contactInfo = [
   },
   {
     icon: Clock,
-    label: 'Horário de Atendimento',
-    value: 'Segunda a Sexta\n6h30 às 19h',
+    label: 'Horário',
+    value: 'Segunda a sexta, das 6h30 às 19h\nPeríodo integral: 7h às 19h',
   },
 ];
 
@@ -76,20 +87,25 @@ const faqContato = [
 ];
 
 export default function Contato() {
+  const { openMenu } = useWhatsAppMenu();
+  const [params] = useSearchParams();
+  const etapaUrl = params.get('etapa');
+  const etapa = etapaUrl === 'baby' || etapaUrl === 'kids' || etapaUrl === 'grade' ? (etapaUrl as Etapa) : undefined;
+
   return (
     <Layout>
       <Helmet>
         <title>Agendar Visita | Grow Up Escola Bilíngue em Santo André</title>
         <meta 
           name="description" 
-          content="Agende uma visita gratuita à Grow Up Escola Bilíngue em Santo André. Conheça nossa estrutura, metodologia e equipe. Vagas abertas!" 
+          content="Agende uma visita gratuita à Grow Up Escola Bilíngue em Santo André. Conheça nossa estrutura, metodologia e equipe. Matrículas 2027 abertas." 
         />
         <meta name="keywords" content="agendar visita escola bilíngue, tour escola Santo André, matrícula escola bilíngue, contato grow up" />
         <link rel="canonical" href="https://www.growupescola.com.br/contato" />
         
         {/* Open Graph */}
         <meta property="og:title" content="Agendar Visita Gratuita | Grow Up Escola Bilíngue" />
-        <meta property="og:description" content="Agende uma visita gratuita e conheça a Grow Up pessoalmente. Estrutura completa, metodologia bilíngue e vagas abertas em Santo André." />
+        <meta property="og:description" content="Agende uma visita gratuita e conheça a Grow Up pessoalmente. Estrutura completa, metodologia bilíngue e matrículas 2027 abertas em Santo André." />
         <meta property="og:url" content="https://www.growupescola.com.br/contato" />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://growupescola.com.br/og-image.jpg" />
@@ -112,18 +128,36 @@ export default function Contato() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
             >
-              <span className="badge-primary">Vagas Abertas</span>
+              <span className="badge-primary">Matrículas 2027 abertas</span>
               <h1 className="heading-display mt-4">
-                Agende sua <span className="text-brand-green">visita</span> <span className="text-brand-blue">gratuita</span>
+                Venha conhecer a <span className="text-brand-blue">Grow Up</span> <span className="text-brand-green">de perto</span>
               </h1>
               <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
-                Venha conhecer a Grow Up pessoalmente. Nossa equipe vai apresentar 
-                a estrutura, explicar a metodologia e responder todas as suas dúvidas. 
-                A visita dura cerca de 40 minutos e você pode trazer seu filho.
+                Conheça os espaços, converse com a equipe e tire suas dúvidas com calma. A visita
+                é gratuita, dura cerca de 40 minutos e seu filho pode vir junto.
               </p>
 
+              <div className="mt-8">
+                <VisitSteps />
+              </div>
+            </motion.div>
+
+            {/* Form */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              className="lg:col-start-2 lg:row-span-2 lg:row-start-1"
+            >
+              <div className="rounded-3xl border bg-card p-5 shadow-card md:p-8">
+                <h2 className="mb-5 font-display text-2xl font-bold">Agende sua visita</h2>
+                <VisitForm key={etapa} etapa={etapa} />
+              </div>
+            </motion.div>
+
+            <div className="lg:col-start-1 lg:row-start-2">
               {/* Contact Info */}
-              <div className="mt-8 space-y-5">
+              <div className="space-y-5">
                 {contactInfo.map((info, index) => (
                   <motion.div
                     key={info.label}
@@ -137,7 +171,11 @@ export default function Contato() {
                     </div>
                     <div>
                       <p className="font-semibold text-foreground">{info.label}</p>
-                      {info.href ? (
+                      {info.abreMenuWhatsApp ? (
+                        <button type="button" onClick={openMenu} className="text-muted-foreground hover:text-primary transition-colors">
+                          {info.value}
+                        </button>
+                      ) : info.href ? (
                         <a
                           href={info.href}
                           target={info.href.startsWith('http') ? '_blank' : undefined}
@@ -161,26 +199,16 @@ export default function Contato() {
                 transition={{ duration: 0.5, delay: 0.6 }}
                 className="mt-8"
               >
-                <a
-                  href="https://wa.me/5511978663957?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20uma%20visita%20%C3%A0%20Grow%20Up%20-%20Bilingual%20School."
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <button
+                  type="button"
+                  onClick={openMenu}
                   className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-[#128C7E] hover:scale-105"
                 >
                   <MessageCircle className="h-5 w-5" />
                   Falar pelo WhatsApp
-                </a>
+                </button>
               </motion.div>
-            </motion.div>
-
-            {/* Form */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-            >
-              <MultiStepForm />
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
@@ -188,10 +216,20 @@ export default function Contato() {
       {/* Mapa */}
       <WaveDivider color="white" />
       <section className="bg-card">
-        <div className="aspect-[21/9] w-full bg-muted">
-          <div className="flex h-full w-full items-center justify-center text-muted-foreground">
-            [Google Maps Embed - R. Japão, 1058 – Jd. Santo Antônio – Santo André – SP]
-          </div>
+        <div className="h-[320px] w-full bg-muted md:h-[420px]">
+          <SchoolMap />
+        </div>
+        <div className="container-custom flex flex-col items-center gap-4 py-6 text-center md:flex-row md:justify-between md:text-left">
+          <p className="font-medium text-foreground">R. Japão, 1058 – Jd. Santo Antônio, Santo André – SP</p>
+          <a
+            href={COMO_CHEGAR_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-cta-secondary inline-flex items-center gap-2"
+          >
+            <Navigation className="h-4 w-4" />
+            Como chegar
+          </a>
         </div>
       </section>
 
