@@ -1,3 +1,4 @@
+import { focoDaFoto } from '@/lib/focoFotos';
 import { useState, useEffect, useMemo } from 'react';
 import { motion } from 'framer-motion';
 
@@ -106,6 +107,7 @@ export function HeroCarousel({ images, autoPlayInterval = 3500 }: HeroCarouselPr
                       src={image.src}
                       alt={image.alt}
                       className="w-full h-full object-cover"
+                      style={focoDaFoto(image.src)}
                       loading={index === 0 ? 'eager' : 'lazy'}
                     />
                   ) : (

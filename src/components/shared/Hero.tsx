@@ -68,7 +68,7 @@ export function Hero({
               transition={{ duration: 0.6 }}
               className="relative lg:hidden order-1"
             >
-              <div className="aspect-[4/5] sm:aspect-[4/3] mx-auto max-w-md pb-8">
+              <div className="aspect-[6/5] sm:aspect-[4/3] mx-auto max-w-md pb-8">
                 {images && images.length > 0 ? (
                   <HeroCarousel images={images} />
                 ) : imageSrc ? (

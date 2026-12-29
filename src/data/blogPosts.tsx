@@ -66,7 +66,7 @@ export const blogPosts: BlogPostData[] = [
     category: 'Inglês natural',
     readingTime: '3 min de leitura',
     image: inglesImg,
-    imageAlt: 'Crianças da Grow Up rindo juntas em uma atividade de pintura com as mãos',
+    imageAlt: 'Crianças da Grow Up em roda, juntando as mãos pintadas',
     ctaHeadline: 'Quer ver isso de perto?',
     ctaText: 'Agende uma visita e acompanhe um pedacinho da nossa rotina em inglês.',
     content: (

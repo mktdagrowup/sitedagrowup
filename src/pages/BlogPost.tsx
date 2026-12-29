@@ -1,3 +1,4 @@
+import { focoDaFoto } from '@/lib/focoFotos';
 import { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
@@ -65,6 +66,7 @@ export default function BlogPost() {
           src={post.image}
           alt={post.imageAlt}
           className="mx-auto mt-8 aspect-[16/9] w-full max-w-4xl rounded-3xl object-cover"
+          style={focoDaFoto(post.image)}
         />
 
         <div className="mx-auto mt-10 max-w-2xl space-y-5 text-lg leading-relaxed text-foreground/85 [&_a]:font-medium [&_a]:text-primary [&_a]:underline [&_a]:underline-offset-4 [&_h2]:pt-5 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:leading-snug [&_h2]:text-foreground [&_li]:pl-1 [&_strong]:text-foreground [&_ul]:list-disc [&_ul]:space-y-3 [&_ul]:pl-6">

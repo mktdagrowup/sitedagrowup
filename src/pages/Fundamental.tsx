@@ -1,3 +1,4 @@
+import { focoDaFoto } from '@/lib/focoFotos';
 import { Layout } from '@/components/layout/Layout';
 import { Hero } from '@/components/shared/Hero';
 
@@ -280,7 +281,8 @@ export default function Fundamental() {
               <img
                 src={fundamentalLeituraMeninas}
                 alt="Alunas do Grade estudando juntas"
-                className="h-full w-full object-cover object-[50%_12%]"
+                className="h-full w-full object-cover"
+                style={focoDaFoto(fundamentalLeituraMeninas)}
               />
             </motion.div>
 

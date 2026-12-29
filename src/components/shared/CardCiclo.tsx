@@ -1,3 +1,4 @@
+import { focoDaFoto } from '@/lib/focoFotos';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
@@ -61,6 +62,7 @@ export function CardCiclo({
               src={imageSrc}
               alt={title}
               className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              style={focoDaFoto(imageSrc)}
               loading="lazy"
             />
           ) : (

@@ -37,7 +37,7 @@ import criancaBrinquedo from '@/assets/escola/crianca-brinquedo.jpg';
 
 // Novas imagens
 import bercarioBebeTapete from '@/assets/escola/bercario-bebe-tapete.jpg';
-import infantilLetraGrama from '@/assets/escola/infantil-letra-grama.jpg';
+import kidsPonteTrio from '@/assets/escola/kids-ponte-trio.jpg';
 import infantilPlaygroundEscorregador from '@/assets/escola/infantil-playground-escorregador.jpg';
 
 // Imagens dos Cards de Ciclos
@@ -65,8 +65,8 @@ const allHeroImages = [
 },
 // Educação Infantil
 {
-  src: infantilLetraGrama,
-  alt: 'Crianças formando letra S na grama'
+  src: kidsPonteTrio,
+  alt: 'Três amigas na ponte de cordas do playground'
 }, {
   src: infantilPlaygroundEscorregador,
   alt: 'Crianças brincando no playground'

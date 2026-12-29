@@ -1,3 +1,4 @@
+import { focoDaFoto } from '@/lib/focoFotos';
 import { Layout } from '@/components/layout/Layout';
 import { Hero } from '@/components/shared/Hero';
 
@@ -24,7 +25,7 @@ import infantilLeituraEstante from '@/assets/escola/infantil-leitura-estante.jpg
 import infantilPinturaBalao from '@/assets/escola/infantil-pintura-balao.jpg';
 import infantilPonteCordas from '@/assets/escola/infantil-ponte-cordas.jpg';
 import infantilBlocosMadeira from '@/assets/escola/infantil-blocos-madeira.jpg';
-import infantilLetraGrama from '@/assets/escola/infantil-letra-grama.jpg';
+import kidsLupasJardim from '@/assets/escola/kids-lupas-jardim.jpg';
 
 // Imagens para o Hero Carousel da Educação Infantil
 const heroInfantilImages = [
@@ -41,7 +42,7 @@ const galeriaInfantil = [
   { src: infantilPinturaBalao, alt: 'Criança com balão e tinta roxa em atividade de arte', category: 'arte' },
   { src: infantilPonteCordas, alt: 'Crianças na ponte de cordas do playground', category: 'playground' },
   { src: infantilBlocosMadeira, alt: 'Crianças com blocos de madeira e livro', category: 'projetos' },
-  { src: infantilLetraGrama, alt: 'Crianças formando letra S na grama', category: 'convivência' },
+  { src: kidsLupasJardim, alt: 'Crianças do Kids explorando o jardim com lupas', category: 'descobertas' },
 ];
 
 const momentosInfantil = [
@@ -189,6 +190,7 @@ export default function EducacaoInfantil() {
                 src={infantilLego} 
                 alt="Crianças montando LEGO em atividade criativa"
                 className="h-full w-full object-cover"
+                style={focoDaFoto(infantilLego)}
               />
             </motion.div>
           </div>

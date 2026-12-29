@@ -1,3 +1,4 @@
+import { focoDaFoto } from '@/lib/focoFotos';
 import { ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import { WaveDivider } from './WaveDivider';
@@ -83,6 +84,7 @@ export function GaleriaPreview({
                       src={image.src}
                       alt={image.alt}
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      style={focoDaFoto(image.src)}
                       loading="lazy"
                     />
                   ) : (
