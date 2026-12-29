@@ -280,7 +280,7 @@ export default function Fundamental() {
               <img
                 src={fundamentalLeituraMeninas}
                 alt="Alunas do Grade estudando juntas"
-                className="h-full w-full object-cover"
+                className="h-full w-full object-cover object-[50%_12%]"
               />
             </motion.div>
 
