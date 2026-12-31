@@ -6,10 +6,13 @@ function RespostaValores() {
   return (
     <p>
       O valor depende da etapa e do período: meio período, semi-integral ou integral. Conte a idade do seu filho no{' '}
-      <button type="button" onClick={openMenu} className="font-semibold text-primary underline">
-        WhatsApp
-      </button>
-      , em Matrículas, e a gente explica os valores e o que está incluído.
+      <span className="whitespace-nowrap">
+        <button type="button" onClick={openMenu} className="font-semibold text-primary underline">
+          WhatsApp
+        </button>
+        ,
+      </span>{' '}
+      em Matrículas, e a gente explica os valores e o que está incluído.
     </p>
   );
 }
