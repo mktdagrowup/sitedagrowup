@@ -12,6 +12,7 @@ const EMAIL_MAX_LENGTH = 254;
 const NAME_MIN_LENGTH = 2;
 const NAME_MAX_LENGTH = 100;
 const TEXT_MAX_LENGTH = 80;
+const ORIGIN_MAX_LENGTH = 120;
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const LOGO_URL = "https://www.growupescola.com.br/logo-horizontal.png";
@@ -24,6 +25,8 @@ interface LeadData {
   email: string;
   childAge: string;
   preferredPeriod: string;
+  /** Canal e página de onde o pedido veio. Vai só no e-mail da escola. */
+  origin: string;
 }
 
 function isAllowedOrigin(origin: string): boolean {
@@ -82,6 +85,7 @@ function parseLead(payload: unknown): LeadData | null {
   const email = semEmail ? "" : asTrimmedString(data.email, EMAIL_MAX_LENGTH)?.toLowerCase();
   const childAge = asTrimmedString(data.childAge, TEXT_MAX_LENGTH);
   const preferredPeriod = asTrimmedString(data.preferredPeriod, TEXT_MAX_LENGTH) ?? "Não informado";
+  const origin = asTrimmedString(data.origin, ORIGIN_MAX_LENGTH) ?? "Não informada";
   const rawPhone = asTrimmedString(data.phone, 32);
 
   if (!name || name.length < NAME_MIN_LENGTH || email === undefined || !childAge || !rawPhone) {
@@ -93,7 +97,7 @@ function parseLead(payload: unknown): LeadData | null {
   const phoneDigits = rawPhone.replace(/\D/g, "");
   if (phoneDigits.length < 10 || phoneDigits.length > 11) return null;
 
-  return { name, phone: phoneDigits, email, childAge, preferredPeriod };
+  return { name, phone: phoneDigits, email, childAge, preferredPeriod, origin };
 }
 
 const handler = async (req: Request): Promise<Response> => {
@@ -145,6 +149,7 @@ const handler = async (req: Request): Promise<Response> => {
     const safeEmail = escapeHtml(lead.email || "Não informado");
     const safeChildAge = escapeHtml(lead.childAge);
     const safePeriod = escapeHtml(lead.preferredPeriod);
+    const safeOrigin = escapeHtml(lead.origin);
     const formattedPhone = `(${lead.phone.slice(0, 2)}) ${lead.phone.slice(2, 7)}-${lead.phone.slice(7)}`;
     const safePhone = escapeHtml(formattedPhone);
     const whatsappPhone = lead.phone.startsWith("55") ? lead.phone : `55${lead.phone}`;
@@ -245,6 +250,9 @@ const handler = async (req: Request): Promise<Response> => {
                 </p>
                 <p style="color: #1a1a1a; margin: 10px 0; font-size: 16px;">
                   <strong>🕐 Melhor período para a visita:</strong> ${safePeriod}
+                </p>
+                <p style="color: #1a1a1a; margin: 10px 0; font-size: 16px;">
+                  <strong>📍 Origem:</strong> ${safeOrigin}
                 </p>
               </div>
               

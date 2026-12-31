@@ -7,6 +7,7 @@ import { useWhatsAppMenu } from '@/contexts/WhatsAppMenuContext';
 import { Etapa } from '@/lib/whatsapp';
 import { useSearchParams } from 'react-router-dom';
 import { FAQAccordion } from '@/components/shared/FAQAccordion';
+import { perguntaMatricula, perguntaValores } from '@/components/shared/RespostasMatricula';
 import { WaveDivider } from '@/components/shared/WaveDivider';
 import { FloatingBlobs } from '@/components/shared/FloatingBlobs';
 import { motion } from 'framer-motion';
@@ -52,6 +53,8 @@ const contactInfo: {
 ];
 
 const faqContato = [
+  perguntaValores,
+  perguntaMatricula,
   {
     question: 'Como funciona a visita à escola?',
     answer: 'A visita é guiada por nossa coordenação e dura cerca de 40 minutos. Você conhecerá toda a estrutura, entenderá nossa metodologia e poderá tirar todas as suas dúvidas. Agendamos em horário conveniente para sua família.',
@@ -82,7 +85,7 @@ const faqContato = [
   },
   {
     question: 'Quais formas de pagamento vocês aceitam?',
-    answer: 'Aceitamos boleto bancário, transferência, PIX e cartão de crédito (com parcelamento). Detalhes sobre valores e condições são apresentados na visita.',
+    answer: 'Aceitamos boleto bancário, transferência, PIX e cartão de crédito (com parcelamento).',
   },
 ];
 

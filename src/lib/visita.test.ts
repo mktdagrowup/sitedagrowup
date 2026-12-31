@@ -21,6 +21,7 @@ describe("pedido de visita", () => {
     await enviarPedidoVisita(pedido);
     expect(invoke).toHaveBeenCalledTimes(2);
     expect(invoke.mock.calls[1][1].body.email).toBe("contato@growupescola.com.br");
+    expect(invoke.mock.calls[0][1].body.origin).toBe("Site · Kids · /");
   });
 
   it("não repete o envio em outros erros, para não duplicar", async () => {

@@ -4,6 +4,9 @@ import { ESPERA_AVISO_MS, EVENTO_ABRIR_AVISO, aceitarCookies, lerEscolha, recusa
 /** Aviso discreto de cookies: aparece 5 segundos depois da entrada, até a pessoa escolher. */
 export function CookieBanner() {
   const [visivel, setVisivel] = useState(false);
+  const [preenchendo, setPreenchendo] = useState(false);
+  // Páginas de anúncio: faixa baixa no rodapé, que sai da frente enquanto a pessoa preenche o formulário.
+  const paginaDeAnuncio = window.location.pathname.startsWith('/visita/');
 
   useEffect(() => {
     const abrir = () => setVisivel(true);
@@ -15,7 +18,18 @@ export function CookieBanner() {
     };
   }, []);
 
-  if (!visivel) return null;
+  useEffect(() => {
+    const conferir = () => setPreenchendo(Boolean(document.activeElement?.closest('form')));
+    const conferirDepois = () => window.setTimeout(conferir);
+    document.addEventListener('focusin', conferir);
+    document.addEventListener('focusout', conferirDepois);
+    return () => {
+      document.removeEventListener('focusin', conferir);
+      document.removeEventListener('focusout', conferirDepois);
+    };
+  }, []);
+
+  if (!visivel || (paginaDeAnuncio && preenchendo)) return null;
 
   const escolher = (acao: () => void) => () => {
     setVisivel(false);
@@ -25,7 +39,11 @@ export function CookieBanner() {
   return (
     <section
       aria-label="Aviso de cookies"
-      className="fixed inset-x-3 bottom-[5.75rem] z-40 animate-fade-in rounded-2xl border bg-card p-4 shadow-lg md:inset-x-auto md:bottom-6 md:left-6 md:max-w-sm"
+      className={
+        paginaDeAnuncio
+          ? 'fixed inset-x-0 bottom-0 z-40 animate-fade-in border-t bg-card px-4 py-3 shadow-lg md:inset-x-auto md:bottom-6 md:left-6 md:max-w-sm md:rounded-2xl md:border'
+          : 'fixed inset-x-3 bottom-[5.75rem] z-40 animate-fade-in rounded-2xl border bg-card p-4 shadow-lg md:inset-x-auto md:bottom-6 md:left-6 md:max-w-sm'
+      }
     >
       <p className="text-sm leading-relaxed text-muted-foreground">
         Usamos cookies para medir as visitas e os anúncios. Você escolhe se aceita.{' '}

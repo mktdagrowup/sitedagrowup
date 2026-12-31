@@ -1,4 +1,5 @@
 import { supabase } from '@/integrations/supabase/client';
+import { descreverOrigem } from '@/lib/origem';
 import { etapaNome, etapaPorValor, idadeOptions } from '@/lib/whatsapp';
 
 export interface PedidoVisita {
@@ -44,6 +45,7 @@ export async function enviarPedidoVisita(p: PedidoVisita): Promise<void> {
     email,
     childAge: descreverIdade(p.idade),
     preferredPeriod: `${periodoOptions.find((o) => o.value === p.periodo)?.label ?? 'Não informado'} (visita)`,
+    origin: descreverOrigem(etapaPorValor(p.idade)),
   };
 
   let { error } = await supabase.functions.invoke('send-lead-emails', { body });

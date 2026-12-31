@@ -1,7 +1,9 @@
+import { ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { Check } from 'lucide-react';
 import { FAQAccordion } from '@/components/shared/FAQAccordion';
+import { perguntaValores } from '@/components/shared/RespostasMatricula';
 import { VisitForm } from '@/components/shared/VisitForm';
 import { VisitSteps } from '@/components/shared/VisitSteps';
 import { Etapa } from '@/lib/whatsapp';
@@ -17,27 +19,27 @@ interface Conteudo {
   apoio: string;
   foto: string;
   alt: string;
+  /** Destaque da primeira tela, acima do botão. */
+  prova: string;
   provas: string[];
-  faq: { question: string; answer: string }[];
+  faq: { question: string; answer: ReactNode }[];
 }
 
 const visita = {
   question: 'Como é a visita?',
   answer: 'A visita é gratuita, dura cerca de 40 minutos e seu filho pode vir junto. Vocês conhecem os espaços, conversam com a equipe e tiram as dúvidas com calma.',
 };
-const horario = {
-  question: 'Quais são os horários?',
-  answer: 'A escola fica aberta das 6h30 às 19h, de segunda a sexta. O período integral vai das 7h às 19h, e também há opções de meio período.',
-};
+const horario = 'Meio período ou integral, das 7h às 19h';
 
 const conteudos: Record<Etapa, Conteudo> = {
   baby: {
-    selo: 'Baby · Berçário',
+    selo: 'Baby · Berçário bilíngue em Santo André',
     titulo: 'Começar com confiança.',
-    apoio: 'Baby 2, de 1 ano e 3 meses a 2 anos. A adaptação respeita o tempo de cada criança.',
+    apoio: 'Baby 2, de 1 ano e 3 meses a 2 anos. Músicas, histórias e comandos em inglês, no tempo de cada criança.',
     foto: fotoBaby,
     alt: 'Criança do Baby brincando na piscina de bolinhas',
-    provas: ['Até 4 crianças por educador', 'Câmeras ao vivo para os pais', 'Alimentação com cardápio de nutricionista'],
+    prova: 'Até 4 crianças por educador',
+    provas: ['Câmeras ao vivo para os pais', 'Alimentação com cardápio de nutricionista'],
     faq: [
       { question: 'A partir de que idade vocês recebem?', answer: 'A partir de 1 ano e 3 meses, na turma Baby 2. Não temos turma para bebês mais novos.' },
       { question: 'Os pais podem ver as câmeras?', answer: 'Sim. Na Grow Up, os pais acessam as câmeras ao vivo.' },
@@ -46,30 +48,32 @@ const conteudos: Record<Etapa, Conteudo> = {
     ],
   },
   kids: {
-    selo: 'Kids · Educação Infantil',
+    selo: 'Kids · Educação Infantil bilíngue em Santo André',
     titulo: 'Descobrir fazendo.',
     apoio: 'De 2 a 5 anos. O inglês chega com a roda, o lanche e o parque.',
     foto: fotoKids,
     alt: 'Crianças do Kids lendo livros na estante circular',
-    provas: ['Cerca de 80% do dia em inglês', 'Até 15 alunos por turma', 'Câmeras ao vivo para os pais'],
+    prova: 'Cerca de 80% do dia em inglês',
+    provas: ['Até 15 alunos por turma', 'Câmeras ao vivo para os pais', horario],
     faq: [
       { question: 'Meu filho precisa saber inglês para entrar?', answer: 'Não. O inglês chega aos poucos, com a rotina, a música e a brincadeira.' },
       { question: 'Em qual turma meu filho entra?', answer: 'Depende da data de nascimento. A equipe confirma a turma na visita.' },
-      horario,
+      perguntaValores,
       visita,
     ],
   },
   grade: {
-    selo: 'Grade · Fundamental 1',
+    selo: 'Grade · Fundamental 1 bilíngue em Santo André',
     titulo: 'Conhecimento que ganha o mundo.',
     apoio: 'Do 1º ao 5º ano. O inglês vira ferramenta para pesquisar, criar e apresentar.',
     foto: fotoGrade,
     alt: 'Alunos do Grade em atividade em grupo ao ar livre',
-    provas: ['Disciplinas em inglês', 'Preparação Cambridge a partir do 3º ano', 'Até 20 alunos por turma'],
+    prova: 'Disciplinas em inglês e preparação Cambridge a partir do 3º ano',
+    provas: ['Até 20 alunos por turma', horario],
     faq: [
       { question: 'Meu filho vem de uma escola não bilíngue. Ele pode entrar?', answer: 'Sim, até o 2º ano. A partir do 3º, é preciso já vir de um contexto bilíngue, e a equipe avalia cada caso.' },
       { question: 'Como funciona a preparação Cambridge?', answer: 'A partir do 3º ano, os alunos se preparam para os exames Starters, Movers e Flyers. As provas são opcionais.' },
-      horario,
+      perguntaValores,
       visita,
     ],
   },
@@ -84,7 +88,7 @@ export default function Visita() {
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
-        <title>{`${c.selo} | Agende sua visita à Grow Up, em Santo André`}</title>
+        <title>{`${c.selo} | Agende sua visita à Grow Up`}</title>
         <meta name="description" content={c.apoio} />
         <meta name="robots" content="noindex" />
       </Helmet>
@@ -100,9 +104,16 @@ export default function Visita() {
               <span className="badge-primary">{c.selo}</span>
               <h1 className="heading-display mt-4">{c.titulo}</h1>
               <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{c.apoio}</p>
-              <img src={c.foto} alt={c.alt} className="mt-6 aspect-[4/3] w-full rounded-3xl object-cover shadow-lg" />
+              <p className="mt-4 flex items-center gap-3 font-semibold">
+                <Check className="h-6 w-6 shrink-0 text-brand-green" />
+                {c.prova}
+              </p>
+              <a href="#agendar" className="btn-cta-primary mt-6 w-full text-base lg:hidden">
+                Agendar minha visita
+              </a>
+              <img src={c.foto} alt={c.alt} className="mt-6 aspect-[16/9] lg:aspect-[4/3] w-full rounded-3xl object-cover shadow-lg" />
             </div>
-            <div className="h-fit rounded-3xl border bg-card p-5 shadow-card md:p-8">
+            <div id="agendar" className="h-fit scroll-mt-4 rounded-3xl border bg-card p-5 shadow-card md:p-8">
               <h2 className="mb-5 font-display text-2xl font-bold">Agende sua visita</h2>
               <VisitForm key={etapa} etapa={etapa} />
             </div>

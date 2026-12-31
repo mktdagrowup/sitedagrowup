@@ -1,3 +1,5 @@
+import { registrarConversao } from '@/lib/cookies';
+
 /** Matrículas (mesmo número do restante do site) */
 export const WHATSAPP_NUMBER = '5511978663957';
 /** Secretaria e Currículos */
@@ -36,6 +38,8 @@ export const etapaNome: Record<Etapa, string> = {
   grade: 'Grade (Fundamental 1)',
 };
 
+export const etapaCurta: Record<Etapa, string> = { baby: 'Baby', kids: 'Kids', grade: 'Grade' };
+
 export function whatsappUrl(message: string, number: string = WHATSAPP_NUMBER) {
   return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 }
@@ -48,7 +52,6 @@ export function openWhatsApp(message: string, number: string = WHATSAPP_NUMBER) 
 
 type DataLayerWindow = Window & {
   dataLayer?: Record<string, unknown>[];
-  gtag?: (...args: unknown[]) => void;
 };
 
 /** Ações de conversão "WhatsApp Matrícula - Baby/Kids/Grade" no Google Ads (criadas em 22/12/2026) */
@@ -69,9 +72,7 @@ export function trackWhatsApp(assunto: WhatsAppAssunto, extra: Record<string, un
   w.dataLayer.push({ event: `whatsapp_${assunto}`, whatsapp_assunto: assunto, ...extra });
 
   const etapa = extra.etapa as Etapa | undefined;
-  if (assunto === 'matricula' && etapa && etapa in conversaoMatricula && typeof w.gtag === 'function') {
-    w.gtag('event', 'conversion', { send_to: conversaoMatricula[etapa], value: 1.0, currency: 'BRL' });
-  }
+  if (assunto === 'matricula' && etapa && etapa in conversaoMatricula) registrarConversao(conversaoMatricula[etapa]);
 }
 
 /** Ações de conversão "Agendamento de Visita - Baby/Kids/Grade" no Google Ads (criadas em 22/12/2026) */
@@ -92,6 +93,9 @@ const etapaDoCaminho: Record<string, Etapa> = {
   '/bercario': 'baby',
   '/educacao-infantil': 'kids',
   '/fundamental': 'grade',
+  '/visita/baby': 'baby',
+  '/visita/kids': 'kids',
+  '/visita/grade': 'grade',
 };
 
 /** Etapa da página em que a pessoa está, para já deixar o formulário na etapa certa. */
@@ -105,7 +109,5 @@ export function trackVisita(idade: string) {
   const etapa = etapaPorValor(idade);
   w.dataLayer = w.dataLayer || [];
   w.dataLayer.push({ event: 'agendamento_visita', etapa: etapa ?? 'abaixo_da_idade' });
-  if (etapa && typeof w.gtag === 'function') {
-    w.gtag('event', 'conversion', { send_to: conversaoVisita[etapa], value: 1.0, currency: 'BRL' });
-  }
+  if (etapa) registrarConversao(conversaoVisita[etapa]);
 }

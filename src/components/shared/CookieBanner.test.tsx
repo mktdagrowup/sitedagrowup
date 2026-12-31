@@ -29,3 +29,29 @@ describe("aviso de cookies", () => {
     expect(screen.queryByText(/usamos cookies/i)).toBeNull();
   });
 });
+
+describe("aviso nas páginas de anúncio", () => {
+  it("sai da frente enquanto a pessoa preenche o formulário", () => {
+    localStorage.clear();
+    vi.useFakeTimers();
+    window.history.pushState({}, "", "/visita/kids");
+    render(
+      <>
+        <CookieBanner />
+        <form>
+          <input aria-label="Seu nome" />
+        </form>
+      </>,
+    );
+    act(() => void vi.advanceTimersByTime(5000));
+    expect(screen.queryByText(/usamos cookies/i)).not.toBeNull();
+    act(() => screen.getByLabelText("Seu nome").focus());
+    expect(screen.queryByText(/usamos cookies/i)).toBeNull();
+    act(() => {
+      screen.getByLabelText("Seu nome").blur();
+      vi.advanceTimersByTime(10);
+    });
+    expect(screen.queryByText(/usamos cookies/i)).not.toBeNull();
+    window.history.pushState({}, "", "/");
+  });
+});

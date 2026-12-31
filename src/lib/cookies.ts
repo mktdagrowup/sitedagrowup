@@ -15,6 +15,8 @@ export const EVENTO_ABRIR_AVISO = 'growup:abrir-cookies';
 type TagsWindow = Window & { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void };
 
 let tagsCarregadas = false;
+/** Conversões feitas antes da escolha: ficam só na memória da página, sem nenhum dado da família. */
+let conversoesPendentes: string[] = [];
 
 export function lerEscolha(): EscolhaCookies | null {
   try {
@@ -53,8 +55,20 @@ export function carregarTags() {
   };
   w.gtag('js', new Date());
   w.gtag('config', ADS_ID);
+  conversoesPendentes.forEach(enviarConversao);
+  conversoesPendentes = [];
   adicionarScript(`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`);
   adicionarScript(`https://www.googletagmanager.com/gtag/js?id=${ADS_ID}`);
+}
+
+function enviarConversao(destino: string) {
+  (window as TagsWindow).gtag?.('event', 'conversion', { send_to: destino, value: 1.0, currency: 'BRL' });
+}
+
+/** Conta a conversão no Google Ads. Se a pessoa ainda não escolheu, espera; se recusou, descarta. */
+export function registrarConversao(destino: string) {
+  if (typeof (window as TagsWindow).gtag === 'function') enviarConversao(destino);
+  else if (lerEscolha() !== 'recusado') conversoesPendentes.push(destino);
 }
 
 function apagarCookiesDeMedicao() {
@@ -76,6 +90,7 @@ export function aceitarCookies() {
 
 export function recusarCookies() {
   salvarEscolha('recusado');
+  conversoesPendentes = [];
   if (tagsCarregadas) {
     // Mudou de ideia: apaga os cookies de medição e recarrega sem as tags.
     apagarCookiesDeMedicao();

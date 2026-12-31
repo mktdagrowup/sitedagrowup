@@ -8,6 +8,7 @@ import { DepoimentosCarousel } from '@/components/shared/DepoimentosCarousel';
 import { FounderSection } from '@/components/shared/FounderSection';
 import { GaleriaPreview } from '@/components/shared/GaleriaPreview';
 import { FAQAccordion } from '@/components/shared/FAQAccordion';
+import { perguntaMatricula, perguntaValores } from '@/components/shared/RespostasMatricula';
 import { CTASection } from '@/components/shared/CTASection';
 import { WaveDivider } from '@/components/shared/WaveDivider';
 import { motion } from 'framer-motion';
@@ -162,7 +163,7 @@ const diferenciais = [{
   title: 'Desenvolvimento Integral',
   description: 'Música, arte, movimento e tecnologia. O desenvolvimento vai muito além do inglês.'
 }];
-const faqItems = [{
+const faqItems = [perguntaValores, perguntaMatricula, {
   question: 'Como funciona o bilinguismo na Grow Up?',
   answer: 'Utilizamos o método de imersão natural: aproximadamente 80% do dia acontece em inglês, com professores fluentes. Seu filho não "estuda" inglês – ele vive experiências reais no idioma, tornando o aprendizado natural e duradouro.'
 }, {

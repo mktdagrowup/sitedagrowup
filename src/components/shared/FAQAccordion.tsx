@@ -1,3 +1,4 @@
+import { ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import { WaveDivider } from './WaveDivider';
 import {
@@ -9,7 +10,7 @@ import {
 
 interface FAQItem {
   question: string;
-  answer: string;
+  answer: ReactNode;
 }
 
 const defaultFAQItems: FAQItem[] = [

@@ -6,7 +6,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { IDADE_MINIMA, WHATSAPP_SECRETARIA, etapaNome, etapaPorIdade, idadeOptions, openWhatsApp, trackWhatsApp } from '@/lib/whatsapp';
+import { fraseDaPagina } from '@/lib/origem';
+import { IDADE_MINIMA, WHATSAPP_SECRETARIA, etapaCurta, etapaPorIdade, idadeOptions, openWhatsApp, trackWhatsApp } from '@/lib/whatsapp';
 
 type Step = 'menu' | 'matricula';
 
@@ -54,12 +55,12 @@ export function WhatsAppMenu() {
       // Ainda não há turma para essa idade: abre a conversa, mas não conta como conversão de matrícula.
       trackWhatsApp('matricula', { etapa: 'abaixo_da_idade', idade_crianca: 0 });
       openWhatsApp(
-        `Olá! Sou ${responsavel.trim()} e quero informações sobre o Baby 2 (a partir de ${IDADE_MINIMA}) ${sobreCrianca}.`
+        `Olá! Sou ${responsavel.trim()} e quero informações sobre o Baby 2 (a partir de ${IDADE_MINIMA}) ${sobreCrianca}. ${fraseDaPagina()}`
       );
     } else {
       trackWhatsApp('matricula', { etapa, idade_crianca: opcao.anos });
       openWhatsApp(
-        `Olá! Sou ${responsavel.trim()} e quero informações sobre matrícula ${sobreCrianca} (${etapaNome[etapa]}).`
+        `Olá! Sou ${responsavel.trim()} e quero informações sobre matrícula ${sobreCrianca} (${etapaCurta[etapa]}). ${fraseDaPagina()}`
       );
     }
     setResponsavel('');

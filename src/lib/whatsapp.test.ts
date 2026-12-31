@@ -50,6 +50,7 @@ describe("agendamento de visita", () => {
     expect(etapaPorValor("5")).toBe("kids");
     expect(etapaPorValor("6")).toBe("grade");
     expect(etapaPorCaminho("/educacao-infantil/")).toBe("kids");
+    expect(etapaPorCaminho("/visita/grade")).toBe("grade");
     expect(etapaPorCaminho("/sobre")).toBeUndefined();
   });
 
